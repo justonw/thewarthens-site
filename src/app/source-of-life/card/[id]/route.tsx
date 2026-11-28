@@ -6,7 +6,7 @@ import { verses } from "@/lib/source-of-life-verses";
 // A shareable image for any verse on the Source of Life page.
 //   /source-of-life/card/<verse id>                 square, for feeds and messages (1080 x 1080)
 //   /source-of-life/card/<verse id>?format=story    tall, for stories and Shorts (1080 x 1920)
-// The verse text comes from the same King James Version data as the page.
+// The verse text and translation label come from the same data as the page.
 
 const MAX_CHARS = 480;
 
@@ -51,7 +51,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
           <div style={{ display: "flex", fontSize: 150, lineHeight: 0.6, color: "#f4c45a", fontWeight: 700, marginBottom: 20 }}>“</div>
           <div style={{ display: "flex", fontSize: Math.round(base * scale), lineHeight: 1.32, color: "#f1f2fb", fontWeight: 700 }}>{text}</div>
           <div style={{ display: "flex", marginTop: 38, fontSize: 30, fontWeight: 700, letterSpacing: "0.16em", color: "#f4c45a" }}>
-            {verse.ref.toUpperCase()} · KJV{cut ? " · READ THE FULL PASSAGE ONLINE" : ""}
+            {verse.ref.toUpperCase()} · {verse.version ?? "KJV"}{cut ? " · READ THE FULL PASSAGE ONLINE" : ""}
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { extraSections, sectionTitles, sections as docSections, versesFor } from "@/lib/source-of-life";
 
-type TeachVerse = { id: string; ref: string; text: string };
+type TeachVerse = { id: string; ref: string; text: string; version?: string };
 export type TeachSection = { id: string; title: string; verses: TeachVerse[] };
 
 export const TEACH_EVENT = "sol-teach";
@@ -26,7 +26,7 @@ export function TeachButton({ sectionId, className = "", children }: { sectionId
 const sections: TeachSection[] = [...docSections.map((s) => s.id), ...extraSections.map((s) => s.id)].map((id) => ({
   id,
   title: sectionTitles[id],
-  verses: versesFor(id).map((v) => ({ id: v.id, ref: v.ref, text: v.text })),
+  verses: versesFor(id).map((v) => ({ id: v.id, ref: v.ref, text: v.text, version: v.version })),
 }));
 
 export default function TeachMode() {
@@ -111,7 +111,7 @@ export default function TeachMode() {
         <figure key={verse.id} className="mx-auto max-w-5xl text-center">
           <blockquote className={`font-sol leading-snug text-sol-ink ${sizeClass}`}>{verse.text}</blockquote>
           <figcaption className="mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-sol-gold sm:text-base">
-            {verse.ref} <span className="text-sol-muted">KJV</span>
+            {verse.ref} <span className="text-sol-muted">{verse.version ?? "KJV"}</span>
           </figcaption>
         </figure>
       </div>

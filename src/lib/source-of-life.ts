@@ -4,7 +4,7 @@ export const PAGE_PATH = "/source-of-life";
 export const PAGE_TITLE = "Source of Life";
 export const PAGE_TAGLINE = "Praise Him anyway.";
 export const PAGE_PUBLISHED = "2026-11-14";
-export const PAGE_MODIFIED = "2026-11-14";
+export const PAGE_MODIFIED = "2026-11-28";
 
 export const seoTitle = "Is Good Always God and Bad Always the Devil? | The Warthens";
 export const seoDescription =

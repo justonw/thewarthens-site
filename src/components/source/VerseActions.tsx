@@ -4,10 +4,10 @@ import { useState } from "react";
 
 // Copy and share buttons for one verse. The copied text carries the reference and a link back to
 // the exact verse on this page.
-export default function VerseActions({ id, text, reference }: { id: string; text: string; reference: string }) {
+export default function VerseActions({ id, text, reference, version = "KJV" }: { id: string; text: string; reference: string; version?: string }) {
   const [status, setStatus] = useState<"idle" | "copied">("idle");
   const url = `https://thewarthens.com/source-of-life#${id}`;
-  const payload = `“${text}”\n${reference} (KJV)\n${url}`;
+  const payload = `“${text}”\n${reference} (${version})\n${url}`;
 
   async function copy() {
     try {
@@ -22,7 +22,7 @@ export default function VerseActions({ id, text, reference }: { id: string; text
   async function share() {
     if (typeof navigator !== "undefined" && "share" in navigator) {
       try {
-        await navigator.share({ title: `${reference} (KJV)`, text: `“${text}”\n${reference} (KJV)`, url });
+        await navigator.share({ title: `${reference} (${version})`, text: `“${text}”\n${reference} (${version})`, url });
         return;
       } catch {
         // Cancelled, or not allowed: fall through to copying.

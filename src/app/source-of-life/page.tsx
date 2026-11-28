@@ -36,6 +36,7 @@ import {
   verseByRef,
   versesFor,
 } from "@/lib/source-of-life";
+import { NASB_NOTICE } from "@/lib/atiya-ministry";
 
 const site = "https://thewarthens.com";
 
@@ -212,7 +213,7 @@ export default function SourceOfLifePage() {
           <div id="path" className="mx-auto mt-12 max-w-3xl text-left">
             <p className={`${eyebrow} text-center`}>How this devotional is laid out</p>
             <p className="text-balance mx-auto mt-2 max-w-xl text-center text-sm text-sol-muted">
-              Each part opens with Scripture (gold line, King James Version). My short take follows in a purple box, open to other views.
+              Each part opens with Scripture (gold line, King James Version unless marked). My short take follows in a purple box, open to other views.
             </p>
             <ol className="mt-5 grid gap-3 sm:grid-cols-2">
               {path.steps.map((st) => (
@@ -556,7 +557,7 @@ export default function SourceOfLifePage() {
               .
             </p>
             <p className="mt-12 text-xs text-sol-muted">
-              Scripture quotations are from the King James Version of the Bible, which is in the public domain.
+              Unless marked otherwise, Scripture quotations are from the King James Version of the Bible, which is in the public domain. {NASB_NOTICE}
             </p>
           </div>
         </Reveal>

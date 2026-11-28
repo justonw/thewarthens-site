@@ -1,4 +1,4 @@
-// Scripture for the Source of Life page, King James Version (public domain).
+// Scripture for the Source of Life page, King James Version (public domain) unless an entry names another `version`.
 // Generated from the document "Source of Life" and checked against the KJV text; entries with
 // added: true were not in the original document and were added for the questions and hurting sections.
 
@@ -9,6 +9,8 @@ export type Verse = {
   text: string;
   group?: string;
   added?: boolean;
+  /** Leave out for King James. */
+  version?: "NASB 2020";
 };
 
 export const verses: Verse[] = [
@@ -38,6 +40,7 @@ export const verses: Verse[] = [
   { id: "jesus-1-corinthians-8-6", section: "jesus", ref: "1 Corinthians 8:6", text: "But to us there is but one God, the Father, of whom are all things, and we in him; and one Lord Jesus Christ, by whom are all things, and we by him." },
   { id: "jesus-romans-8-32", section: "jesus", ref: "Romans 8:32", text: "He that spared not his own Son, but delivered him up for us all, how shall he not with him also freely give us all things?" },
   { id: "jesus-colossians-1-12-16", section: "jesus", ref: "Colossians 1:12-16", text: "Giving thanks unto the Father, which hath made us meet to be partakers of the inheritance of the saints in light: Who hath delivered us from the power of darkness, and hath translated us into the kingdom of his dear Son: In whom we have redemption through his blood, even the forgiveness of sins: Who is the image of the invisible God, the firstborn of every creature: For by him were all things created, that are in heaven, and that are in earth, visible and invisible, whether they be thrones, or dominions, or principalities, or powers: all things were created by him, and for him:" },
+  { id: "jesus-colossians-1-16-nasb", section: "jesus", ref: "Colossians 1:16", version: "NASB 2020", text: "for by Him all things were created, both in the heavens and on earth, visible and invisible, whether thrones, or dominions, or rulers, or authorities—all things have been created through Him and for Him." },
   { id: "jesus-hebrews-1-1-2", section: "jesus", ref: "Hebrews 1:1-2", text: "God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets, Hath in these last days spoken unto us by his Son, whom he hath appointed heir of all things, by whom also he made the worlds;" },
   { id: "jesus-hebrews-2-10", section: "jesus", ref: "Hebrews 2:10", text: "For it became him, for whom are all things, and by whom are all things, in bringing many sons unto glory, to make the captain of their salvation perfect through sufferings." },
   { id: "jesus-hebrews-12-2", section: "jesus", ref: "Hebrews 12:2", text: "Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross, despising the shame, and is set down at the right hand of the throne of God." },
