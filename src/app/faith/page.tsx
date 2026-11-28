@@ -29,7 +29,7 @@ const faq = [
   {
     question: "Is there a community for women in Faith Journey?",
     answer:
-      "Yes. Women Who Seek is a Bible study community for women, hosted by Atiya Warthen, open to any woman wherever she is in her journey with Jesus.",
+      "Yes. Women Who Seek is a women's community, hosted by Atiya Warthen, open to any woman wherever she is in her journey with Jesus.",
   },
 ];
 

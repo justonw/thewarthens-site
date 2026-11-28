@@ -29,7 +29,7 @@ Outline (about 12 to 18 minutes). Use teach mode on the page so one verse fills 
 1. Hook (0:00): the pulpit line, "whatever good happens is God, whatever bad happens is the devil". Ask: "Is that true?"
 2. The quick check (1:00): take the check on screen. Say your own answers out loud.
 3. The foundation (3:00): a cracked foundation versus a solid one. Matthew 7:24-27, 1 Corinthians 3:11.
-4. Act I, Know Him (5:00): Romans 11:36, John 1:1-3, Colossians 2:10.
+4. Act I, Know Who He Is (5:00): Romans 11:36, John 1:1-3, Colossians 2:10.
 5. Act II, See Him (8:00): the Hebrew note on "evil", Isaiah 45:7, Job 1:12, Genesis 50:20, James 1:13. Say plainly that thoughtful Christians differ here.
 6. Act III, Come to Him (13:00): Proverbs 3:6, James 4:7 (submit first, then resist), Romans 8:28-29.
 7. Close (16:00): the prayer from the page. Point to thewarthens.com/source and the "Hurting right now?" button.
@@ -39,7 +39,7 @@ Description (first two lines matter most):
 > Is everything good from God and everything bad from the devil? A Scripture study on who is really in control, and why you can praise God anyway.
 > Take the 2-minute check and read every verse: https://thewarthens.com/source
 >
-> In this video: the quick check, the foundation, Know Him, See Him, Come to Him.
+> In this video: the quick check, the foundation, Know Who He Is, See Him, Come to Him.
 > Leading a small group? https://thewarthens.com/source-of-life/leader-guide
 > Share your story or write to us: https://thewarthens.com/contact
 >

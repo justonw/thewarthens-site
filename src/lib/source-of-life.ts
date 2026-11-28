@@ -52,7 +52,7 @@ export type Act = {
 export const acts: Act[] = [
   {
     number: 1,
-    name: "Know Him",
+    name: "Know Who He Is",
     line: "Who is the source?",
     intro:
       "Before we ask what God allows, we have to know who He is. Everything on this page rests on these first verses.",

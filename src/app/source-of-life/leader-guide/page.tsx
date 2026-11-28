@@ -49,7 +49,7 @@ const steps: {
   },
   {
     minutes: 10,
-    name: "Act I: Know Him",
+    name: "Act I: Know Who He Is",
     what: "Open the page and use teach mode so the group sees one verse at a time. Read these aloud.",
     verses: [
       { section: "source", ref: "Romans 11:36" },

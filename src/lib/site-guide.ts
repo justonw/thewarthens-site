@@ -164,7 +164,7 @@ export const guideNodes: Record<string, GuideNode> = {
       },
       {
         emoji: "👩🏾",
-        label: "A Bible study community for women",
+        label: "A women's community",
         href: "/faith/women-who-seek",
         say: "Opening Women Who Seek.",
       },
@@ -422,7 +422,7 @@ export const searchIndex: SearchEntry[] = [
   {
     title: "Women Who Seek",
     href: "/faith/women-who-seek",
-    blurb: "A Bible study community for women, hosted by Atiya.",
+    blurb: "A women's community, hosted by Atiya.",
     keywords: "women woman ladies bible study community sisters atiya seek group fellowship",
   },
   {

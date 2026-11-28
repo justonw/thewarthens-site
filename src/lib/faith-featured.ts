@@ -139,7 +139,7 @@ export const shelves: Shelf[] = [
     id: "men-and-women",
     name: "For men and for women",
     question: "Where can you go deeper?",
-    intro: "A lesson to work through for men, and a Bible study community for women.",
+    intro: "A lesson to work through for men, and a community for women.",
     items: [
       {
         href: "/faith/present-but-missing",
@@ -152,7 +152,7 @@ export const shelves: Shelf[] = [
         href: "/faith/women-who-seek",
         title: "Women Who Seek",
         blurb: "Finding Jesus in the Scriptures, hosted by Atiya. Open to any woman, wherever she is in her journey with Jesus.",
-        kind: "For women: Bible study community",
+        kind: "For women: Community",
         cta: "Visit Women Who Seek",
       },
     ],

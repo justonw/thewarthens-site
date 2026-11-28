@@ -618,7 +618,7 @@ export default function PresentMissingLesson() {
             >
               <span className="font-semibold text-blue-800">Women Who Seek</span>
               <span className="mt-1 block text-sm text-foreground-muted">
-                A Bible study community for women, hosted by Atiya Warthen.
+                A women&apos;s community, hosted by Atiya Warthen.
               </span>
             </Link>
           </li>

@@ -71,7 +71,7 @@ function Fade({ from, to }: { from: string; to: string }) {
 const navItems: NavItem[] = [
   { id: "test", label: "Quick check" },
   { id: "foundation", label: "Foundation" },
-  { id: "act-1", label: "Know Him" },
+  { id: "act-1", label: "Know Who He Is" },
   { id: "act-2", label: "See Him" },
   { id: "act-3", label: "Come to Him" },
   { id: "state", label: "Worksheet" },

@@ -5,6 +5,7 @@ import { Playfair_Display } from "next/font/google";
 import Reveal from "@/components/Reveal";
 import ScrollCue from "@/components/ScrollCue";
 import CrossDivider from "@/components/CrossDivider";
+import WomenJoinForm from "@/components/faith/WomenJoinForm";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -14,9 +15,9 @@ const playfair = Playfair_Display({
 
 const serif = "font-[family-name:var(--font-playfair)]";
 
-const title = "Women Who Seek: A Women's Bible Study Community";
+const title = "Women Who Seek: Join a Women's Community";
 const description =
-  "Women Who Seek is a Bible study community for women finding Jesus in the Scriptures, hosted by Atiya Warthen. Open to any woman, wherever she is in her walk.";
+  "Join Women Who Seek, a women's community finding Jesus in the Scriptures, hosted by Atiya Warthen. Open to any woman, wherever she is in her walk.";
 
 export const metadata: Metadata = {
   title,
@@ -31,24 +32,21 @@ export const metadata: Metadata = {
   },
 };
 
-const ZOOM_LINK =
-  "https://us06web.zoom.us/j/84219780543?pwd=QH05EYCRiT5XFeOa5UybiNH0tK9ssX.1";
-
 const faq = [
   {
     question: "What is Women Who Seek?",
     answer:
-      "Women Who Seek is a Bible study community for women, hosted by Atiya Warthen, focused on finding Jesus throughout Scripture. Wherever you are in your journey with Jesus, you're welcome.",
+      "Women Who Seek is a women's community, hosted by Atiya Warthen, focused on finding Jesus throughout Scripture. Wherever you are in your journey with Jesus, you're welcome.",
   },
   {
-    question: "How do I join the Women Who Seek Bible study?",
+    question: "How do I join the Women Who Seek community?",
     answer:
-      "The monthly virtual Bible study meets the first Wednesday of every month over Zoom, 7:30-9:00 PM EST. Join using the Zoom link on this page, or contact us for the Meeting ID and passcode.",
+      "Enter your first name and email on this page. We will be in touch with you about the community and how to gather with us.",
   },
   {
     question: "Is Women Who Seek only for women in certain cities?",
     answer:
-      "No. The monthly Bible study is virtual and open to any woman, anywhere. In-person gatherings are also held periodically in cities like New Orleans and Atlanta, and there's an annual conference for all women.",
+      "No. We gather virtually each month, and any woman can be part of it from anywhere. In-person gatherings are also held periodically in cities like New Orleans and Atlanta, and there's an annual conference for all women.",
   },
   {
     question: "Do I need Bible knowledge or experience to join?",
@@ -130,7 +128,7 @@ export default function WomenWhoSeekPage() {
             <div className="absolute inset-[14%] rounded-full border border-mauve-300/40" />
           </div>
           <p className="text-sm font-semibold uppercase tracking-wider text-mauve-700">
-            A Community of Women
+            A Women&apos;s Community
           </p>
           <h1
             className={`${serif} text-balance mt-4 text-5xl font-medium tracking-tight sm:text-6xl`}
@@ -144,6 +142,12 @@ export default function WomenWhoSeekPage() {
             Wherever you are in your journey with Jesus, you are welcome
             here. Hosted by Atiya Warthen.
           </p>
+          <a
+            href="#join"
+            className="mt-8 inline-flex min-h-12 items-center rounded-full bg-mauve-700 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-mauve-900/20 transition-colors hover:bg-mauve-800"
+          >
+            Join our women&apos;s community
+          </a>
           <CrossDivider className="mt-10" />
           <ScrollCue className="mt-8" />
         </Reveal>
@@ -203,7 +207,7 @@ export default function WomenWhoSeekPage() {
           <Reveal className="order-2 overflow-hidden rounded-3xl border border-border-subtle sm:order-1">
             <Image
               src="/women-who-seek/study-group.png"
-              alt="Women gathered together for Bible study"
+              alt="Women gathered around the Scriptures"
               width={600}
               height={600}
               className="h-full w-full object-cover"
@@ -234,12 +238,31 @@ export default function WomenWhoSeekPage() {
         </div>
       </section>
 
-      {/* Join Us */}
+      {/* Join the community */}
+      <section id="join" className="scroll-mt-28 border-t border-border-subtle">
+        <div className="mx-auto max-w-2xl px-6 py-16 text-center">
+          <p className="text-sm font-semibold uppercase tracking-wider text-mauve-700">
+            Join Us
+          </p>
+          <h2 className={`${serif} text-balance mt-3 text-3xl font-medium sm:text-4xl`}>
+            Join Our Women&apos;s Community
+          </h2>
+          <p className="text-balance mx-auto mt-4 max-w-xl text-foreground-muted">
+            Interested? Share your first name and email, and we will be in
+            touch with you.
+          </p>
+          <div className="mt-8 rounded-3xl border border-border-subtle bg-background-elevated p-6 sm:p-8">
+            <WomenJoinForm />
+          </div>
+        </div>
+      </section>
+
+      {/* Ways to gather */}
       <section className="border-t border-border-subtle bg-background-elevated/30">
         <div className="mx-auto max-w-5xl px-6 py-16">
           <Reveal className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-wider text-mauve-700">
-              Join Us
+              Life Together
             </p>
             <h2 className={`${serif} mt-3 text-3xl font-medium sm:text-4xl`}>
               Ways to Gather
@@ -264,27 +287,21 @@ export default function WomenWhoSeekPage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
             <Reveal delay={0} className="rounded-3xl border border-border-subtle bg-background-elevated p-6 transition-shadow hover:shadow-lg hover:shadow-mauve-900/5">
               <p className="text-xs font-semibold uppercase tracking-wider text-mauve-700">
-                Monthly Bible Study
+                Monthly Virtual Gathering
               </p>
               <h3 className={`${serif} mt-2 text-xl font-medium`}>Seek the Word</h3>
               <ul className="mt-4 space-y-2 text-sm text-foreground-muted">
-                <li>Monthly virtual gathering</li>
+                <li>Online, so you can join from anywhere</li>
                 <li>First Wednesday of every month</li>
                 <li>7:30-9:00 PM EST | 6:30-8:00 PM CST | 5:30-7:00 PM MST</li>
               </ul>
               <a
-                href={ZOOM_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#join"
                 className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-mauve-700 hover:text-mauve-800"
               >
-                Join Zoom Meeting
+                Join the community for details
                 <span aria-hidden>→</span>
               </a>
-              <p className="mt-3 text-xs text-foreground-muted">
-                Contact us at the bottom of the page for Meeting ID &amp;
-                passcode.
-              </p>
             </Reveal>
 
             <Reveal delay={100} className="rounded-3xl border border-border-subtle bg-background-elevated p-6 transition-shadow hover:shadow-lg hover:shadow-mauve-900/5">
@@ -301,7 +318,6 @@ export default function WomenWhoSeekPage() {
                 Upcoming Dates
               </p>
               <ul className="mt-2 space-y-1 text-sm text-foreground-muted">
-                <li>Sep 5, 2026 · New Orleans</li>
                 <li>Dec 5, 2026 · Atlanta</li>
                 <li>Jun 5, 2027 · New Orleans</li>
               </ul>
@@ -366,7 +382,7 @@ export default function WomenWhoSeekPage() {
       <div className="relative h-64 w-full overflow-hidden sm:h-80">
         <Image
           src="/women-who-seek/bibles.jpg"
-          alt="Women studying the Bible together"
+          alt="Women reading their Bibles together"
           fill
           sizes="100vw"
           className="object-cover"
@@ -380,6 +396,12 @@ export default function WomenWhoSeekPage() {
           <p className="mt-1 text-sm text-foreground-muted">
             Finding Jesus in the Scriptures · All women welcome
           </p>
+          <a
+            href="#join"
+            className="mt-6 mr-3 inline-block rounded-full bg-mauve-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-mauve-800"
+          >
+            Join the community
+          </a>
           <a
             href="https://www.instagram.com/thewarthens?igsh=MWVnbTRsOWsyc3M4bg%3D%3D&utm_source=qr"
             target="_blank"
