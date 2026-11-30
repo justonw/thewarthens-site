@@ -98,7 +98,6 @@ export default function TheGiftPage() {
         <div className="mt-6">
           <Divider />
         </div>
-        <p className="mt-6 text-xs text-[#7a5a4c]">Your name and email are used only for this brunch.</p>
       </footer>
     </>
   );
