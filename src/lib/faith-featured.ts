@@ -120,7 +120,7 @@ export const shelves: Shelf[] = [
       {
         href: "/source-of-life",
         title: "Source of Life",
-        blurb: "Who is really in control: is good always God, and bad always the devil? A short test, the verses in three acts, and a worksheet for where you are right now.",
+        blurb: "Who is really in control: is everything that feels good God, and everything that feels bad the devil? A short test, the verses in three acts, and a worksheet for where you are right now.",
         kind: "Scripture study with worksheet",
         cta: "Start the study",
       },

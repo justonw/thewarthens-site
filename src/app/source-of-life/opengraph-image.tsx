@@ -3,7 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { ogImageSize, ogImageContentType } from "@/lib/og";
 
-export const alt = "Good is not always God. “Bad” is not always the devil. Source of Life, Faith Journey with The Warthens.";
+export const alt = "Not everything that feels good is God. Not everything that feels bad is the devil. Source of Life, Faith Journey with The Warthens.";
 export const size = ogImageSize;
 export const contentType = ogImageContentType;
 

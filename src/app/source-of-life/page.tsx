@@ -187,9 +187,9 @@ export default function SourceOfLifePage() {
         <div className="mx-auto max-w-5xl px-6 pt-16 pb-16 text-center sm:pt-24 sm:pb-24">
           <p className={eyebrow}>{PAGE_TITLE} · A devotional · Faith Journey with The Warthens</p>
           <h1 className="mt-7 font-sol font-semibold tracking-tight text-sol-ink">
-            <span className="block text-4xl leading-[1.1] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.08]">Good is not always God.</span>
-            <span className="mt-2 block pb-3 text-4xl italic leading-[1.2] text-sol-violet sm:text-6xl lg:text-[4.25rem] lg:leading-[1.15]">
-              “Bad” is not always the devil.
+            <span className="text-balance block text-4xl leading-[1.1] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.08]">Not everything that feels good is God.</span>
+            <span className="text-balance mt-2 block pb-3 text-4xl italic leading-[1.2] text-sol-violet sm:text-6xl lg:text-[4.25rem] lg:leading-[1.15]">
+              Not everything that feels bad is the devil.
             </span>
           </h1>
           <p className="text-balance mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-sol-ink/80 sm:text-xl">

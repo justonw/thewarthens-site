@@ -6,9 +6,9 @@ export const PAGE_TAGLINE = "Praise Him anyway.";
 export const PAGE_PUBLISHED = "2026-11-14";
 export const PAGE_MODIFIED = "2026-12-02";
 
-export const seoTitle = "Is Good Always God and Bad Always the Devil? | The Warthens";
+export const seoTitle = "Is What Feels Good Always God, and What Feels Bad the Devil? | The Warthens";
 export const seoDescription =
-  "Is everything good from God and everything bad from the devil? A Scripture study on who is really in control, and why you can praise God anyway.";
+  "Is everything that feels good from God and everything that feels bad from the devil? A Scripture study on who is really in control, and why you can praise God anyway.";
 
 // A plain, quotable answer near the top of the page. Written to be read on its own.
 export const shortAnswer =
@@ -28,7 +28,7 @@ export const seoKeywords = [
 ];
 
 // What shows when the link is shared: the promise, not the document's name.
-export const shareTitle = "Good Is Not Always God. “Bad” Is Not Always the Devil.";
+export const shareTitle = "Not Everything That Feels Good Is God. Not Everything That Feels Bad Is the Devil.";
 export const shareDescription =
   "A Scripture-by-Scripture look at who is really in control, and why you can praise God anyway.";
 

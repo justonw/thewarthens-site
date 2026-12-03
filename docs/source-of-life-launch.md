@@ -11,7 +11,7 @@ Everything below is a draft in Juston's voice. Edit freely. House rules: no em d
 
 Variations:
 - "A pulpit line stuck with me: whatever good happens is God, whatever bad happens is the devil. I wanted to test it against Scripture. thewarthens.com/source"
-- "Good is not always God. “Bad” is not always the devil. And you can still praise Him anyway. thewarthens.com/source"
+- "Not everything that feels good is God. Not everything that feels bad is the devil. And you can still praise Him anyway. thewarthens.com/source"
 
 ## 2. Before the public launch (this week)
 
@@ -23,7 +23,7 @@ Variations:
 
 Title options:
 - Is Everything Good From God and Everything Bad From the Devil? (search friendly)
-- Good Is Not Always God. “Bad” Is Not Always the Devil.
+- Not Everything That Feels Good Is God. Not Everything That Feels Bad Is the Devil.
 
 Outline (about 12 to 18 minutes). Use teach mode on the page so one verse fills the screen at a time:
 1. Hook (0:00): the pulpit line, "whatever good happens is God, whatever bad happens is the devil". Ask: "Is that true?"
@@ -55,8 +55,8 @@ Tags: is everything good from God, is the devil responsible for everything bad, 
 
 Start each on a question, end on "link in bio". Ideas:
 1. "Who do you think is behind this?" Read one card from the check, then ask for answers.
-2. "Good is not always God." Why it matters, with James 1:17 against Matthew 4:8-9.
-3. "“Bad” is not always the devil." Luke 13:1-5 and John 9:3.
+2. "Not everything that feels good is God." Why it matters, with James 1:17 against Matthew 4:8-9.
+3. "Not everything that feels bad is the devil." Luke 13:1-5 and John 9:3.
 4. "Submit first, then resist." James 4:7.
 5. "What the word ‘evil’ means in Isaiah 45:7." The Hebrew note.
 6. "A prayer if you are hurting right now." Read the prayer from the page.
