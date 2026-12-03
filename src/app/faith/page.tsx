@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/faith" },
-  openGraph: { title, description, url: "/faith" },
+  openGraph: { title, description, url: "/faith", type: "website" },
   twitter: { card: "summary_large_image", title, description },
 };
 

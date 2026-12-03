@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/faith/women-who-seek" },
-  openGraph: { title, description, url: "/faith/women-who-seek" },
+  openGraph: { title, description, url: "/faith/women-who-seek", type: "website" },
   twitter: { card: "summary_large_image", title, description },
   appleWebApp: {
     capable: true,

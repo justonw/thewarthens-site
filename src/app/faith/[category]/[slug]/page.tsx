@@ -12,6 +12,21 @@ import Reveal from "@/components/Reveal";
 import RaceStatChart from "@/components/RaceStatChart";
 import { faithWritingSeo, searchTitle } from "@/lib/seo";
 
+// Writings are dated by month ("August 2026"). Search engines want an ISO date, so keep the precision we really have.
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+function writingDate(date: string): string {
+  if (/^\d{4}-\d{2}(-\d{2})?$/.test(date)) return date;
+  const m = /^([A-Za-z]+)\s+(\d{4})$/.exec(date.trim());
+  const month = m ? MONTHS.indexOf(m[1].toLowerCase()) + 1 : 0;
+  return m && month ? `${m[2]}-${String(month).padStart(2, "0")}` : date;
+}
+
+// Ties the article author to the named people in the site-wide structured data (see /about).
+const authorIds: Record<string, string> = {
+  "Juston Warthen": "https://thewarthens.com/about#juston",
+  "Atiya Warthen": "https://thewarthens.com/about#atiya",
+};
+
 function renderInline(text: string) {
   const parts = text.split(/(\*\*.+?\*\*|\*.+?\*)/g);
   return parts.map((part, i) => {
@@ -47,6 +62,8 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
+      type: "article",
+      publishedTime: writingDate(writing.date),
       url: `/faith/${writing.category}/${writing.slug}`,
       images: [{ url: writing.heroImage?.src ?? `/faith/${writing.category}/${writing.slug}/opengraph-image`, width: 1200, height: 630 }],
     },
@@ -92,7 +109,9 @@ export default async function FaithWritingPage({
     headline: writing.title,
     description: writing.dek,
     image: writing.heroImage ? `https://thewarthens.com${writing.heroImage.src}` : `https://thewarthens.com/faith/${writing.category}/${writing.slug}/opengraph-image`,
-    author: { "@type": "Person", name: writing.author },
+    datePublished: writingDate(writing.date),
+    dateModified: writingDate(writing.date),
+    author: { "@type": "Person", name: writing.author, ...(authorIds[writing.author] ? { "@id": authorIds[writing.author], url: "https://thewarthens.com/about" } : {}) },
     publisher: {
       "@type": "Organization",
       name: "The Warthens",

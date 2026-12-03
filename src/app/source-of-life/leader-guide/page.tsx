@@ -116,7 +116,8 @@ export default function LeaderGuidePage() {
         publisher: { "@id": "https://thewarthens.com/#organization" },
         mainEntityOfPage: "https://thewarthens.com/source-of-life/leader-guide",
         isPartOf: { "@id": "https://thewarthens.com/#website" },
-        dateModified: "2026-11-14",
+        datePublished: "2026-11-14",
+        dateModified: "2026-12-02",
       },
       {
         "@type": "BreadcrumbList",
