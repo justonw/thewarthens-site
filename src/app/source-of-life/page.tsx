@@ -72,7 +72,7 @@ function Fade({ from, to }: { from: string; to: string }) {
 const navItems: NavItem[] = [
   { id: "test", label: "Quick check" },
   { id: "foundation", label: "Foundation" },
-  { id: "act-1", label: "Know Who He Is" },
+  { id: "act-1", label: "Know Who God Is" },
   { id: "act-2", label: "See Him" },
   { id: "act-3", label: "Come to Him" },
   { id: "state", label: "Worksheet" },
@@ -199,6 +199,18 @@ export default function SourceOfLifePage() {
           <p className="mx-auto mt-3 max-w-xl text-sm italic text-sol-muted">
             A study by Juston Warthen, not claiming the full picture and open to other views.
           </p>
+          <p className="mt-3 text-sm text-sol-muted">
+            Prefer to watch first?{" "}
+            <a
+              href="https://youtu.be/l_WtUTEn07g"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-sol-ink underline underline-offset-4 hover:text-sol-gold"
+            >
+              Watch the video on YouTube
+            </a>
+            .
+          </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a href="#foundation" className="rounded-full bg-sol-primary px-7 py-3.5 text-sm font-semibold text-sol-on-primary shadow-lg shadow-sol-primary/20 transition-colors hover:bg-sol-primary/90">
               Begin with the foundation →
@@ -288,7 +300,7 @@ export default function SourceOfLifePage() {
               cracked={{
                 title: "A cracked foundation",
                 lines: [
-                  "Good is God, and bad is the devil.",
+                  "What we perceive as good is God, and what we perceive as bad is the devil.",
                   "My own paradigm decides what is good and bad.",
                   "I chase what feels good and avoid the hard questions.",
                 ],

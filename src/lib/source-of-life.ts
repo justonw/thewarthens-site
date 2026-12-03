@@ -4,7 +4,7 @@ export const PAGE_PATH = "/source-of-life";
 export const PAGE_TITLE = "Source of Life";
 export const PAGE_TAGLINE = "Praise Him anyway.";
 export const PAGE_PUBLISHED = "2026-11-14";
-export const PAGE_MODIFIED = "2026-11-28";
+export const PAGE_MODIFIED = "2026-12-02";
 
 export const seoTitle = "Is Good Always God and Bad Always the Devil? | The Warthens";
 export const seoDescription =
@@ -52,7 +52,7 @@ export type Act = {
 export const acts: Act[] = [
   {
     number: 1,
-    name: "Know Who He Is",
+    name: "Know Who God Is",
     line: "Who is the source?",
     intro:
       "Before we ask what God allows, we have to know who He is. Everything on this page rests on these first verses.",
