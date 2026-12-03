@@ -199,18 +199,6 @@ export default function SourceOfLifePage() {
           <p className="mx-auto mt-3 max-w-xl text-sm italic text-sol-muted">
             A study by Juston Warthen, not claiming the full picture and open to other views.
           </p>
-          <p className="mt-3 text-sm text-sol-muted">
-            Prefer to watch first?{" "}
-            <a
-              href="https://youtu.be/l_WtUTEn07g"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-sol-ink underline underline-offset-4 hover:text-sol-gold"
-            >
-              Watch the video on YouTube
-            </a>
-            .
-          </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a href="#foundation" className="rounded-full bg-sol-primary px-7 py-3.5 text-sm font-semibold text-sol-on-primary shadow-lg shadow-sol-primary/20 transition-colors hover:bg-sol-primary/90">
               Begin with the foundation →
@@ -222,6 +210,39 @@ export default function SourceOfLifePage() {
               Browse every verse
             </a>
           </div>
+          <figure className="mx-auto mt-12 max-w-3xl">
+            <a
+              href="https://youtu.be/l_WtUTEn07g"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Watch the Source of Life video on YouTube (opens in a new tab)"
+              className="group relative block aspect-video overflow-hidden rounded-3xl border border-sol-line bg-sol-card shadow-xl shadow-sol-ink/15 transition-shadow hover:shadow-2xl hover:shadow-sol-ink/25"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://i.ytimg.com/vi/l_WtUTEn07g/maxresdefault.jpg"
+                alt="Thumbnail of the Source of Life video on YouTube"
+                width={1280}
+                height={720}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <span aria-hidden className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/20">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-sol-violet shadow-xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="ml-1 h-7 w-7 sm:h-9 sm:w-9">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </span>
+            </a>
+            <figcaption className="mt-3 text-center text-sm text-sol-muted">
+              Prefer to watch first?{" "}
+              <a href="https://youtu.be/l_WtUTEn07g" target="_blank" rel="noopener noreferrer" className="font-semibold text-sol-ink underline underline-offset-4 hover:text-sol-gold">
+                Watch the video on YouTube
+              </a>
+              .
+            </figcaption>
+          </figure>
           <div id="path" className="mx-auto mt-12 max-w-3xl text-left">
             <p className={`${eyebrow} text-center`}>How this devotional is laid out</p>
             <p className="text-balance mx-auto mt-2 max-w-xl text-center text-sm text-sol-muted">
