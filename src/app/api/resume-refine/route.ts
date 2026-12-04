@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
   const answer = cleanText(body.answer, 700);
   if (!isValidEmail(email)) return NextResponse.json({ error: "email" }, { status: 400 });
   if (!requirement || answer.length < 3) return NextResponse.json({ error: "answer-short" }, { status: 400 });
-  const doc = body.doc && typeof body.doc === "object" ? (parseDoc(body.doc as Record<string, unknown>) as ResumeDoc | null) : null;
+  const doc = body.doc && typeof body.doc === "object" ? (parseDoc(body.doc as Record<string, unknown>, { allowNoJobs: true }) as ResumeDoc | null) : null;
   if (!doc) return NextResponse.json({ error: "bad-request" }, { status: 400 });
 
   // Hands the count back if the AI could not do it, so a failed try costs the person nothing.
@@ -139,5 +139,8 @@ export async function POST(req: NextRequest) {
   const parsed = await ask(payload);
   if (!parsed || !parsed.added) await giveBack();
   if (!parsed) return NextResponse.json({ error: "upstream" }, { status: 502 });
-  return NextResponse.json({ ok: true, added: parsed.added, note: parsed.note, resume: mergeRefined(doc, parsed.resume) });
+  if (!parsed.added || !parsed.resume) {
+    return NextResponse.json({ ok: true, added: false, note: parsed.note || "Add a little more detail, like where you used it and for how long." });
+  }
+  return NextResponse.json({ ok: true, added: true, note: parsed.note, resume: mergeRefined(doc, parsed.resume) });
 }

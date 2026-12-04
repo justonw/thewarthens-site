@@ -485,7 +485,9 @@ function skillItems(value: unknown): string {
 }
 
 // Reads the resume fields out of a tool call and keeps only clean, bounded values.
-export function parseDoc(i: Record<string, unknown>): ResumeDoc | null {
+// A resume with no jobs yet (a career changer with training and projects only) is real. The refine step passes
+// allowNoJobs so it can still add a skill or a course to one.
+export function parseDoc(i: Record<string, unknown>, opts: { allowNoJobs?: boolean } = {}): ResumeDoc | null {
   const experience: ResumeJob[] = objects(i.experience, 20)
     .map((j) => ({
       title: cleanText(j.title, 120),
@@ -512,7 +514,7 @@ export function parseDoc(i: Record<string, unknown>): ResumeDoc | null {
       .map((e) => ({ school: cleanText(e.school, 140), credential: cleanText(e.credential, 140), dates: cleanText(e.dates, 40) }))
       .filter((e) => e.school),
   };
-  if (!resume.name || experience.length === 0) return null;
+  if (!resume.name || (experience.length === 0 && !opts.allowNoJobs)) return null;
   return resume;
 }
 
@@ -723,7 +725,7 @@ export function buildRefineRequest(
   const forceTool = model.startsWith("claude-haiku");
   return {
     model,
-    max_tokens: 6000,
+    max_tokens: 8000,
     output_config: { effort: "low" },
     system: `${REFINE_SYSTEM}\n\nAlways answer by calling the ${REFINE_TOOL} tool exactly once. Do not write any other text.`,
     tools: [
@@ -791,7 +793,8 @@ export function mergeRefined(original: ResumeDoc, refined: ResumeDoc): ResumeDoc
   };
 }
 
-export type ParsedRefine = { ok: true; added: boolean; note: string; resume: ResumeDoc } | null;
+// resume is null when the answer was not used: the AI often sends back only a note then, and that is a normal "add more detail", not a failure.
+export type ParsedRefine = { ok: true; added: boolean; note: string; resume: ResumeDoc | null } | null;
 
 export function parseRefineResponse(data: unknown): ParsedRefine {
   const content = (data as { content?: unknown })?.content;
@@ -801,9 +804,10 @@ export function parseRefineResponse(data: unknown): ParsedRefine {
       !!b && b.type === "tool_use" && b.name === REFINE_TOOL && !!b.input && typeof b.input === "object"
   );
   if (!block) return null;
-  const resume = parseDoc(block.input);
-  if (!resume) return null;
-  return { ok: true, added: block.input.added === true, note: cleanText(block.input.note, 240), resume };
+  const added = block.input.added === true;
+  const resume = parseDoc(block.input, { allowNoJobs: true });
+  if (!resume && added) return null;
+  return { ok: true, added: added && !!resume, note: cleanText(block.input.note, 240), resume };
 }
 
 export type ParsedTailor =

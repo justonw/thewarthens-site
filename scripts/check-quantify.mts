@@ -2,7 +2,7 @@
 // the person's number and adds no other. Run after any change to src/lib/quantify.ts:
 //   node --experimental-strip-types scripts/check-quantify.mts
 import assert from "node:assert/strict";
-import { DEFAULT_QUESTION, answerHasNumber, checkRewrite, findUnquantified, hasNumber, numberQuestion, parseQuantifyResponse, quantifyScore } from "../src/lib/quantify.ts";
+import { DEFAULT_QUESTION, answerHasNumber, numberWordsToDigits, checkRewrite, findUnquantified, hasNumber, numberQuestion, parseQuantifyResponse, quantifyScore } from "../src/lib/quantify.ts";
 
 const doc: any = {
   name: "Dana", headline: "CSM", contact: [], summary: "", skills: [], training: [], education: [],
@@ -45,11 +45,22 @@ assert.match(numberQuestion("Managed cashiers and the front end"), /How many peo
 assert.match(numberQuestion("Oversaw the sales team"), /How many people/);
 assert.match(numberQuestion("Built the onboarding checklist"), /How many, how often, or how big/, "building a thing still asks how big");
 
-assert.ok(answerHasNumber("about 40") && answerHasNumber("15%") && answerHasNumber("$2,500") && !answerHasNumber("a lot") && !answerHasNumber("forty"));
+assert.ok(answerHasNumber("about 40") && answerHasNumber("15%") && answerHasNumber("$2,500") && !answerHasNumber("a lot"));
+// Number words count, so people can answer the way they would say it.
+assert.ok(answerHasNumber("forty") && answerHasNumber("about fifteen percent") && answerHasNumber("a dozen") && answerHasNumber("two hundred and fifty") && !answerHasNumber("a couple") && !answerHasNumber("one of the team"));
+assert.equal(numberWordsToDigits("about forty a week"), "about 40 a week");
+assert.equal(numberWordsToDigits("twenty-five clients"), "25 clients");
+assert.equal(numberWordsToDigits("two hundred and fifty"), "250");
+assert.equal(numberWordsToDigits("three thousand"), "3000");
+assert.equal(numberWordsToDigits("about a dozen, maybe fifteen"), "about 12, maybe 15");
+assert.equal(numberWordsToDigits("one of the team"), "one of the team", "a lone one is a word, not a figure");
+assert.equal(numberWordsToDigits("40 a week over 3 years"), "40 a week over 3 years");
 
 const original = "Resolved tickets for small business customers using Zendesk";
 assert.deepEqual(checkRewrite(original, "about 45 a day", "Resolved 45 tickets a day for small business customers using Zendesk"), { ok: true });
 assert.equal((checkRewrite(original, "45", "Resolved tickets for small business customers using Zendesk") as any).ok, false, "the number must be in the rewrite");
+assert.deepEqual(checkRewrite(original, "about 45 a day for 3 years", "Resolved 45 tickets a day for small business customers using Zendesk"), { ok: true }, "a detailed answer needs only its main figure in the bullet");
+assert.deepEqual(checkRewrite(original, "forty", "Resolved 40 tickets for small business customers using Zendesk"), { ok: true }, "words work as figures");
 assert.equal((checkRewrite(original, "45", "Resolved 45 tickets for 120 small business customers using Zendesk") as any).ok, false, "no other number may be added");
 assert.equal((checkRewrite(original, "45", "Managed a billing migration for enterprise clients, 45 cases") as any).ok, false, "it must still be the same bullet");
 assert.equal((checkRewrite("Raised the review rating from 3.9 to 4.5 by resolving escalated issues", "30", "Raised the review rating from 3.9 to 4.5 by resolving 30 escalated issues") as any).ok, true, "numbers already in the bullet are kept");

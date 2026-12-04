@@ -40,6 +40,9 @@ const input =
   "w-full rounded-xl border border-border-subtle bg-background px-3 py-2 text-sm outline-none focus:border-blue-500/50";
 
 const refineErrors: Record<string, string> = {
+  "answer-short": "Add a little more detail, like where you used it and for how long.",
+  "bad-request": "We couldn't read your resume to add that. Make sure your name and at least one job are filled in above, then try again.",
+  unavailable: "Quick updates aren't available right now. You can still edit your resume by hand.",
   "refine-limit": "You've used this month's quick updates. You can still edit your resume by hand.",
   "slow-down": "That was a lot of tries in a short time. Wait a few minutes and try again.",
   upstream: "That didn't work this time. Try again in a moment.",
@@ -275,11 +278,26 @@ export default function ResultView({
   const [numStat, setNumStat] = useState({ open: 0, total: 0, visible: false });
   const onGapStatus = useCallback((x: { open: number; total: number; visible: boolean }) => setGapStat((p) => (p.open === x.open && p.total === x.total && p.visible === x.visible ? p : x)), []);
   const onNumStatus = useCallback((x: { open: number; total: number; visible: boolean }) => setNumStat((p) => (p.open === x.open && p.total === x.total && p.visible === x.visible ? p : x)), []);
+  // On a phone the thing to jump to can be many screens down, and the page keeps shifting while it settles, which cuts a
+  // smooth scroll short. So: wait for the place to exist (the Resume tab may still be opening), jump straight there,
+  // check we landed and correct if not, and flash the place so the person can see where they are.
   function jumpTo(id: string, focus = false) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (focus) window.setTimeout(() => el.focus(), 350);
+    let tries = 0;
+    const go = () => {
+      const el = document.getElementById(id);
+      if (!el || el.getClientRects().length === 0) {
+        if (tries++ < 12) window.setTimeout(go, 120);
+        return;
+      }
+      el.scrollIntoView({ behavior: "auto", block: "center" });
+      window.setTimeout(() => {
+        const top = el.getBoundingClientRect().top;
+        if (top < 60 || top > window.innerHeight - 100) el.scrollIntoView({ behavior: "auto", block: "center" });
+      }, 400);
+      el.animate?.([{ boxShadow: "0 0 0 5px rgba(245,158,11,0.55)" }, { boxShadow: "0 0 0 5px rgba(245,158,11,0)" }], { duration: 2000, easing: "ease-out" });
+      if (focus) window.setTimeout(() => el.focus({ preventScroll: true }), 450);
+    };
+    go();
   }
   // Missing contact details already have their own line, so they are not counted again under "Resume check".
   const otherFlags = ats.rows.filter((r) => r.status === "flag" && r.id !== "contact");
@@ -289,7 +307,7 @@ export default function ResultView({
       ? { id: "contact", label: "Contact details", detail: `No ${missingContact} made it onto the resume. A recruiter needs a way to reach you.`, state: "fix", action: { label: "Add it", onClick: () => jumpTo("rt-contact-fix", true) } }
       : { id: "contact", label: "Contact details", detail: "Your email and phone are on it.", state: "ok" },
     otherFlags.length > 0
-      ? { id: "checks", label: "Resume check", detail: `${otherFlags.map((r) => r.label).join(", ")}.`, state: "fix", action: { label: "See what", onClick: () => jumpTo(otherFlags[0] ? `check-${otherFlags[0].id}` : "resume-check") } }
+      ? { id: "checks", label: "Resume check", detail: otherFlags.map((r) => `${r.label}: ${r.detail}`).join("\n"), state: "fix", action: { label: "Show me", onClick: () => jumpTo(otherFlags[0] ? `check-${otherFlags[0].id}` : "resume-check") } }
       : { id: "checks", label: "Resume check", detail: `All ${ats.rows.length} checks pass.`, state: "ok" },
   ];
   // The kit: every part a finished resume leads to, in the order a job search happens, each marked done or needing something.

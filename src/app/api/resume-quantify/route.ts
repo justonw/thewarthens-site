@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { RESUME_MODEL } from "@/lib/resume-tailor";
-import { QUANTIFY_PER_EMAIL_PER_MONTH, QUANTIFY_PER_MONTH, answerHasNumber, buildQuantifyRequest, checkRewrite, parseQuantifyResponse } from "@/lib/quantify";
+import { QUANTIFY_PER_EMAIL_PER_MONTH, QUANTIFY_PER_MONTH, answerHasNumber, buildQuantifyRequest, checkRewrite, numberWordsToDigits, parseQuantifyResponse } from "@/lib/quantify";
 import { getKv, bumpCounter, monthKey, emailKey } from "@/lib/resume-limits";
 import { isLiveHost } from "@/lib/coaching-recipients";
 
@@ -92,7 +92,8 @@ export async function POST(req: NextRequest) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   if (!isValidEmail(email)) return NextResponse.json({ error: "email" }, { status: 400 });
   const bullet = clean(body.bullet, 400);
-  const answer = clean(body.answer, 200);
+  // "forty a week" is as good as "40 a week": words become digits first, so the person can answer the way they would say it.
+  const answer = numberWordsToDigits(clean(body.answer, 240));
   if (bullet.length < 10) return NextResponse.json({ error: "bad-request" }, { status: 400 });
   // The number is the whole point, so an answer with none is sent back for the person to fix, at no cost.
   if (!answerHasNumber(answer)) return NextResponse.json({ error: "no-number" }, { status: 400 });
@@ -123,21 +124,19 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const payload = JSON.stringify(
-    buildQuantifyRequest(
-      {
-        bullet,
-        title: clean(body.title, 120),
-        company: clean(body.company, 120),
-        current: body.current === true,
-        question: clean(body.question, 300),
-        answer,
-      },
-      MODEL
-    )
-  );
-  const rewritten = await ask(payload);
-  const verdict = rewritten ? checkRewrite(bullet, answer, rewritten) : null;
+  const input = { bullet, title: clean(body.title, 120), company: clean(body.company, 120), current: body.current === true, question: clean(body.question, 300), answer };
+  let rewritten = await ask(JSON.stringify(buildQuantifyRequest(input, MODEL)));
+  let verdict = rewritten ? checkRewrite(bullet, answer, rewritten) : null;
+  // A rewrite that breaks a rule is tried once more, told what was wrong, before the person sees a problem.
+  if (rewritten && verdict && !verdict.ok) {
+    console.error("resume-quantify first rewrite refused:", verdict.why);
+    const fix = `${verdict.why}. Use the person's figure exactly as they gave it, keep the bullet's own wording, and add no other number.`;
+    const again = await ask(JSON.stringify(buildQuantifyRequest({ ...input, fix }, MODEL)));
+    if (again) {
+      rewritten = again;
+      verdict = checkRewrite(bullet, answer, again);
+    }
+  }
   if (!rewritten || !verdict?.ok) {
     await giveBack();
     if (rewritten && verdict && !verdict.ok) console.error("resume-quantify refused a rewrite:", verdict.why);

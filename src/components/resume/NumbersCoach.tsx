@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { ResumeDoc } from "@/lib/resume-tailor";
-import { answerHasNumber, findUnquantified, numberQuestion, quantifyScore, type BulletRef } from "@/lib/quantify";
+import { answerHasNumber, findUnquantified, numberWordsToDigits, numberQuestion, quantifyScore, type BulletRef } from "@/lib/quantify";
 import { track } from "@/lib/track";
 
 // "Make your bullets measurable": the bullets with no number, each with one plain question. A real figure goes in, and
@@ -10,11 +10,11 @@ import { track } from "@/lib/track";
 // bullet they skip is left alone. Shown under the gap coach on a finished resume.
 
 const errors: Record<string, string> = {
-  "no-number": "Type it as a number, like 40 or 15%.",
+  "no-number": "Add a number to your answer, like 40, 15%, or \"about forty a week\".",
   "quantify-limit": "You've used this month's number updates. You can still edit any bullet by hand.",
   "slow-down": "That was a lot of tries in a short time. Wait a few minutes and try again.",
   upstream: "That didn't work this time. Try again in a moment.",
-  refused: "That didn't come out right. Try the number again, or edit the bullet by hand.",
+  refused: "We couldn't work that in without changing what your bullet says, and it didn't use up an update. Try just the main number, like 40, or tap the bullet above and type it in yourself.",
   cap: "We've reached our limit for number updates this month. You can still edit any bullet by hand.",
   unavailable: "Number updates aren't available right now. You can still edit any bullet by hand.",
   email: "Add your email address on the resume form first. It only counts your monthly updates.",
@@ -35,7 +35,7 @@ function Item({ item, onAdd, onSkip }: { item: BulletRef; onAdd: (answer: string
     }
     setBusy(true);
     setProblem("");
-    const result = await onAdd(answer.trim());
+    const result = await onAdd(numberWordsToDigits(answer.trim()));
     setBusy(false);
     if (result) setProblem(result);
   }
@@ -59,10 +59,10 @@ function Item({ item, onAdd, onSkip }: { item: BulletRef; onAdd: (answer: string
               setAnswer(e.target.value);
               setProblem("");
             }}
-            maxLength={120}
+            maxLength={160}
             inputMode="text"
             autoComplete="off"
-            placeholder="For example, 40 or 15%"
+            placeholder="For example, 40, 15%, or about 40 a week"
             className="min-h-11 w-full rounded-xl border border-border-subtle bg-background px-3 py-2 text-base outline-none focus:border-blue-500/50"
           />
           <div className="flex gap-2">

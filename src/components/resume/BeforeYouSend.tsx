@@ -85,7 +85,7 @@ export default function BeforeYouSend({
             <Mark ok={i.state === "ok"} />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold">{i.label}</p>
-              <p className="text-sm text-foreground-muted">{i.detail}</p>
+              <p className="whitespace-pre-line text-sm text-foreground-muted">{i.detail}</p>
             </div>
             {i.state === "fix" && i.action && (
               <button type="button" onClick={i.action.onClick} className={smallButton}>
