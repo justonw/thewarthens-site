@@ -52,6 +52,12 @@ export default function Footer() {
                 Explore Tech Journey
               </Link>
               <Link
+                href="/careers"
+                className="py-1 text-sm text-foreground-muted transition-colors hover:text-foreground max-sm:py-2"
+              >
+                Careers: Find Your Goal
+              </Link>
+              <Link
                 href="/tech#quiz"
                 className="py-1 text-sm text-foreground-muted transition-colors hover:text-foreground max-sm:py-2"
               >

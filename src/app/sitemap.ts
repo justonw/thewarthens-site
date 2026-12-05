@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes: { path: string; priority: number; lastModified: Date }[] = [
     { path: "", priority: 1, lastModified: SITE_LAST_UPDATED },
     { path: "/tech", priority: 0.9, lastModified: SITE_LAST_UPDATED },
+    { path: "/careers", priority: 0.9, lastModified: new Date("2026-12-04") },
     { path: "/about", priority: 0.7, lastModified: new Date("2026-11-16") },
     { path: "/privacy", priority: 0.3, lastModified: new Date("2026-11-20") },
     { path: "/terms", priority: 0.3, lastModified: new Date("2026-11-20") },

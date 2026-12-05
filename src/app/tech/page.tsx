@@ -297,6 +297,13 @@ export default function TechJourneyPage() {
       </section>
 
       <section id="learn" className="mx-auto max-w-5xl scroll-mt-32 px-6 pb-4">
+        <p className="mb-4 text-center text-sm text-foreground-muted">
+          Would you rather start from what you want?{" "}
+          <Link href="/careers" className="font-semibold text-blue-600 underline underline-offset-2 hover:text-blue-700">
+            Pick your goal on the Careers page
+          </Link>
+          .
+        </p>
         <Reveal>
           <CourseSection
             title={freeResources.title}

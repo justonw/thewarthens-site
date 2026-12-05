@@ -8,16 +8,18 @@ import { usePathname } from "next/navigation";
 // are bold type with thin dividers between them, and the current page is indigo with a thick underline. (An underline
 // adds no width, so all the tabs still fit on a small phone.)
 
-type Item = { href: string; label: string; short: string; wideOnly?: boolean; cta?: boolean; firstOnPhone?: boolean; also?: string[] };
+type Item = { href: string; label: string; short: string; wideOnly?: boolean; cta?: boolean; firstOnPhone?: boolean; hideOnPhone?: boolean; also?: string[] };
 
 const items: Item[] = [
   // The logo already goes home, so this tab only shows where there is plenty of room.
   { href: "/", label: "Home", short: "Home", wideOnly: true },
   { href: "/tech", label: "Tech Journey", short: "Tech", firstOnPhone: true },
+  { href: "/careers", label: "Careers", short: "Careers" },
   { href: "/resume", label: "Resume Builder", short: "Resume" },
   { href: "/techjr", label: "Tech Jr.", short: "Tech Jr." },
   { href: "/faith", label: "Faith Journey", short: "Faith", also: ["/jesus", "/magnets", "/source-of-life"] },
-  { href: "/tech/coaching", label: "1:1 Coaching", short: "Coaching" },
+  // No room for this one on a phone once Careers joined the menu; coaching is linked from Tech, Careers, and the footer.
+  { href: "/tech/coaching", label: "1:1 Coaching", short: "Coaching", hideOnPhone: true },
   { href: "/contact", label: "Contact", short: "Contact", cta: true },
 ];
 
@@ -49,7 +51,7 @@ export default function HeaderNav() {
                 : "border-transparent text-slate-800 hover:text-indigo-800 sm:bg-white sm:shadow-[0_1px_2px_rgba(15,23,42,0.10),0_4px_10px_-3px_rgba(15,23,42,0.16)] sm:ring-1 sm:ring-slate-900/[0.07] sm:hover:-translate-y-0.5 sm:hover:shadow-[0_2px_4px_rgba(15,23,42,0.12),0_10px_18px_-6px_rgba(15,23,42,0.28)]"
             }`;
         return (
-          <Link key={it.href} href={it.href} aria-current={on ? "page" : undefined} className={`${cls} ${it.wideOnly ? "hidden lg:inline-block" : ""}`}>
+          <Link key={it.href} href={it.href} aria-current={on ? "page" : undefined} className={`${cls} ${it.wideOnly ? "hidden lg:inline-block" : ""} ${it.hideOnPhone ? "max-sm:hidden" : ""}`}>
             <span className="xl:hidden">{it.short}</span>
             <span className="hidden xl:inline">{it.label}</span>
           </Link>

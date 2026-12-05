@@ -20,6 +20,7 @@
 ## Tech Journey (adults changing careers)
 
 - [Tech Journey](https://thewarthens.com/tech): Career quiz, pay snapshots, resume checklist, and Start Here guides for tech sales, cybersecurity, coding, and data analytics.
+- [Careers: pick your goal](https://thewarthens.com/careers): Career goals (switch into tech, tech sales, skilled trades, business, healthcare) with the free path first, typical entry-level pay, and the training programs we partner with. Partner links are labeled.
 - [Hype vs. Reality: is a tech career worth it?](https://thewarthens.com/tech/guides): Honest guides to tech sales, software engineering, and cybersecurity that check training marketing against real hiring data.
 - [Start learning tech for free](https://thewarthens.com/tech/start-here): Step-by-step free paths into tech sales, cybersecurity, coding, and data analytics.
 - [Resume Builder](https://thewarthens.com/resume): Add your resume and a job posting (or its link) to get a tailored, scanner-friendly resume and an optional matching cover letter as PDF and Word files, built only from your real experience. Two free builds per email.
