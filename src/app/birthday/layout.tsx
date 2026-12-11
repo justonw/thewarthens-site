@@ -11,16 +11,16 @@ const newsreader = Newsreader({
 
 // A private link: search engines are told not to list it, and it is not in the sitemap.
 export const metadata: Metadata = {
-  title: "You're invited: Atiya's Birthday Lunch",
-  description: "Click to reveal the details, and tell us how many people are coming.",
+  title: "Thank you, family! Atiya's birthday photos",
+  description: "See the photos, keep them, and add your own.",
   robots: { index: false, follow: false, nocache: true },
   openGraph: {
-    title: "You're invited: Atiya's Birthday Lunch",
-    description: "Click to reveal the details. Tell us how many people are coming.",
+    title: "Thank you, family! Atiya's birthday photos",
+    description: "See the photos, keep them, and add your own.",
     type: "website",
     url: "https://thewarthens.com/birthday",
   },
-  twitter: { card: "summary_large_image", title: "You're invited: Atiya's Birthday Lunch", description: "Click to reveal the details. Tell us how many people are coming." },
+  twitter: { card: "summary_large_image", title: "Thank you, family! Atiya's birthday photos", description: "See the photos, keep them, and add your own." },
 };
 
 export default function BirthdayLayout({ children }: { children: ReactNode }) {
