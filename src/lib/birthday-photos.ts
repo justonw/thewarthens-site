@@ -61,7 +61,10 @@ export async function photoStore(live: boolean): Promise<Store> {
         return blobs.map((b) => b.key);
       },
       async get(key) {
-        return store.get(key, { type: "arrayBuffer" });
+        // On the live site, asking for a key that is not there stalls for about 30 seconds (the library
+        // retries the refusal), so check that it exists first.
+        const { blobs } = await store.list({ prefix: key });
+        return blobs.some((b) => b.key === key) ? store.get(key, { type: "arrayBuffer" }) : null;
       },
       async set(key, value) {
         await store.set(key, value);
