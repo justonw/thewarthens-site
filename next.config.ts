@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/ocr/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
   },
+  // A passphrase-locked page. The file holds only scrambled text.
+  async rewrites() {
+    return [{ source: "/ourstudy", destination: "/ourstudy.html" }];
+  },
   async redirects() {
     return [
       {
