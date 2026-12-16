@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/faith/women-who-seek", priority: 0.7, lastModified: new Date("2026-11-28") },
     { path: "/faith/present-but-missing", priority: 0.7, lastModified: new Date("2026-11-07") },
     { path: "/faith/15-years-in-ministry", priority: 0.7, lastModified: new Date("2026-11-26") },
+    { path: "/faith/leaving-your-church", priority: 0.8, lastModified: new Date("2026-12-16") },
     ...guides.map((g) => ({
       path: `/tech/guides/${g.slug}`,
       priority: 0.7,

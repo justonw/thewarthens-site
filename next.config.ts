@@ -69,6 +69,12 @@ const nextConfig: NextConfig = {
         destination: "/faith/15-years-in-ministry",
         permanent: false,
       },
+      // Short link for the "Should you leave your church?" page, for a video description or a pinned comment.
+      {
+        source: "/leaving-church",
+        destination: "/faith/leaving-your-church",
+        permanent: false,
+      },
       // Short link for Source of Life, to say out loud or put on a QR code or a slide.
       {
         source: "/source",

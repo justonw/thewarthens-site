@@ -79,6 +79,29 @@ const ministryWords = [
 
 export const shelves: Shelf[] = [
   {
+    id: "leaving-church",
+    name: "Church and leaving",
+    question: "Should you stay or go?",
+    intro: "For anyone wondering about their church: when to leave, how to tell if a church is controlling, and what NAR and Word of Faith mean.",
+    items: [
+      {
+        href: "/faith/leaving-your-church",
+        title: "Should You Leave Your Church?",
+        blurb: "Three signs from a former pastor, the questions to ask before you decide, and what Scripture says. Plus plain answers on controlling churches, NAR and Word of Faith.",
+        kind: "Resource, with video",
+        cta: "Read the guide and watch",
+        author: "Juston and Atiya Warthen",
+        featured: true,
+        parts: [
+          { label: "Sign 1: Using scripture out of context", href: "/faith/leaving-your-church#sign-1" },
+          { label: "Sign 2: Conformity is disguised as unity", href: "/faith/leaving-your-church#sign-2" },
+          { label: "Sign 3: You are on the verge of self-destructing", href: "/faith/leaving-your-church#sign-3" },
+          { label: "Is my church a cult?", href: "/faith/leaving-your-church#controlling" },
+        ],
+      },
+    ],
+  },
+  {
     id: "ministry",
     name: "Ministry and calling",
     question: "How do you serve God without being ruled by people?",
