@@ -7,7 +7,10 @@ const nextConfig: NextConfig = {
   },
   // A passphrase-locked page. The file holds only scrambled text.
   async rewrites() {
-    return [{ source: "/ourstudy", destination: "/ourstudy.html" }];
+    return [
+      { source: "/ourstudy", destination: "/ourstudy.html" },
+      { source: "/spiritual-authority", destination: "/spiritual-authority.html" },
+    ];
   },
   async redirects() {
     return [
