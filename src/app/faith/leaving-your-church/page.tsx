@@ -16,7 +16,6 @@ import {
   LC_TITLE,
   LC_VIDEO_DURATION,
   LC_VIDEO_ID,
-  LC_VIDEO_SECONDS,
   LC_VIDEO_TITLE,
   LC_VIDEO_UPLOADED,
   NKJV_NOTICE,
@@ -143,12 +142,6 @@ const apostolicQuestions = [
   "Does anything said from the stage add to or replace Scripture?",
   "What does the church teach about politics and government, and can you disagree?",
 ];
-
-const passageCount = signs.flatMap((s) => s.blocks).reduce(
-  (n, b) => n + (b.kind === "scripture" ? b.passages.filter((p) => p.version !== "His own writing").length : 0),
-  markerScripture.length + testScripture.length + apostleScripture.length + givingScripture.length,
-);
-const videoMinutes = Math.round(LC_VIDEO_SECONDS / 60);
 
 /* ------------------------------------------------------------------ small pieces */
 
@@ -326,7 +319,7 @@ export default function LeavingYourChurchPage() {
 
       {/* ------------------------------------------------ hero */}
       <header className="sol-night relative isolate overflow-hidden bg-sol-paper text-sol-ink" style={heroBackground}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-24 pt-12 sm:pt-16 lg:grid-cols-[1.02fr_1fr] lg:gap-14 lg:pb-28 lg:pt-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-14 pt-12 sm:pt-16 lg:grid-cols-[1.02fr_1fr] lg:gap-14 lg:pb-20 lg:pt-20">
           <div className="text-center lg:text-left">
             <p className={`inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 ${eyebrow} text-sol-spark`}>
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-sol-spark" />
@@ -363,33 +356,9 @@ export default function LeavingYourChurchPage() {
                 <YouTubeFacade videoId={LC_VIDEO_ID} title={LC_VIDEO_TITLE} poster={LC_THUMB} alt={LC_THUMB_ALT} />
               </div>
             </div>
-            <p className="relative mt-3 text-center text-xs text-white/55">Thumbnail art is an illustration. It is not a real family.</p>
           </div>
         </div>
       </header>
-
-      {/* ------------------------------------------------ at a glance */}
-      <div className="relative z-10 mx-auto -mt-12 max-w-5xl px-6">
-        <Reveal>
-          <dl className="grid grid-cols-2 divide-sol-line overflow-hidden rounded-3xl border border-sol-line bg-sol-card shadow-2xl shadow-sol-ink/15 md:grid-cols-4 md:divide-x">
-            {[
-              { n: `${videoMinutes}`, unit: "min", label: "Video, start to finish", accent: "violet" as Accent },
-              { n: `${signs.length}`, unit: "", label: "Signs we saw", accent: "sky" as Accent },
-              { n: `${markers.length}`, unit: "", label: "Warning markers to know", accent: "rose" as Accent },
-              { n: `${passageCount}`, unit: "", label: "Scripture passages", accent: "violet" as Accent },
-            ].map((s, i) => (
-              <div key={s.label} className={`px-4 py-6 text-center sm:py-7 ${i < 2 ? "border-b border-sol-line md:border-b-0" : ""}`}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd>
-                  <span className={`font-sol text-5xl font-semibold leading-none ${accents[s.accent].text}`}>{s.n}</span>
-                  {s.unit ? <span className="ml-1 font-sol text-xl text-sol-muted">{s.unit}</span> : null}
-                  <span aria-hidden className="mt-2 block text-sm text-sol-muted">{s.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-      </div>
 
       <SectionNav items={navItems} />
 

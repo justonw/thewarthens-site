@@ -47,7 +47,7 @@ export default function YouTubeFacade({
       <span aria-hidden className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
       <span aria-hidden className="absolute inset-0 grid place-items-center">
         <span className="grid h-16 w-16 place-items-center rounded-full bg-white/95 shadow-xl shadow-black/40 transition-transform group-hover:scale-110 sm:h-20 sm:w-20">
-          <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 text-sol-ink sm:h-9 sm:w-9" fill="currentColor">
+          <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 text-[#0b0d22] sm:h-9 sm:w-9" fill="currentColor">
             <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
           </svg>
         </span>

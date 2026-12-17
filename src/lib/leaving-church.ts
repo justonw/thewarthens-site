@@ -25,7 +25,6 @@ export const LC_VIDEO_ID = "sUHYPpCSnSE";
 export const LC_VIDEO_TITLE = "We Left our Church after these 3 SIGNS";
 export const LC_VIDEO_UPLOADED = "2026-12-16";
 export const LC_VIDEO_DURATION = "PT19M15S";
-export const LC_VIDEO_SECONDS = 1155;
 export const LC_THUMB = "/faith/leaving-church-thumbnail.jpg";
 export const LC_THUMB_ALT =
   "Video thumbnail: a worried couple holds an offering envelope in a church while a house with a notice on the door is shown on the right, with Juston looking concerned and the words THIS IS BAD.";
