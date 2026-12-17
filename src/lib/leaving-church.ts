@@ -338,15 +338,15 @@ export const signs: Sign[] = [
 
 // What to look for in a controlling church. Each marker is something a person can check, not a label for any church.
 export const markers = [
-  { title: "Questions are treated as rebellion", text: "Asking about a teaching is called pride, a bad attitude or a lack of faith." },
-  { title: "The leader's word outweighs Scripture", text: "A personal 'word' or opinion from the leader is expected to be obeyed even when you cannot find it in the Bible." },
-  { title: "No real accountability", text: "One person or one family makes the decisions, and no group of elders can overrule them." },
-  { title: "Leaving has a cost", text: "People who leave are shunned, talked about or told they are out of God's will." },
-  { title: "You cannot talk about problems", text: "Speaking about a problem out loud makes you the problem. This is sometimes called the can't talk rule." },
-  { title: "Money is tied to blessing or curse", text: "Giving is pushed hard, with a promise of favor if you give and a warning if you do not." },
-  { title: "Image comes before truth", text: "How things look matters more than what is true, and mistakes are hidden." },
-  { title: "Love has to be earned", text: "You are accepted when you obey and perform, and pushed to the edge when you do not." },
-  { title: "Only this group is right", text: "The group is treated as the only place where you can be right with God." },
+  { title: "Questions are treated as rebellion", text: "Asking about a teaching is called pride, a bad attitude or a lack of faith.", cite: ["voros", "enroth-ai", "lifton-page"] },
+  { title: "The leader's word outweighs Scripture", text: "A personal 'word' or opinion from the leader is expected to be obeyed even when you cannot find it in the Bible.", cite: ["voros", "lifton-page"] },
+  { title: "No real accountability", text: "One person or one family makes the decisions, and no group of elders can overrule them.", cite: ["enroth-probe", "voros"] },
+  { title: "Leaving has a cost", text: "People who leave are shunned, talked about or told they are out of God's will.", cite: ["enroth-ai", "enroth-probe", "lifton-page"] },
+  { title: "You cannot talk about problems", text: "Speaking about a problem out loud makes you the problem. This is sometimes called the can't talk rule.", cite: ["voros"] },
+  { title: "Money is tied to blessing or curse", text: "Giving is pushed hard, with a promise of favor if you give and a warning if you do not.", cite: ["enroth-probe"] },
+  { title: "Image comes before truth", text: "How things look matters more than what is true, and mistakes are hidden.", cite: ["voros"] },
+  { title: "Love has to be earned", text: "You are accepted when you obey and perform, and pushed to the edge when you do not.", cite: ["voros", "lifton-page"] },
+  { title: "Only this group is right", text: "The group is treated as the only place where you can be right with God.", cite: ["enroth-ai", "enroth-probe", "lifton-page"] },
 ];
 
 export const markerScripture: Passage[] = [
@@ -416,7 +416,7 @@ export const leaveWell = [
   { title: "Keep meeting with believers and keep reading Scripture", text: "Hebrews 10:24-25 asks us not to stop meeting together. Reading the Bible yourself, as the Bereans did, protects you wherever you go next." },
 ];
 
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; cite?: string[] };
 
 export const faqs: Faq[] = [
   {
@@ -433,11 +433,13 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is the New Apostolic Reformation (NAR)?",
-    a: "NAR is a name for a loosely connected group of charismatic churches and leaders who teach that the offices of apostle and prophet continue today. The term is usually credited to the late C. Peter Wagner. It is not a denomination, many leaders reject the label, and you cannot tell if a church is part of it just because a leader is called an apostle. Many sincere, caring believers attend these churches. We treat it as something to be mindful of, not something to fear.",
+    a: "NAR is a name for a loosely connected group of charismatic churches and leaders who teach that the offices of apostle and prophet continue today. The term is usually credited to the late C. Peter Wagner and dates from the 1990s. It is not a denomination, some leaders who are described this way reject the label, and you cannot tell if a church is part of it just because a leader is called an apostle. Many sincere, caring believers attend these churches. We treat it as something to be mindful of, not something to fear.",
+    cite: ["faithtoday", "wiki-nar", "mattera"],
   },
   {
     q: "What is the Word of Faith movement?",
-    a: "Word of Faith is a charismatic stream that teaches that faith, and the words you speak, release God's promises, including health and money. It is traced to E. W. Kenyon and was spread by Kenneth Hagin. It overlaps with the prosperity gospel and with seed-faith giving. Not everyone who uses these words teaches the same thing, and many people in these churches are sincere and generous. We treat it as an area to be mindful of: test each claim against Scripture.",
+    a: "Word of Faith is a charismatic stream that teaches that faith, and the words you speak, release God's promises, including health and money. Many scholars trace it to E. W. Kenyon, and Kenneth Hagin is widely credited with spreading it. It overlaps with the prosperity gospel and with seed-faith giving. Not everyone who uses these words teaches the same thing, and many people in these churches are sincere and generous. We treat it as an area to be mindful of: test each claim against Scripture.",
+    cite: ["wiki-wof", "wiki-kenyon", "wiki-hagin"],
   },
   {
     q: "Does giving first fruits in January make God bless the rest of your year?",
@@ -462,17 +464,118 @@ export const related = [
   { href: "/jesus", title: "Why we believe in Jesus", blurb: "Atiya's story and Juston's story." },
 ];
 
-export const sources = [
-  { label: "David Johnson and Jeff VanVonderen, The Subtle Power of Spiritual Abuse (Bethany House, 1991)" },
-  { label: "Ronald M. Enroth, Churches That Abuse (Zondervan, 1992)" },
-  { label: "Robert Jay Lifton, Thought Reform and the Psychology of Totalism (1961)" },
-  { label: "Janja Lalich, on thought reform and group influence", href: "https://janjalalich.com/blog/thought-reform-system/" },
-  { label: "International Cultic Studies Association (ICSA)", href: "https://www.icsahome.com" },
-  { label: "Faith Today, \"New Apostolic Reformation\" (May-June 2021)", href: "https://faithtoday.ca/Magazines/2021-May-Jun/New-Apostolic-Reformation" },
-  { label: "Christian Post, \"10 New Apostolic Reformation Myths\" (a view from inside the movement)", href: "https://christianpost.com/voices/10-new-apostolic-reformation-myths.html" },
-  { label: "C. Peter Wagner, Churchquake! (1999) and Dominion! (2008)" },
-  { label: "Slate, \"Oral Roberts Launched the Prosperity Gospel\" (2009)", href: "https://slate.com/news-and-politics/2009/12/oral-roberts-launched-the-prosperity-gospel.html" },
+// Every fact on this page that comes from outside our own story is tied to a numbered source here.
+// `used` says in plain words what the source supports. Books are listed so you can find the original.
+// Rules: only cite what we have read ourselves on the page linked, say when a source is an opinion piece, and say
+// when a source is a summary of a book we have not quoted directly.
+export type SourceRef = { id: string; label: string; href?: string; used: string; note?: string };
+
+export const sources: SourceRef[] = [
+  {
+    id: "voros",
+    label: "J. Frederic Voros Jr., \"A New Kind of Abuse,\" Dialogue: A Journal of Mormon Thought, vol. 26, no. 1 (1993)",
+    href: "https://www.dialoguejournal.com/articles/a-new-kind-of-abuse-the-subtle-power-of-spiritual-abuse/",
+    used: "The can't talk rule, leaders who treat questions as a challenge to God, image coming before truth, acceptance that has to be earned, secrecy, and why not every disagreement is abuse.",
+    note: "A book review of the two books listed next. The journal is about Mormon thought, but the review covers books written about evangelical churches.",
+  },
+  {
+    id: "jv",
+    label: "David Johnson and Jeff VanVonderen, The Subtle Power of Spiritual Abuse (Bethany House, 1991)",
+    used: "The book behind the can't talk rule and the points about image and performance. We cite it through the review above.",
+  },
+  {
+    id: "enroth-ai",
+    label: "Apologetics Index, summary of Ronald Enroth's Churches That Abuse",
+    href: "https://www.apologeticsindex.org/c51.html",
+    used: "Signs such as control-oriented leadership, spiritual elitism, suppression of dissent and painful exits.",
+    note: "Summaries of Enroth's book give lists of different lengths (8 to 10 items), so treat each as a summary and not as the book's own wording.",
+  },
+  {
+    id: "enroth-probe",
+    label: "Kerby Anderson, \"Spiritual Abuse,\" Probe Ministries",
+    href: "https://probe.org/spiritual-abuse",
+    used: "Leaders who answer to no one, time and money requirements, a spiritual-elite view of the group, and pain or harassment when people leave.",
+    note: "A summary of Enroth's book by a Christian ministry.",
+  },
+  {
+    id: "enroth-book",
+    label: "Ronald M. Enroth, Churches That Abuse (Zondervan, 1992)",
+    used: "The book the two summaries above describe.",
+  },
+  {
+    id: "lifton-page",
+    label: "Lalich Center on Cults and Coercion, \"Thought-Reform System: Eight Psychological Criteria\"",
+    href: "https://lalichcenter.org/blog/thought-reform-system/",
+    used: "Lifton's eight criteria: milieu control, mystical manipulation, demand for purity, cult of confession, sacred science, loaded language, doctrine over person, and dispensing of existence.",
+    note: "The page says it is based on Robert Jay Lifton and adapted from Take Back Your Life by Janja Lalich and Madeleine Tobias (2006). The old address janjalalich.com forwards here.",
+  },
+  {
+    id: "lifton-book",
+    label: "Robert Jay Lifton, Thought Reform and the Psychology of Totalism (W. W. Norton, 1961)",
+    used: "The original study of how groups control thinking. Lifton's eight criteria come from this book.",
+  },
+  {
+    id: "icsa",
+    label: "International Cultic Studies Association (ICSA)",
+    href: "https://www.icsahome.com",
+    used: "Information for people who are in or have left high-control groups.",
+  },
+  {
+    id: "faithtoday",
+    label: "James A. Beverley, \"New Apostolic Reformation,\" Faith Today (May-June 2021)",
+    href: "https://faithtoday.ca/Magazines/2021-May-Jun/New-Apostolic-Reformation",
+    used: "Wagner's place in the movement and how leaders describe their churches as apostolically led.",
+    note: "Written by a seminary research professor who is critical of parts of the movement.",
+  },
+  {
+    id: "wiki-nar",
+    label: "Wikipedia, \"New Apostolic Reformation\"",
+    href: "https://en.wikipedia.org/wiki/New_Apostolic_Reformation",
+    used: "The term and its 1990s origin, Wagner's 2008 book Dominion!, the seven areas of the Seven Mountain Mandate, and that it is a loose movement with no formal membership.",
+    note: "Wikipedia can be edited by anyone, so we use it only for the overview and check it against the other sources here.",
+  },
+  {
+    id: "mattera",
+    label: "Joseph Mattera, \"10 New Apostolic Reformation myths,\" Christian Post (March 1, 2025)",
+    href: "https://christianpost.com/voices/10-new-apostolic-reformation-myths.html",
+    used: "A view that the NAR is not a denomination and that using the word apostolic does not make a church part of it.",
+    note: "An opinion piece. The author founded a coalition of apostolic leaders and defends the movement.",
+  },
+  {
+    id: "wiki-wof",
+    label: "Wikipedia, \"Word of Faith\"",
+    href: "https://en.wikipedia.org/wiki/Word_of_Faith",
+    used: "A short description of the movement and of its teaching on faith, spoken words, health and money.",
+    note: "Wikipedia can be edited by anyone. This article cites scholarly work, including Milmon F. Harrison, Righteous Riches (Oxford University Press, 2005).",
+  },
+  {
+    id: "wiki-kenyon",
+    label: "Wikipedia, \"E. W. Kenyon\"",
+    href: "https://en.wikipedia.org/wiki/E._W._Kenyon",
+    used: "Kenyon's dates (1867 to 1948) and that he was a Baptist minister. It also notes that writers disagree about where his ideas came from.",
+  },
+  {
+    id: "wiki-hagin",
+    label: "Wikipedia, \"Kenneth E. Hagin\"",
+    href: "https://en.wikipedia.org/wiki/Kenneth_E._Hagin",
+    used: "Hagin's dates (1917 to 2003), that he started his own ministry in 1963, and that he is described as a pioneer who followed Kenyon.",
+  },
+  {
+    id: "roberts",
+    label: "Larry D. Griffin, \"Roberts, Oral,\" Scribner Encyclopedia of American Lives (on Encyclopedia.com)",
+    href: "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/roberts-oral",
+    used: "Oral Roberts's 1970 book Miracle of Seed-Faith and its idea that a gift is a seed that returns a harvest.",
+  },
+  {
+    id: "slate",
+    label: "Hanna Rosin, \"Oral Roberts and His Green Buick,\" Slate (December 16, 2009)",
+    href: "https://slate.com/news-and-politics/2009/12/oral-roberts-launched-the-prosperity-gospel.html",
+    used: "Further reading: a profile of Oral Roberts and his fundraising, including his 1954 \"Blessing Packs.\"",
+  },
 ];
+
+/** The number shown for a source, matching its place in the list above. */
+export const sourceNumber = (id: string) => sources.findIndex((s) => s.id === id) + 1;
 
 export const WEB_NOTICE = "Scripture quotations marked WEB are from the World English Bible, which is in the public domain.";
 export const NKJV_NOTICE = "Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.";

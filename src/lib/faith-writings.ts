@@ -19,6 +19,9 @@ export type FaithWritingBlock =
       data: ChartDatum[];
     };
 
+/** A source for facts in an article. In the text, write [^id] where the fact appears. Numbers follow the order of this list. */
+export type FaithSource = { id: string; label: string; href?: string; used: string; note?: string };
+
 export type FaithWriting = {
   slug: string;
   category: FaithWritingCategory;
@@ -28,6 +31,7 @@ export type FaithWriting = {
   date: string;
   heroImage?: { src: string; alt: string };
   body: FaithWritingBlock[];
+  sources?: FaithSource[];
 };
 
 export const faithWritings: FaithWriting[] = [
@@ -177,8 +181,8 @@ export const faithWritings: FaithWriting[] = [
     date: "August 2026",
     body: [
       { type: "p", text: "This is real pushback we have received on tithing. It wasn't random; it reflects real teaching held across real, sizable parts of Christianity today. So before answering it point by point, here's some context on how widespread these views actually are." },
-      { type: "p", text: "Lifeway Research's 2023 study of American Protestant churchgoers found that 52% say their church teaches God will bless them if they give more money, up from 38% just six years earlier in 2017. And 76% of churchgoers now say they believe God wants them to prosper financially. This isn't a fringe position. It's the majority." },
-      { type: "p", text: "The teaching that a spiritual leader can transfer “the anointing” on their life to yours, often tied to giving or proximity, shows up in a number of apostolic and five-fold ministry networks." },
+      { type: "p", text: "Lifeway Research's 2023 report on an online survey of 1,002 American Protestant churchgoers (taken in September 2022, all of whom attend services at least once a month) found that 52% say their church teaches God will bless them if they give more money, up from 38% in 2017. And 76% agree that God wants them to prosper financially, up from 69% in 2017.[^lifeway] Among people who go to church regularly, this isn't a fringe position. It's the majority." },
+      { type: "p", text: "Some of the pushback also assumed that a leader's “anointing” can be passed on to others, through giving or through closeness to the leader." },
       { type: "p", text: "With that context, here's what we were actually asked, and how we'd answer each point." },
 
       { type: "question", text: "Didn't the tithe just change from crops and livestock to money?" },
@@ -195,11 +199,11 @@ export const faithWritings: FaithWriting[] = [
       { type: "p", text: "The chest story belongs to King Joash, much earlier (2 Kings 12, 2 Chronicles 24). And that chest wasn't collecting the tithe either, it was collecting funds specifically for temple repairs, set up because the priests had been mishandling the money meant for maintenance (2 Kings 12:4-9). Different king, different problem, different purpose. Neither passage describes a church-style tithe collection being reinstated." },
 
       { type: "question", text: "If breaking even one part of the Law makes you guilty of breaking all of it (James 2:10), doesn't that mean Christians still have to keep the whole Law, tithing included, or God won't hear their prayers?" },
-      { type: "p", text: "This argument proves too much for the people making it. If James 2:10 means we're still bound to the entire Law as one unit, that's not a Law you can pick and choose from. You can't keep the tithing command and the feast days while skipping animal sacrifice, dietary law, ritual purity requirements, and the other 600-plus commandments. Are you keeping all 613?" },
+      { type: "p", text: "This argument proves too much for the people making it. If James 2:10 means we're still bound to the entire Law as one unit, that's not a Law you can pick and choose from. You can't keep the tithing command and the feast days while skipping animal sacrifice, dietary law, ritual purity requirements, and the other 600-plus commandments. Are you keeping all 613?[^613]" },
       { type: "p", text: "Hebrews 8:13 says plainly that the old covenant is obsolete and growing old, ready to vanish away. The Levitical priesthood the tithe was designed to support doesn't function as an intermediary between people and God anymore, Jesus does, and Hebrews 7:11-12 makes this exact point: a change in priesthood necessarily means a change in the Law that established it." },
 
       { type: "question", text: "Is giving a guaranteed “seed” that produces a guaranteed financial harvest?" },
-      { type: "p", text: "This is often called seed-faith teaching, popularized by Oral Roberts in the 1970s: give as a “seed” from your need, and expect God to multiply it back. It's still widely taught, but Scripture's actual pattern for New Testament giving looks different." },
+      { type: "p", text: "This is often called seed-faith teaching, popularized by Oral Roberts, whose 1970 book *Miracle of Seed-Faith* taught that a gift is a “seed” that returns a harvest.[^roberts] It is still widely taught, as the Lifeway numbers above suggest. Scripture's actual pattern for New Testament giving looks different." },
       { type: "p", text: "Paul's instructions in 2 Corinthians 8-9 aren't about a guaranteed personal return. He describes giving that was “fully supplying the needs of the saints” (2 Corinthians 9:12), and the goal he names is equality: “at this present time your abundance will serve as assistance for their need, so that their abundance also may serve as assistance for your need, so that there may be equality” (2 Corinthians 8:13-14). That's the same purpose we already see in Acts 4:34-35, funds distributed so that no one among the believers was in lack. It's a mutual-aid pattern for meeting real need, not a financial contract that guarantees your own return." },
 
       { type: "question", text: "Does giving money or proximity to a leader let you receive the anointing that's on them?" },
@@ -217,6 +221,34 @@ export const faithWritings: FaithWriting[] = [
       { type: "p", text: "None of this is us saying don't give to your local church or support a pastor you trust. It's a narrower point: giving 10% of your income isn't the same thing as the tithe described in the Law, it isn't a financial contract that guarantees a return, and it isn't the measure of how much God loves you or hears you. The atonement of Christ already settled that." },
       { type: "p", text: "What are your thoughts?" },
     ],
+    sources: [
+      {
+        id: "lifeway",
+        label: "Marissa Postell Sullivan, \"Prosperity gospel beliefs on the rise among churchgoers,\" Lifeway Research (August 22, 2023)",
+        href: "https://news.lifeway.com/2023/08/22/prosperity-gospel-beliefs-on-the-rise-among-churchgoers/",
+        used: "The 52% (up from 38% in 2017) and 76% (up from 69% in 2017) figures, and how the survey was done.",
+        note: "Online survey of 1,002 American Protestant churchgoers, September 19 to 29, 2022, margin of error plus or minus 3.3%. The page links the complete report.",
+      },
+      {
+        id: "613",
+        label: "Wikipedia, \"613 commandments\"",
+        href: "https://en.wikipedia.org/wiki/613_commandments",
+        used: "The traditional Jewish count of 613 commandments in the Torah, first stated by Rabbi Simlai in the third century.",
+        note: "Many later scholars say the number is symbolic or an undercount. Wikipedia can be edited by anyone, so we use it only for this overview.",
+      },
+      {
+        id: "roberts",
+        label: "Larry D. Griffin, \"Roberts, Oral,\" Scribner Encyclopedia of American Lives (on Encyclopedia.com)",
+        href: "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/roberts-oral",
+        used: "Oral Roberts's 1970 book Miracle of Seed-Faith and its idea that a gift is a seed that returns a harvest.",
+      },
+      {
+        id: "slate",
+        label: "Hanna Rosin, \"Oral Roberts and His Green Buick,\" Slate (December 16, 2009)",
+        href: "https://slate.com/news-and-politics/2009/12/oral-roberts-launched-the-prosperity-gospel.html",
+        used: "Further reading: a profile of Oral Roberts and his fundraising, including his 1954 \"Blessing Packs.\"",
+      },
+    ],
   },
   {
     slug: "did-paul-wait-14-years-to-preach",
@@ -228,21 +260,36 @@ export const faithWritings: FaithWriting[] = [
     body: [
       { type: "p", text: "There's a teaching that circulates in certain circles: Paul waited 14 years after his conversion before he actually started preaching. It's used to argue that God-called people need a season of silence, testing, and submission to recognized leadership before they're released to minister, *even Paul had to wait, so you should too.*" },
       { type: "p", text: "This teaching shows up most often in apostolic and five-fold ministry networks built around “spiritual father and son” relationships, where a recognized leader claims the authority to prepare, cover, and eventually “release” someone into their calling." },
-      { type: "p", text: "Its roots trace back further, to the **Shepherding, or Discipleship, Movement** of the 1970s, led by Bob Mumford, Charles Simpson, Derek Prince, Don Basham, and Ern Baxter, which taught that believers needed to submit to a personal “covering” pastor for their spiritual legitimacy and function. The movement became controversial enough that Bob Mumford himself later *publicly repented* of it, acknowledging it had split families and turned lives upside down through what he called unhealthy submission." },
+      { type: "p", text: "Its roots trace back further, to the **Shepherding, or Discipleship, Movement** of the 1970s, led by Bob Mumford, Charles Simpson, Derek Prince, Don Basham, and Ern Baxter.[^ct1990] Under it, believers were placed under a personal “shepherd” who could direct personal decisions such as jobs and marriage. In 1990, *Christianity Today* reported that Mumford had made a formal public apology, and in an interview he said the practice led to “injury, hurt, and in some cases, disaster.”[^ct1990]" },
       { type: "p", text: "So does the text actually describe Paul waiting 14 years to preach? **No, and it isn't close.**" },
 
       { type: "question", text: "What was Paul doing right after his conversion?" },
       { type: "p", text: "Acts 9 tells the story of Paul's conversion on the road to Damascus, and the very next thing the text records is **Acts 9:20**: “Now for several days he was with the disciples who were in Damascus, and immediately he began to proclaim Jesus in the synagogues, saying, ‘He is the Son of God.’” This isn't a detail from years later, it's the verse that directly follows his conversion." },
-      { type: "p", text: "The word translated “proclaim” there is *kēryssō*, the same word used throughout the New Testament specifically for the authoritative public proclamation of the gospel, formal heralding, not casual conversation. Paul wasn't waiting on anyone's release. **He started within days.**" },
+      { type: "p", text: "The word translated “proclaim” there is *kēryssō*, a word for heralding, announcing something publicly with formality and authority, not casual conversation.[^strongs] Paul wasn't waiting on anyone's release. **He started within days.**" },
 
       { type: "question", text: "But doesn't Galatians mention a 14-year gap?" },
-      { type: "p", text: "It does, but read what surrounds it. **Galatians 1:18** says three years after his conversion, Paul went to Jerusalem to become acquainted with Cephas, staying fifteen days. Five verses later, **Galatians 1:23** says the churches in Judea “only kept hearing, ‘The man who once persecuted us is now preaching the faith which he once tried to destroy.’” The word there is *euangelizō*, to proclaim the gospel, and it describes Paul's reputation during that early period, not a season of silence." },
+      { type: "p", text: "It does, but read what surrounds it. **Galatians 1:18** says three years after his conversion, Paul went to Jerusalem to become acquainted with Cephas, staying fifteen days. Five verses later, **Galatians 1:23** says the churches in Judea “only kept hearing, ‘The man who once persecuted us is now preaching the faith which he once tried to destroy.’” The word there is *euangelizō*, to announce the gospel,[^strongs] and it describes Paul's reputation during that early period, not a season of silence." },
       { type: "p", text: "The 14-year mark comes later still, in **Galatians 2:1-2**: “Then fourteen years later I went up again to Jerusalem... it was because of a revelation that I went up; and I submitted to them the gospel which I preach among the Gentiles... for fear that somehow I might be running, or had run, in vain.” Present tense: *“which I preach.”*" },
       { type: "p", text: "By the time this 14-year mark is reached, Paul is describing an already-active, ongoing gospel ministry among the Gentiles, one established enough that he feared it could have all been run in vain if Jerusalem's leaders didn't recognize it. He wasn't asking permission to start preaching. **He was privately confirming a ministry already well underway, for the sake of unity, not authorization.**" },
 
       { type: "question", text: "So why does this matter?" },
       { type: "p", text: "Because the version of this teaching used to keep people waiting on someone else's approval gets the story backwards. **Paul preached immediately, and the years in between were ministry, not silence.** Turning his timeline into proof that you need a human gatekeeper's release before God can use you hands your God-given calling over to a person God never actually called you through, and it teaches you to look to a person as your approver instead of the true Shepherd: “you were continually straying like sheep, but now you have returned to the Shepherd and Guardian of your souls” (1 Peter 2:25)." },
       { type: "p", text: "What are your thoughts?" },
+    ],
+    sources: [
+      {
+        id: "ct1990",
+        label: "Robert Digitale, \"Shepherding Movement: An Idea Whose Time Has Gone?\" Christianity Today (March 19, 1990)",
+        href: "https://christianitytoday.com/ct/1990/march-19/shepherding-movement-idea-whose-time-has-gone.html",
+        used: "The five leaders, the movement's 1970s start, critics' charge that shepherds directed disciples on whom to marry and where to live, and Mumford's formal public apology.",
+      },
+      {
+        id: "strongs",
+        label: "Blue Letter Bible, Strong's G2784 (kēryssō) and G2097 (euangelizō)",
+        href: "https://www.blueletterbible.org/lexicon/g2784/kjv/tr/0-1/",
+        used: "Dictionary meanings of the two Greek words: to herald publicly with authority, and to announce good news.",
+        note: "The entry for euangelizō is at blueletterbible.org/lexicon/g2097/kjv/tr/0-1/.",
+      },
     ],
   },
 ];

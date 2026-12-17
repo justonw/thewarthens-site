@@ -27,9 +27,26 @@ const authorIds: Record<string, string> = {
   "Atiya Warthen": "https://thewarthens.com/about#atiya",
 };
 
-function renderInline(text: string) {
-  const parts = text.split(/(\*\*.+?\*\*|\*.+?\*)/g);
+/** Writes `[^id]` as a small numbered link to the matching entry in the article's Sources list. */
+function renderInline(text: string, sourceIds: string[] = []) {
+  const parts = text.split(/(\[\^[a-z0-9-]+\]|\*\*.+?\*\*|\*.+?\*)/g);
   return parts.map((part, i) => {
+    const cite = part.match(/^\[\^([a-z0-9-]+)\]$/);
+    if (cite) {
+      const n = sourceIds.indexOf(cite[1]) + 1;
+      if (n === 0) return null;
+      return (
+        <sup key={i} className="ml-0.5 text-[0.72em] font-semibold">
+          <a
+            href={`#src-${cite[1]}`}
+            aria-label={`Source ${n}`}
+            className="text-purple-700 underline decoration-dotted underline-offset-2 hover:text-purple-900"
+          >
+            {n}
+          </a>
+        </sup>
+      );
+    }
     if (part.startsWith("**") && part.endsWith("**")) {
       return <strong key={i}>{part.slice(2, -2)}</strong>;
     }
@@ -86,6 +103,7 @@ export default async function FaithWritingPage({
   if (!writing) notFound();
 
   const categoryLabel = categoryLabels[writing.category as FaithWritingCategory];
+  const sourceIds = (writing.sources ?? []).map((x) => x.id);
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -197,7 +215,7 @@ export default async function FaithWritingPage({
                   key={i}
                   className="border-l-4 border-purple-500/40 pl-5 text-lg italic leading-relaxed text-foreground"
                 >
-                  &ldquo;{renderInline(block.text)}&rdquo;
+                  &ldquo;{renderInline(block.text, sourceIds)}&rdquo;
                 </blockquote>
               );
             }
@@ -213,12 +231,50 @@ export default async function FaithWritingPage({
             }
             return (
               <p key={i} className="leading-relaxed text-foreground-muted">
-                {renderInline(block.text)}
+                {renderInline(block.text, sourceIds)}
               </p>
             );
           })}
         </Reveal>
       </section>
+
+      {writing.sources && writing.sources.length > 0 ? (
+        <section id="sources" className="mx-auto max-w-2xl scroll-mt-28 px-6 pb-16">
+          <Reveal className="rounded-3xl border border-border-subtle bg-background-elevated p-6 sm:p-8">
+            <h2 className="text-xl font-semibold text-foreground">Sources</h2>
+            <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
+              The small numbers in the article match this list. Each entry says what it supports. Scripture is quoted in the text.
+            </p>
+            <ol className="mt-5 space-y-4">
+              {writing.sources.map((src, n) => (
+                <li key={src.id} id={`src-${src.id}`} className="flex scroll-mt-28 gap-3">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-purple-100 text-sm font-semibold text-purple-700">
+                    {n + 1}
+                  </span>
+                  <div className="min-w-0">
+                    {src.href ? (
+                      <a
+                        href={src.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold leading-snug text-foreground underline decoration-purple-300 underline-offset-4 hover:text-purple-700"
+                      >
+                        {src.label}
+                      </a>
+                    ) : (
+                      <p className="font-semibold leading-snug text-foreground">{src.label}</p>
+                    )}
+                    <p className="mt-1 text-sm leading-relaxed text-foreground-muted">
+                      <span className="font-semibold">Used for:</span> {src.used}
+                    </p>
+                    {src.note ? <p className="mt-1 text-sm leading-relaxed text-foreground-muted/80">{src.note}</p> : null}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </section>
+      ) : null}
 
       <section className="mx-auto max-w-3xl px-6 pb-20">
         <Reveal className="flex flex-col items-center gap-4 rounded-3xl border border-border-subtle bg-background-elevated p-6 text-center sm:p-8">

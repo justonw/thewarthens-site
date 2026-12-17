@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { careerPaths, type PathId } from "@/lib/quiz";
 
@@ -83,11 +84,16 @@ export default function IncomeSnapshot() {
       </div>
 
       <p className="mt-6 text-xs text-foreground-muted">
-        Ranges reflect entry-level pay reported across 2026 sources
-        (BLS, industry salary reports, our training partners) and vary
-        by location, employer, and how fast you move through training.
-        Nothing here is guaranteed, take it as a starting point for your
-        own research, not a prediction.
+        Ranges are our estimates from a mix of 2026 sources (public salary
+        data such as the BLS, industry salary reports, our training
+        partners) and vary by location, employer, and how fast you move
+        through training. We have not listed a source for each range, so
+        take them as a starting point for your own research, not a
+        prediction. Nothing here is guaranteed. For three paths we show
+        the numbers and where each one comes from:{" "}
+        <Link href="/tech/guides/tech-sales-hype-vs-reality" className="underline underline-offset-4">tech sales</Link>,{" "}
+        <Link href="/tech/guides/software-engineering-hype-vs-reality" className="underline underline-offset-4">software engineering</Link> and{" "}
+        <Link href="/tech/guides/cybersecurity-hype-vs-reality" className="underline underline-offset-4">cybersecurity</Link>.
       </p>
     </div>
   );

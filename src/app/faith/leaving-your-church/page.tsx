@@ -33,6 +33,7 @@ import {
   markers,
   related,
   signs,
+  sourceNumber,
   sources,
   testScripture,
   threeQuestions,
@@ -100,6 +101,7 @@ const navItems = [
   { id: "word-of-faith", label: "Word of Faith" },
   { id: "leave-well", label: "Leaving well" },
   { id: "faq", label: "Questions" },
+  { id: "sources", label: "Sources" },
 ];
 
 const stayItems = [
@@ -227,6 +229,26 @@ function ReadMore({ href, children }: { href: string; children: React.ReactNode 
   );
 }
 
+/** Small numbered links to the sources list at the bottom of the page. `dark` is for text on the dark navy bands. */
+function Cites({ ids, dark = false }: { ids: string[]; dark?: boolean }) {
+  return (
+    <sup className="ml-1 whitespace-nowrap text-[0.72em] font-semibold">
+      {ids.map((id, i) => (
+        <span key={id}>
+          {i > 0 ? <span aria-hidden>, </span> : null}
+          <a
+            href={`#src-${id}`}
+            aria-label={`Source ${sourceNumber(id)}`}
+            className={`underline decoration-dotted underline-offset-2 ${dark ? "text-sol-spark hover:text-white" : "text-sol-violet hover:text-sol-ink"}`}
+          >
+            {sourceNumber(id)}
+          </a>
+        </span>
+      ))}
+    </sup>
+  );
+}
+
 function InfoCard({ icon, accent, title, children }: { icon: IconName; accent: Accent; title: string; children: React.ReactNode }) {
   const a = accents[accent];
   return (
@@ -281,6 +303,7 @@ export default function LeavingYourChurchPage() {
         inLanguage: "en-US",
         isAccessibleForFree: true,
         articleSection: "Faith Journey",
+        citation: sources.filter((x) => x.href).map((x) => ({ "@type": "CreativeWork", name: x.label, url: x.href })),
         author: [{ "@id": `${site}/about#juston` }, { "@id": `${site}/about#atiya` }],
         publisher: { "@id": `${site}/#organization` },
         isPartOf: { "@id": `${site}/#website` },
@@ -555,6 +578,19 @@ export default function LeavingYourChurchPage() {
                     </span>
                     <p className="mt-4 font-sol text-xl font-semibold leading-snug text-white">{m.title}</p>
                     <p className="mt-2 text-base leading-relaxed text-white/75">{m.text}</p>
+                    <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-white/60">
+                      Sources:
+                      {m.cite.map((id) => (
+                        <a
+                          key={id}
+                          href={`#src-${id}`}
+                          aria-label={`Source ${sourceNumber(id)}`}
+                          className="grid h-8 min-w-8 place-items-center rounded-full border border-white/25 px-2 text-sm font-semibold text-sol-spark transition-colors hover:border-sol-spark hover:bg-white/10"
+                        >
+                          {sourceNumber(id)}
+                        </a>
+                      ))}
+                    </p>
                   </div>
                 </Reveal>
               </li>
@@ -567,7 +603,7 @@ export default function LeavingYourChurchPage() {
                 <Icon name="scale" className="h-6 w-6" />
               </span>
               <p className="text-lg leading-relaxed text-white/85">
-                <strong className="font-semibold text-white">How to read this list.</strong> One or two of these does not make a church controlling, and every church has flaws. Several of them at once, over a long time, with no safe way to raise them, is a pattern to take seriously. The list draws on David Johnson and Jeff VanVonderen&apos;s work on spiritual abuse, Ronald Enroth&apos;s <em>Churches That Abuse</em>, and Robert Jay Lifton&apos;s study of thought reform, which Janja Lalich later applied to groups.
+                <strong className="font-semibold text-white">How to read this list.</strong> One or two of these does not make a church controlling, and every church has flaws. Several of them at once, over a long time, with no safe way to raise them, is a pattern to take seriously. Each card shows the numbered sources it draws on, listed in full under <a href="#sources" className="font-semibold text-sol-spark underline underline-offset-4">Sources</a> at the bottom of the page. They include a review of David Johnson and Jeff VanVonderen&apos;s book on spiritual abuse,<Cites ids={["voros", "jv"]} dark /> two summaries of Ronald Enroth&apos;s <em>Churches That Abuse</em>,<Cites ids={["enroth-ai", "enroth-probe", "enroth-book"]} dark /> and Robert Jay Lifton&apos;s eight criteria of thought reform.<Cites ids={["lifton-page", "lifton-book"]} dark /> The wording of each card is ours. The money card (6) also comes from our own reading of Scripture, quoted below.
               </p>
             </div>
           </Reveal>
@@ -597,7 +633,10 @@ export default function LeavingYourChurchPage() {
                     <Icon name={c.icon} className="h-5 w-5" />
                   </span>
                   <p className="mt-4 font-sol text-xl font-semibold text-white">{c.title}</p>
-                  <p className="mt-2 flex-1 text-base leading-relaxed text-white/75">{c.text}</p>
+                  <p className="mt-2 flex-1 text-base leading-relaxed text-white/75">
+                    {c.text}
+                    {c.href ? <Cites ids={["icsa"]} dark /> : null}
+                  </p>
                   {c.href ? (
                     <a href={c.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sol-spark underline-offset-4 hover:underline">
                       {c.cta} <Icon name="arrow" className="h-3.5 w-3.5" />
@@ -642,10 +681,10 @@ export default function LeavingYourChurchPage() {
             <Reveal className="h-full">
               <InfoCard icon="question" accent="sky" title="What it is">
                 <p>
-                  NAR is a name people use for a loose network of charismatic churches and leaders. They teach that God is restoring the offices of apostle and prophet today, and that these leaders carry real authority in the church. The term is usually credited to the late C. Peter Wagner, a seminary professor who wrote about it from the 1990s on.
+                  NAR is a name people use for a loose network of charismatic churches and leaders. They teach that God is restoring the offices of apostle and prophet today, and that these leaders carry real authority in the church. The term is usually credited to the late C. Peter Wagner (1930-2016) and dates from the 1990s.<Cites ids={["faithtoday", "wiki-nar"]} />
                 </p>
                 <p>
-                  It is often linked to the Seven Mountain Mandate, the idea that Christians should lead in seven areas of society: religion, family, education, government, media, arts and entertainment, and business. Wagner discussed this in his 2008 book <em>Dominion!</em>
+                  Wagner&apos;s 2008 book <em>Dominion!</em> moved the movement toward cultural and political influence. A related idea, the Seven Mountain Mandate, says Christians should lead in seven areas of society: religion, family, education, government, media, arts and entertainment, and business.<Cites ids={["wiki-nar"]} />
                 </p>
               </InfoCard>
             </Reveal>
@@ -666,11 +705,11 @@ export default function LeavingYourChurchPage() {
             <div className="mt-6 rounded-3xl border border-sol-line bg-sol-card p-6 shadow-lg shadow-sol-ink/[0.05] sm:p-8">
               <p className="font-sol text-xl font-semibold text-sol-ink sm:text-2xl">Is it one organization?</p>
               <p className="mt-2 text-base leading-relaxed text-sol-ink/85 sm:text-lg">
-                No. It is not a denomination and it has no membership list. Many leaders who are described this way reject the label, and writers disagree about who belongs and whether it is one movement at all. So a church is not part of NAR just because it has a leader who is called an apostle. We are not calling any church NAR.
+                No. It is not a denomination and it has no formal membership.<Cites ids={["wiki-nar", "mattera"]} /> Some leaders who are described this way do not use the label, and writers disagree about who belongs and whether it is one movement at all. So a church is not part of NAR just because it has a leader who is called an apostle. We are not calling any church NAR.
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
-                <ReadMore href="https://faithtoday.ca/Magazines/2021-May-Jun/New-Apostolic-Reformation">Faith Today</ReadMore>
-                <ReadMore href="https://christianpost.com/voices/10-new-apostolic-reformation-myths.html">A view from inside the movement</ReadMore>
+                <ReadMore href="https://faithtoday.ca/Magazines/2021-May-Jun/New-Apostolic-Reformation">Faith Today (a critical look)</ReadMore>
+                <ReadMore href="https://christianpost.com/voices/10-new-apostolic-reformation-myths.html">Christian Post op-ed (a defense)</ReadMore>
               </div>
             </div>
           </Reveal>
@@ -729,10 +768,10 @@ export default function LeavingYourChurchPage() {
             <Reveal className="h-full">
               <InfoCard icon="question" accent="sky" title="What it is">
                 <p>
-                  Word of Faith is a charismatic stream that teaches that faith, and the words you speak out loud, release God&apos;s promises, especially health and money. It overlaps with the prosperity gospel, the health and wealth gospel and seed-faith giving, but those terms do not all mean the same thing.
+                  Word of Faith is a charismatic stream that teaches that faith, and the words you speak out loud, release God&apos;s promises, especially health and money.<Cites ids={["wiki-wof"]} /> It overlaps with the prosperity gospel, the health and wealth gospel and seed-faith giving, but those terms do not all mean the same thing.
                 </p>
                 <p>
-                  Historians trace it to E. W. Kenyon (1867-1948), a Baptist minister. Kenneth Hagin (1917-2003) began teaching in the 1960s and is most often credited with spreading it. Seed-faith giving was popularized by Oral Roberts in his 1970 book <em>Miracle of Seed-Faith</em>.
+                  Many scholars trace it to E. W. Kenyon (1867-1948), a Baptist minister, though writers disagree about how much of it came from him.<Cites ids={["wiki-kenyon", "wiki-wof"]} /> Kenneth Hagin (1917-2003) started his own ministry in 1963 and is widely credited with spreading it.<Cites ids={["wiki-hagin"]} /> Oral Roberts helped popularize seed-faith giving. His 1970 book <em>Miracle of Seed-Faith</em> taught that a gift is a seed that returns a harvest.<Cites ids={["roberts"]} />
                 </p>
               </InfoCard>
             </Reveal>
@@ -772,7 +811,7 @@ export default function LeavingYourChurchPage() {
             </Reveal>
             <Reveal>
               <div className="flex flex-wrap gap-2.5">
-                <ReadMore href="https://slate.com/news-and-politics/2009/12/oral-roberts-launched-the-prosperity-gospel.html">Read more: Slate on seed-faith</ReadMore>
+                <ReadMore href="https://slate.com/news-and-politics/2009/12/oral-roberts-launched-the-prosperity-gospel.html">Read more: Slate on Oral Roberts and seed-faith</ReadMore>
               </div>
             </Reveal>
           </div>
@@ -845,7 +884,10 @@ export default function LeavingYourChurchPage() {
                     <Icon name="plus" className="h-4 w-4" />
                   </span>
                 </summary>
-                <p className="px-5 pb-5 text-base leading-relaxed text-sol-ink/85 sm:px-7 sm:pb-6 sm:text-lg">{f.a}</p>
+                <p className="px-5 pb-5 text-base leading-relaxed text-sol-ink/85 sm:px-7 sm:pb-6 sm:text-lg">
+                  {f.a}
+                  {f.cite ? <Cites ids={f.cite} /> : null}
+                </p>
               </details>
             ))}
           </div>
@@ -932,23 +974,44 @@ export default function LeavingYourChurchPage() {
         </Reveal>
       </section>
 
+      {/* ------------------------------------------------ sources */}
+      <section id="sources" className="scroll-mt-32 px-6 pb-6 pt-2">
+        <Reveal className="mx-auto max-w-3xl">
+          <div className="rounded-3xl border border-sol-line bg-sol-card p-6 shadow-lg shadow-sol-ink/[0.05] sm:p-8">
+            <p className={`${eyebrow} text-sol-violet`}>Where our facts come from</p>
+            <h2 className="mt-2 font-sol text-3xl font-semibold leading-tight text-sol-ink">Sources</h2>
+            <p className="mt-3 text-base leading-relaxed text-sol-ink/80">
+              Everything on this page that did not come from our own story or from Scripture is listed here. The small numbers in the text match this list. Each entry says what it supports, and we say when a source is an opinion piece or a summary. Scripture is quoted in the text, with the translation shown.
+            </p>
+            <ol className="mt-6 space-y-5">
+              {sources.map((s, i) => (
+                <li key={s.id} id={`src-${s.id}`} className="scroll-mt-28 flex gap-3">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sol-violet/10 text-sm font-semibold text-sol-violet">{i + 1}</span>
+                  <div className="min-w-0">
+                    {s.href ? (
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="font-semibold leading-snug text-sol-ink underline decoration-sol-violet/40 underline-offset-4 hover:text-sol-violet">
+                        {s.label}
+                      </a>
+                    ) : (
+                      <p className="font-semibold leading-snug text-sol-ink">{s.label}</p>
+                    )}
+                    <p className="mt-1 text-sm leading-relaxed text-sol-ink/80">
+                      <span className="font-semibold">Used for:</span> {s.used}
+                    </p>
+                    {s.note ? <p className="mt-1 text-sm leading-relaxed text-sol-muted">{s.note}</p> : null}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Reveal>
+      </section>
+
       {/* ------------------------------------------------ notes */}
       <footer className="mx-auto max-w-3xl px-6 pb-14 pt-4 text-xs leading-relaxed text-sol-muted">
         <p>
           This page shares our experience and our reading of Scripture. It does not rate or name any church, and it is not counseling. Please check what we say against the Bible, as the Bereans did.
         </p>
-        <p className="mt-4 font-semibold text-sol-ink/70">Sources and further reading</p>
-        <ul className="mt-1 list-disc space-y-1 pl-5">
-          {sources.map((s) => (
-            <li key={s.label}>
-              {s.href ? (
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.label}</a>
-              ) : (
-                s.label
-              )}
-            </li>
-          ))}
-        </ul>
         <p className="mt-4">{NASB_NOTICE}</p>
         <p className="mt-3">{NKJV_NOTICE}</p>
         <p className="mt-3">{WEB_NOTICE}</p>

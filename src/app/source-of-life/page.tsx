@@ -386,7 +386,18 @@ export default function SourceOfLifePage() {
                         <h3 className="font-sol text-2xl font-semibold leading-snug text-sol-ink sm:text-3xl">{s.title}</h3>
                       </div>
                       <OurTake>{s.take}</OurTake>
-                      {s.note && <p className="mt-4 rounded-2xl border border-sol-line bg-sol-card p-4 text-sm leading-relaxed text-sol-ink/80">{s.note}</p>}
+                      {s.note && (
+                        <p className="mt-4 rounded-2xl border border-sol-line bg-sol-card p-4 text-sm leading-relaxed text-sol-ink/80">
+                          {s.note}
+                          {s.noteSource ? (
+                            <>
+                              {" "}
+                              <span className="font-semibold">Source:</span>{" "}
+                              <a href={s.noteSource.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.noteSource.label}</a>.
+                            </>
+                          ) : null}
+                        </p>
+                      )}
                     </Reveal>
                     <div className="mt-9 space-y-9">
                       {featured.map((v) => (
@@ -483,6 +494,12 @@ export default function SourceOfLifePage() {
                 </summary>
                 <div className="px-5 pb-6">
                   <OurTake>{f.answer}</OurTake>
+                  {f.source ? (
+                    <p className="mt-3 text-sm text-sol-ink/70">
+                      <span className="font-semibold">Source:</span>{" "}
+                      <a href={f.source.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{f.source.label}</a>
+                    </p>
+                  ) : null}
                   <div className="mt-6 space-y-6">
                     {f.refs.map((r) => (
                       <VerseBlock key={`${f.question}-${r.ref}`} verse={verseByRef(r.section, r.ref)} domId={`q-${r.section}-${r.ref.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`} />
