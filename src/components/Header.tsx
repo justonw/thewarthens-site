@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import HeaderNav from "./HeaderNav";
+import MainMenu from "./MainMenu";
 
 export default function Header() {
   return (
@@ -19,7 +19,7 @@ export default function Header() {
             The Warthens
           </span>
         </Link>
-        <HeaderNav />
+        <MainMenu />
       </div>
     </header>
   );

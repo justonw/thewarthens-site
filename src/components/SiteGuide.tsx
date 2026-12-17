@@ -58,7 +58,7 @@ function withEmailLink(text: string): ReactNode {
 }
 
 const choiceClass =
-  "flex w-full items-center gap-3 rounded-2xl border border-border-subtle bg-background px-3.5 py-3 text-left text-sm font-medium text-foreground transition-colors hover:border-blue-500/50 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-default disabled:opacity-50 disabled:hover:border-border-subtle disabled:hover:bg-background";
+  "flex w-full items-center gap-3 rounded-2xl border border-border-subtle bg-background px-3.5 py-2.5 text-left text-sm sm:py-3 font-medium text-foreground transition-colors hover:border-blue-500/50 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-default disabled:opacity-50 disabled:hover:border-border-subtle disabled:hover:bg-background";
 
 export default function SiteGuide() {
   const router = useRouter();
@@ -71,6 +71,8 @@ export default function SiteGuide() {
   const [typing, setTyping] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [query, setQuery] = useState("");
+  // On a phone the typing box stays tucked away until the visitor asks to search, so the guide is just a prompt.
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const nextId = useRef(1);
   const timers = useRef<number[]>([]);
@@ -107,6 +109,9 @@ export default function SiteGuide() {
   useEffect(() => {
     if (!pathname || !AUTO_OPEN_PATHS.includes(pathname)) return;
     if (window.location.hash) return;
+    // On a phone the guide never opens by itself. The "Where to start?" button is enough, and a popup over a small
+    // screen is in the way.
+    if (window.matchMedia("(max-width: 639px)").matches) return;
     const forced = new URLSearchParams(window.location.search).has("guide");
     let seenAt = 0;
     try {
@@ -183,6 +188,7 @@ export default function SiteGuide() {
         setNodeId(GUIDE_START);
         setTrail([]);
         setResults(null);
+        setSearchOpen(false);
         setMessages([{ id: nextId.current++, from: "bot", text: AGAIN }]);
       }, 600)
     );
@@ -192,6 +198,7 @@ export default function SiteGuide() {
     addMe(`${choice.emoji} ${choice.label}`);
     if (choice.action === "search") {
       setResults(null);
+      setSearchOpen(true);
       botSay("Sure. Type what you're looking for below, like “resume” or “kids”.", () =>
         inputRef.current?.focus()
       );
@@ -294,20 +301,20 @@ export default function SiteGuide() {
           role="dialog"
           aria-label="Site guide"
           tabIndex={-1}
-          style={{ maxHeight: "min(32rem, calc(100dvh - 8rem))" }}
-          className={`guide-pop fixed right-3 z-[60] flex w-[calc(100vw-1.5rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-border-subtle bg-background shadow-2xl shadow-blue-950/25 outline-none sm:right-5 bottom-3 sm:bottom-5`}
+          style={{ maxHeight: "min(30rem, calc(100dvh - 8rem))" }}
+          className={`guide-pop fixed right-3 z-[60] flex w-[min(19.5rem,calc(100vw-1.5rem))] flex-col sm:w-[24rem] overflow-hidden rounded-3xl border border-border-subtle bg-background shadow-2xl shadow-blue-950/25 outline-none sm:right-5 bottom-3 sm:bottom-5`}
         >
-          <div className="flex items-center gap-3 bg-gradient-to-br from-blue-700 via-indigo-700 to-violet-700 px-4 py-3 text-white">
+          <div className="flex items-center gap-3 bg-gradient-to-br from-blue-700 via-indigo-700 to-violet-700 px-3.5 py-2 text-white sm:px-4 sm:py-3">
             <Image
               src="/brand/icon-square.png"
               alt=""
               width={36}
               height={36}
-              className="h-9 w-9 shrink-0 rounded-lg"
+              className="h-8 w-8 shrink-0 rounded-lg sm:h-9 sm:w-9"
             />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold leading-tight">Site guide</p>
-              <p className="text-xs leading-tight text-blue-100">Tell me what you need and I&apos;ll take you there.</p>
+              <p className="hidden text-xs leading-tight text-blue-100 sm:block">Tell me what you need and I&apos;ll take you there.</p>
             </div>
             <button
               type="button"
@@ -324,9 +331,9 @@ export default function SiteGuide() {
             role="log"
             aria-live="polite"
             aria-relevant="additions"
-            className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+            className="flex-1 space-y-3 overflow-y-auto px-3.5 py-3.5 sm:px-4 sm:py-4"
           >
-            {messages.map((m) => (
+            {messages.filter((m) => m.from === "bot").slice(-1).map((m) => (
               <div key={m.id} className={m.from === "me" ? "flex justify-end" : "flex justify-start"}>
                 <p
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-snug ${
@@ -350,7 +357,7 @@ export default function SiteGuide() {
             )}
 
             {!busy && (
-              <div className="space-y-2 pt-1">
+              <div className="space-y-1.5 pt-1 sm:space-y-2">
                 {inResults
                   ? results.map((r) => (
                       <button
@@ -398,7 +405,7 @@ export default function SiteGuide() {
             )}
           </div>
 
-          <form onSubmit={submitSearch} role="search" className="flex gap-2 border-t border-border-subtle bg-background-elevated/60 p-3">
+          <form onSubmit={submitSearch} role="search" className={`flex gap-2 border-t border-border-subtle bg-background-elevated/60 p-3 ${searchOpen ? "" : "max-sm:hidden"}`}>
             <label htmlFor="site-guide-search" className="sr-only">
               Search the site
             </label>
@@ -422,7 +429,7 @@ export default function SiteGuide() {
               Go
             </button>
           </form>
-          <p className="border-t border-border-subtle bg-background-elevated/60 px-4 pb-2.5 pt-0 text-xs leading-snug text-foreground-muted">
+          <p className={`border-t border-border-subtle bg-background-elevated/60 px-4 pb-2.5 pt-0 text-xs leading-snug text-foreground-muted ${searchOpen ? "" : "max-sm:hidden"}`}>
             Typed questions are sent to an AI to find the right page. Please don&apos;t include personal details.
           </p>
         </div>

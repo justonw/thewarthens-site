@@ -15,7 +15,6 @@ import EmailGatedDownload from "@/components/EmailGatedDownload";
 import CourseSection from "@/components/CourseSection";
 import ResumeBuilderCallout from "@/components/ResumeBuilderCallout";
 import CoachingCallout from "@/components/coaching/CoachingCallout";
-import StartDoors from "@/components/StartDoors";
 import ThisWeekCard from "@/components/ThisWeekCard";
 
 const title = "Career Change to Tech: Free Quiz, Pay Data & Guides";
@@ -72,12 +71,25 @@ const quickNav = [
   { href: "#pay", label: "See the Pay" },
   { href: "#guides", label: "Hype vs. Reality" },
   { href: "#start-here", label: "Start Here" },
-  { href: "#learn", label: "Learn a Skill" },
-  { href: "#checklist", label: "Beat the AI Scan" },
-  { href: "#tracker", label: "Track Applications" },
-  { href: "#toolkit", label: "Get the Files" },
+  { href: "#get-hired", label: "Get Hired" },
   { href: "/tech/coaching", label: "1:1 Coaching" },
 ];
+
+// A numbered heading, so the page reads as one path: find it, check it, start, get hired, go further.
+function StepHeader({ n, label, title, text }: { n: number; label: string; title: string; text?: string }) {
+  return (
+    <div className="text-center">
+      <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 py-1 pl-1.5 pr-3.5 text-xs font-semibold uppercase tracking-wider text-blue-700">
+        <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-blue-600 text-xs font-bold text-white">
+          {n}
+        </span>
+        {label}
+      </span>
+      <h2 className="text-balance mx-auto mt-4 max-w-3xl text-2xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+      {text && <p className="text-balance mx-auto mt-3 max-w-2xl text-foreground-muted">{text}</p>}
+    </div>
+  );
+}
 
 const hubFaq = [
   {
@@ -135,8 +147,6 @@ export default function TechJourneyPage() {
       <TechHero />
       <TechRail items={quickNav} watchId="tech-jump" />
 
-      <StartDoors variant="tech" />
-
       <div id="tech-jump" className="z-40 border-y border-border-subtle bg-background/95 backdrop-blur md:sticky md:top-16 xl:static">
         <nav
           aria-label="Page sections"
@@ -162,54 +172,50 @@ export default function TechJourneyPage() {
         </nav>
       </div>
 
-      <section id="quiz" className="mx-auto max-w-3xl scroll-mt-32 px-6 pb-16">
-        <Reveal>
-          <h2 className="text-center text-2xl font-semibold sm:text-3xl">
-            Find Your Path
-          </h2>
-          <p className="mt-3 text-center text-sm text-foreground-muted">
-            Not sure where to start? This takes about 2 minutes and looks
-            at how you like to work, what&apos;s pulling you toward a
-            change, and your pace. There&apos;s no wrong answer.
-          </p>
-          <div className="mt-5">
+      <section id="quiz" className="scroll-mt-32 bg-gradient-to-b from-blue-500/[0.07] to-transparent px-6 pb-16 pt-14 sm:pt-20">
+        <Reveal className="mx-auto max-w-3xl">
+          <StepHeader
+            n={1}
+            label="Find your path"
+            title="Not sure where to start? Take the 2-minute quiz"
+            text="It looks at how you like to work, what's pulling you toward a change, and your pace. There's no wrong answer."
+          />
+          <div className="mt-8">
             <CareerQuiz />
           </div>
         </Reveal>
       </section>
 
-      <section id="pay" className="mx-auto max-w-3xl scroll-mt-32 px-6 pb-16">
+      <section id="pay" className="mx-auto max-w-3xl scroll-mt-32 px-6 pb-16 pt-6">
         <Reveal>
-          <h2 className="sr-only">See the Pay</h2>
-          <IncomeSnapshot />
+          <StepHeader n={2} label="See the pay" title="What each path pays, in real numbers" text="Entry-level ranges for 2026. Ranges vary by location and employer, and none of these are guarantees." />
+          <div className="mt-8">
+            <IncomeSnapshot />
+          </div>
         </Reveal>
       </section>
 
       <section id="guides" className="mx-auto max-w-5xl scroll-mt-32 px-6 pb-16">
         <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            Hype vs. Reality
-          </p>
-          <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">
-            What course marketing says, versus what the data and real people say
-          </h2>
-          <p className="mt-3 max-w-2xl text-foreground-muted">
-            We researched what training programs, including our own partners,
-            claim about these paths, then checked it against real labor data
-            and accounts from people actually doing the job.
-          </p>
-          <div className="mt-6 max-w-2xl overflow-hidden rounded-3xl border border-border-subtle">
+          <StepHeader
+            n={3}
+            label="Hype vs. Reality"
+            title="What course marketing says, versus what the data and real people say"
+            text="We researched what training programs, including our own partners, claim about these paths, then checked it against real labor data and accounts from people actually doing the job."
+          />
+          <div className="mx-auto mt-8 max-w-2xl overflow-hidden rounded-3xl border border-border-subtle shadow-xl shadow-blue-950/10">
             <div className="aspect-video w-full">
               <iframe
                 className="h-full w-full"
                 src="https://www.youtube.com/embed/gQjj5E4SIlI"
                 title="We Got It Wrong as Tech Influencers - Here's What We Missed"
+                loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
               />
             </div>
           </div>
-          <p className="mt-3 max-w-2xl text-sm text-foreground-muted">
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-foreground-muted">
             We Got It Wrong as Tech Influencers, Here&apos;s What We Missed,
             a transparent look at what we thought we knew but didn&apos;t.
           </p>
@@ -251,7 +257,10 @@ export default function TechJourneyPage() {
       >
         <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
           <Reveal className="text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-sky-200">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 py-1 pl-1.5 pr-3.5 text-xs font-semibold uppercase tracking-wider text-sky-100">
+              <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-white text-xs font-bold text-blue-700">
+                4
+              </span>
               Start Here
             </p>
             <h2 className="text-balance mt-2 text-2xl font-semibold sm:text-4xl">
@@ -325,31 +334,22 @@ export default function TechJourneyPage() {
         ))}
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 pb-16">
-        <Reveal className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            Job Search Toolkit
-          </p>
-          <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">
-            Once you&apos;re applying, stay organized
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-foreground-muted">
-            An interactive resume &amp; LinkedIn checklist, plus a tracker
-            for every application and follow-up. Use the live versions
-            right on this page, or get both as files sent to your inbox.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/resume"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
-            >
-              Tailor your resume to a job
-              <span aria-hidden>→</span>
-            </Link>
-            <a href="#toolkit" className="text-sm font-semibold text-blue-600 hover:text-blue-700">
-              Get the printable toolkit ↓
-            </a>
+      <section id="get-hired" className="scroll-mt-32 bg-gradient-to-b from-blue-500/[0.07] to-transparent px-6 pb-12 pt-14 sm:pt-20">
+        <Reveal className="mx-auto max-w-3xl">
+          <StepHeader
+            n={5}
+            label="Get hired"
+            title="Once you're applying, stay organized"
+            text="A resume tailored to each job, an interactive checklist, and a tracker for every application and follow-up. Use the live versions right here, or get both as files sent to your inbox."
+          />
+          <div className="mt-8">
+            <ResumeBuilderCallout />
           </div>
+          <p className="mt-5 text-center">
+            <a href="#toolkit" className="text-sm font-semibold text-blue-600 hover:text-blue-700">
+              Or get the printable toolkit ↓
+            </a>
+          </p>
         </Reveal>
       </section>
 
@@ -383,15 +383,12 @@ export default function TechJourneyPage() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 pb-16">
+      <section className="mx-auto max-w-3xl px-6 pb-16 pt-6">
         <Reveal>
-          <ResumeBuilderCallout />
-        </Reveal>
-      </section>
-
-      <section className="mx-auto max-w-3xl px-6 pb-16">
-        <Reveal>
-          <CoachingCallout from="tech-hub" />
+          <StepHeader n={6} label="Go further" title="Want someone in your corner?" />
+          <div className="mt-8">
+            <CoachingCallout from="tech-hub" />
+          </div>
         </Reveal>
       </section>
 
@@ -403,7 +400,7 @@ export default function TechJourneyPage() {
 
       <section className="mx-auto max-w-3xl px-6 pb-16">
         <Reveal>
-          <h2 className="text-xl font-semibold sm:text-2xl">Quick Answers</h2>
+          <h2 className="text-balance text-center text-2xl font-semibold tracking-tight sm:text-3xl">Quick Answers</h2>
           <div className="mt-5 space-y-3">
             {hubFaq.map((f, i) => (
               <details
