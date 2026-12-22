@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { track } from "@/lib/track";
+import NextSteps from "@/components/NextSteps";
 
 // "Want an occasional note from us?" A quiet email box, for people who are not ready to buy or book anything.
 export default function StayInTouch({ from }: { from: "tech" | "faith" }) {
@@ -34,12 +35,23 @@ export default function StayInTouch({ from }: { from: "tech" | "faith" }) {
       <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">Stay in touch</p>
       <h3 className="mt-1 text-xl font-semibold">Want an occasional note from us?</h3>
       <p className="mt-2 text-sm text-foreground-muted">
-        Now and then we send a short note: something we&apos;re learning, one practical step, and a word of encouragement. From Juston and Atiya.
+        Now and then we send a short note: something we&apos;re learning, one practical step, and a word of encouragement. From The Warthens.
       </p>
       {status === "done" ? (
-        <p role="status" className="mt-5 rounded-xl bg-green-600/10 px-4 py-3 text-sm font-semibold text-green-800">
-          Thank you. Check your inbox for a hello from us.
-        </p>
+        <>
+          <p role="status" className="mt-5 rounded-xl bg-green-600/10 px-4 py-3 text-sm font-semibold text-green-800">
+            Thank you. Check your inbox for a hello from us.
+          </p>
+          <NextSteps
+            heading="While you're here"
+            className="mt-5"
+            steps={
+              from === "faith"
+                ? [{ label: "I want to know Jesus for myself", note: "A guided walk through Scripture.", href: "/source-of-life" }]
+                : [{ label: "Help me pick a tech path", note: "A short career quiz.", href: "/tech#quiz" }]
+            }
+          />
+        </>
       ) : (
         <form onSubmit={submit} className="mt-5 flex flex-col gap-3 sm:flex-row">
           <label htmlFor={`stay-${from}`} className="sr-only">

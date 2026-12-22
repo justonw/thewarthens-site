@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import NextSteps from "@/components/NextSteps";
 
 const messages: Record<string, string> = {
   name: "Please enter your first name using letters only.",
@@ -41,9 +42,16 @@ export default function WomenJoinForm() {
 
   if (status === "done") {
     return (
-      <p role="status" className="rounded-2xl bg-green-600/10 px-5 py-4 text-center font-semibold text-green-800">
-        Thank you, {firstName.trim()}. We received your note and we will be in touch.{confirmed ? " A short confirmation is on its way to your email." : ""}
-      </p>
+      <>
+        <p role="status" className="rounded-2xl bg-green-600/10 px-5 py-4 text-center font-semibold text-green-800">
+          Thank you, {firstName.trim()}. We received your note and we will be in touch.{confirmed ? " A short confirmation is on its way to your email." : ""}
+        </p>
+        <NextSteps
+          heading="While you wait"
+          className="mt-5"
+          steps={[{ label: "Know who He is", note: "Source of Life: a guided walk through Scripture.", href: "/source-of-life" }]}
+        />
+      </>
     );
   }
 

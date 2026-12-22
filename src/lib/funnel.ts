@@ -48,6 +48,13 @@ export const FUNNEL_EVENTS = [
   "coaching-requested", // sent the coaching questionnaire
   "notes-signup", // joined the occasional notes list
   "toolkit-requested", // asked for the printable toolkit
+  "article-question", // sent a question from the end of an article
+  // The second step: what someone chose after reading or submitting something.
+  "next-read", // "Keep studying" at the end of an article
+  "next-ask", // opened the question box at the end of an article
+  "next-situation", // chose the option about their own situation
+  "next-notes", // opened the email box at the end of an article
+  "next-after-thanks", // chose something on a thank-you screen
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];

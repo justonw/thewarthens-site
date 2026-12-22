@@ -1,5 +1,6 @@
 "use client";
 
+import NextSteps from "@/components/NextSteps";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { contactTopics, MESSAGE_MAX, STORY_MAX } from "@/lib/contact-topics";
 import { track } from "@/lib/track";
@@ -9,6 +10,18 @@ const fieldClass =
 const labelClass = "block text-sm font-semibold";
 
 type Status = "idle" | "sending" | "sent";
+
+const STUDY = { label: "Read a study", note: "Scripture-based writing from our faith journey.", href: "/faith#writings" };
+const JESUS = { label: "I want to know Jesus for myself", note: "A guided walk through Scripture.", href: "/source-of-life" };
+const QUIZ = { label: "Help me pick a tech path", note: "A short career quiz.", href: "/tech#quiz" };
+const RESUME = { label: "Tailor my resume to a job", note: "Add your resume and a job posting.", href: "/resume" };
+
+// What to offer after a message, based on what it was about.
+function afterSend(topic: string) {
+  if (topic === "Career change and 1:1 coaching") return [QUIZ, RESUME];
+  if (topic === "Share my testimony or my story" || topic === "Prayer or Faith Journey") return [JESUS, STUDY];
+  return [STUDY, QUIZ];
+}
 
 // Send-us-a-message form. Posts to /api/contact, which emails info@thewarthens.com.
 export default function ContactForm({ email }: { email: string }) {
@@ -75,6 +88,7 @@ export default function ContactForm({ email }: { email: string }) {
           Your message is in our inbox. We read every one, and we will write back as soon as we can.
           We also sent a short confirmation to your email.
         </p>
+        <NextSteps heading="While you wait" className="mx-auto mt-7 max-w-md" steps={afterSend(topic)} />
       </div>
     );
   }

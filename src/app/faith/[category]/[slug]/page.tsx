@@ -9,6 +9,8 @@ import {
   type FaithWritingCategory,
 } from "@/lib/faith-writings";
 import Reveal from "@/components/Reveal";
+import ArticleNext from "@/components/faith/ArticleNext";
+import { articleSteps } from "@/lib/article-next";
 import RaceStatChart from "@/components/RaceStatChart";
 import { faithWritingSeo, searchTitle } from "@/lib/seo";
 
@@ -238,6 +240,10 @@ export default async function FaithWritingPage({
         </Reveal>
       </section>
 
+      <section className="mx-auto max-w-2xl px-6 pb-14">
+        <ArticleNext title={writing.title} {...articleSteps(writing)} />
+      </section>
+
       {writing.sources && writing.sources.length > 0 ? (
         <section id="sources" className="mx-auto max-w-2xl scroll-mt-28 px-6 pb-16">
           <Reveal className="rounded-3xl border border-border-subtle bg-background-elevated p-6 sm:p-8">
@@ -276,26 +282,14 @@ export default async function FaithWritingPage({
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-3xl px-6 pb-20">
-        <Reveal className="flex flex-col items-center gap-4 rounded-3xl border border-border-subtle bg-background-elevated p-6 text-center sm:p-8">
-          <p className="text-sm text-foreground-muted">
-            Have thoughts on this? We&apos;d love to hear them.
-          </p>
-          <a
-            href="mailto:info@thewarthens.com"
-            className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
-          >
-            Share Your Thoughts
-            <span aria-hidden>→</span>
-          </a>
-          <Link
-            href="/faith"
-            className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-purple-700 underline decoration-purple-300 underline-offset-4 hover:text-purple-800"
-          >
-            Back to Faith Journey
-          </Link>
-        </Reveal>
-      </section>
+      <div className="mx-auto max-w-2xl px-6 pb-20 text-center">
+        <Link
+          href="/faith"
+          className="inline-flex min-h-10 items-center text-sm font-semibold text-purple-700 underline decoration-purple-300 underline-offset-4 hover:text-purple-800"
+        >
+          Back to Faith Journey
+        </Link>
+      </div>
     </>
   );
 }

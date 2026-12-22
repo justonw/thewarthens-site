@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { HEARD_FROM } from "@/lib/heard-from";
 import { track } from "@/lib/track";
+import NextSteps from "@/components/NextSteps";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -74,9 +75,14 @@ export default function EmailGatedDownload({
       <div role="status" className="rounded-3xl border border-border-subtle bg-background-elevated p-6 text-center sm:p-8">
         <p className="text-sm font-semibold text-blue-600">Check your inbox</p>
         <p className="mt-2 text-sm text-foreground-muted">
-          We sent {title.toLowerCase()} to {email}. You can also grab{" "}
+          We sent your files to {email}. You can also grab{" "}
           <DirectLinks files={files} /> directly.
         </p>
+        <NextSteps
+          heading="Your next step"
+          className="mt-5"
+          steps={[{ label: "Tailor my resume to a job", note: "Add your resume and a job posting.", href: "/resume" }]}
+        />
       </div>
     );
   }
