@@ -328,11 +328,11 @@ article a[class*="rounded-3xl"] {
   }
 }
 
-/* Site guide (the chat bubble in the corner): a soft pop-in and typing dots, both off for reduced-motion users. */
-@keyframes guide-pop-in {
+/* Site search: a soft entrance for the window and a shimmer while the AI reads the question. */
+@keyframes search-pop-in {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.97);
+    transform: translateY(-8px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -340,30 +340,28 @@ article a[class*="rounded-3xl"] {
   }
 }
 
-@keyframes guide-dot-bounce {
-  0%,
-  80%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.5;
+@keyframes search-shimmer {
+  from {
+    background-position: 200% 0;
   }
-  40% {
-    transform: translateY(-3px);
-    opacity: 1;
+  to {
+    background-position: -200% 0;
   }
 }
 
-.guide-pop {
-  animation: guide-pop-in 0.22s ease-out;
+.search-pop[open] {
+  animation: search-pop-in 0.16s ease-out;
 }
 
-.guide-dot {
-  animation: guide-dot-bounce 1s ease-in-out infinite;
+.search-shimmer {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.1), rgba(99, 102, 241, 0.28), rgba(99, 102, 241, 0.1));
+  background-size: 200% 100%;
+  animation: search-shimmer 1.4s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .guide-pop,
-  .guide-dot {
+  .search-pop[open],
+  .search-shimmer {
     animation: none;
   }
 }
@@ -611,12 +609,5 @@ article a[class*="rounded-3xl"] {
   footer a {
     display: inline-block;
     padding-block: 0.4rem;
-  }
-}
-
-/* The resume kit's bottom bar shows below 1280px wide. While it does, the chat button sits above it, not on top of its last item. */
-@media (max-width: 1279px) {
-  body[data-kit-bar] .guide-fab {
-    bottom: 6rem;
   }
 }

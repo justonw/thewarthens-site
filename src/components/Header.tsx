@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import MainMenu from "./MainMenu";
+import SearchButton from "./SearchButton";
 
 export default function Header() {
   return (
@@ -19,7 +20,10 @@ export default function Header() {
             The Warthens
           </span>
         </Link>
-        <MainMenu />
+        <div className="flex items-center gap-1 sm:gap-2">
+          <SearchButton />
+          <MainMenu />
+        </div>
       </div>
     </header>
   );
