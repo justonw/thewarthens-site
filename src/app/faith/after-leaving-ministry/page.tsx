@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionNav from "@/components/source/SectionNav";
-import YouTubeFacade from "@/components/YouTubeFacade";
+import ScheduledVideo from "@/components/faith/ScheduledVideo";
 import ArticleQuestion from "@/components/faith/ArticleQuestion";
 import { MINISTRY_PATH, NLT_NOTICE } from "@/lib/atiya-ministry";
 import { NKJV_NOTICE } from "@/lib/leaving-church";
@@ -15,7 +14,9 @@ import {
   AM_PUBLISHED,
   AM_SEO_TITLE,
   AM_TITLE,
+  AM_VIDEO_GOES_LIVE,
   AM_VIDEO_ID,
+  AM_VIDEO_NOTICE,
   intro,
   lessons,
   today,
@@ -81,6 +82,17 @@ export default function AfterMinistryPage() {
         author: { "@type": "Person", name: "Atiya Warthen", url: `${site}/about` },
         publisher: { "@type": "Organization", name: "The Warthens", logo: { "@type": "ImageObject", url: `${site}/brand/icon-square.png` } },
       },
+      {
+        "@type": "VideoObject",
+        "@id": `${url}#video`,
+        name: AM_TITLE,
+        description: AM_DESCRIPTION,
+        thumbnailUrl: [`${site}${AM_COVER}`],
+        uploadDate: AM_VIDEO_GOES_LIVE,
+        contentUrl: `https://www.youtube.com/watch?v=${AM_VIDEO_ID}`,
+        embedUrl: `https://www.youtube.com/embed/${AM_VIDEO_ID}`,
+        inLanguage: "en",
+      },
     ],
   };
 
@@ -97,11 +109,7 @@ export default function AfterMinistryPage() {
           For anyone who has left a church or stepped back from serving, or is wondering whether to.
         </p>
         <figure className="mt-10 overflow-hidden rounded-3xl border border-sol-line bg-black shadow-2xl shadow-sol-ink/15">
-          {AM_VIDEO_ID ? (
-            <YouTubeFacade videoId={AM_VIDEO_ID} title={AM_TITLE} poster={AM_COVER} alt={AM_COVER_ALT} />
-          ) : (
-            <Image src={AM_COVER} alt={AM_COVER_ALT} width={1280} height={720} priority className="h-auto w-full" />
-          )}
+          <ScheduledVideo videoId={AM_VIDEO_ID} title={AM_TITLE} poster={AM_COVER} alt={AM_COVER_ALT} goesLive={AM_VIDEO_GOES_LIVE} notice={AM_VIDEO_NOTICE} />
         </figure>
         <ol className="mx-auto mt-8 grid gap-3 text-left sm:grid-cols-3">
           {lessons.map((l) => (
@@ -202,7 +210,7 @@ export default function AfterMinistryPage() {
       </section>
 
       <footer className="mx-auto max-w-3xl px-6 pb-12 text-xs leading-relaxed text-sol-muted">
-        <p>By Atiya Warthen. Thumbnail illustration created with AI. More from <Link href="/faith" className="font-semibold underline underline-offset-4">Faith Journey</Link>.</p>
+        <p>By Atiya Warthen. More from <Link href="/faith" className="font-semibold underline underline-offset-4">Faith Journey</Link>.</p>
         <p className="mt-3">{NLT_NOTICE}</p>
         <p className="mt-3">{NKJV_NOTICE}</p>
       </footer>

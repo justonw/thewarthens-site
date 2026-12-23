@@ -1,6 +1,6 @@
 // The notes page for the video "3 Lessons I Learned About God After Leaving Ministry".
 // The words come from the video's transcript, lightly edited for reading.
-// When the video has a YouTube link, put its id in AM_VIDEO_ID and the player appears.
+// The player appears at AM_VIDEO_GOES_LIVE, the time the video is scheduled to publish on YouTube.
 
 export const AM_PATH = "/faith/after-leaving-ministry";
 export const AM_TITLE = "3 Lessons I Learned About God After Leaving Ministry";
@@ -8,10 +8,12 @@ export const AM_SEO_TITLE = "3 Lessons About God After Leaving Ministry | The Wa
 export const AM_DESCRIPTION =
   "Left your church or stepped back from ministry? Atiya shares three lessons on obedience, doubt and mental health, with Scripture and questions to reflect on.";
 export const AM_PUBLISHED = "2026-12-23";
-export const AM_COVER = "/faith/after-ministry-cover.jpg";
+export const AM_COVER = "/faith/after-ministry-cover-2.jpg";
 export const AM_COVER_ALT =
   "Illustration: Atiya looking down beside a figure of light, next to an old photo of Atiya speaking in ministry. Text: Leaving ministry taught me this.";
-export const AM_VIDEO_ID: string = "";
+export const AM_VIDEO_ID = "INasKLuTxkk";
+export const AM_VIDEO_GOES_LIVE = "2026-12-23T11:00:00-05:00";
+export const AM_VIDEO_NOTICE = "The video goes live December 23 at 11:00 AM Eastern.";
 export const WHY_VIDEO_ID = "McXD35540wU";
 
 export type Verse = { ref: string; version: "NLT" | "NKJV"; text: string };
