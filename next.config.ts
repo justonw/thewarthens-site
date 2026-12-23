@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/after-ministry",
+        destination: "/faith/after-leaving-ministry",
+        permanent: false,
+      },
+      {
         source: "/seek",
         destination: "/faith/women-who-seek",
         permanent: false,

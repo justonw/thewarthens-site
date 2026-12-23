@@ -229,6 +229,12 @@ export const searchIndex: SearchEntry[] = [
     keywords: "leaving church leave hurt trauma controlling signs nar word of faith spiritual abuse",
   },
   {
+    title: "3 lessons about God after leaving ministry",
+    href: "/faith/after-leaving-ministry",
+    blurb: "Obedience, doubts and mental health, with Scripture.",
+    keywords: "leaving ministry left church doubt doubts faith mental health therapy church hurt obedience atiya",
+  },
+  {
     title: "Source of Life",
     href: "/source-of-life",
     blurb: "A guided walk through Scripture about Jesus.",

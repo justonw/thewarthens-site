@@ -99,6 +99,14 @@ export const shelves: Shelf[] = [
           { label: "Is my church a cult?", href: "/faith/leaving-your-church#controlling" },
         ],
       },
+      {
+        href: "/faith/after-leaving-ministry",
+        title: "3 Lessons I Learned About God After Leaving Ministry",
+        blurb: "What the season after leaving taught about obedience, doubt and mental health.",
+        kind: "Three lessons",
+        cta: "Read the lessons",
+        author: "Atiya Warthen",
+      },
     ],
   },
   {
