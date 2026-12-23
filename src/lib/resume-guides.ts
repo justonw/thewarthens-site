@@ -300,7 +300,7 @@ const baseGuides: ResumeGuide[] = [
   {
     slug: "career-change-resume",
     short: "Career change resume",
-    title: "Career Change Resume: How to Write One That Gets Read",
+    title: "Career Change Resume: How to Write One, With Examples",
     h1: "How to Write a Career Change Resume",
     description:
       "How to write a resume when you are changing fields: the layout that works, how to translate your old experience, and how to handle the gaps without lying.",

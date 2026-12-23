@@ -56,7 +56,7 @@ export const articles: Article[] = [
   {
     slug: "internet-safety-for-kids",
     short: "Internet safety for kids",
-    title: "Internet Safety for Kids: 10 Simple Rules by Age (5 to 10)",
+    title: "Internet Safety for Kids: 10 Rules by Age + Free Game",
     h1: "Internet Safety for Kids: 10 Simple Rules (Ages 5 to 10)",
     description:
       "Ten plain-language internet safety rules for kids ages 5 to 10, with the exact words to say and a free game that lets your child practice them.",

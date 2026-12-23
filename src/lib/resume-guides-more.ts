@@ -13,7 +13,7 @@ export const moreResumeGuides: ResumeGuide[] = [
   {
     slug: "resume-keywords-from-job-description",
     short: "Find resume keywords in a job posting",
-    title: "How to Find Resume Keywords in a Job Description",
+    title: "Resume Keywords: How to Find Them in a Job Description",
     h1: "How to Find the Right Keywords in a Job Description",
     description: "Find the keywords that matter in any job posting in 5 steps: where to look, what to skip, and how to work them into your resume without stretching the truth.",
     eyebrow: "Resume guide",
@@ -255,7 +255,7 @@ export const moreResumeGuides: ResumeGuide[] = [
   {
     slug: "how-to-explain-a-resume-gap",
     short: "Explain a gap in your resume",
-    title: "How to Explain a Resume Gap Honestly (With Examples)",
+    title: "Resume Gap: How to Explain It Honestly (With Examples)",
     h1: "How to Explain a Gap in Your Resume Honestly",
     description: "Time away from work? How to handle a resume gap honestly: how to show it, what to say in a cover letter or interview, and what never to do.",
     eyebrow: "Resume guide",

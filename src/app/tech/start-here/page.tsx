@@ -24,6 +24,7 @@ export default function StartHereHub() {
       intro="Pick a path and follow the steps in order. Each one starts with what the job really looks like, then points to free ways to learn the basics, and is honest about when a paid program is worth it."
       crumbs={[{ name: "Tech Journey", href: "/tech" }]}
       updated="2026-11-16"
+      also={{ label: "Compare career training by goal", href: "/careers" }}
       items={startHereGuides.map((g) => ({
         href: `/tech/start-here/${g.slug}`,
         title: startHereSeo[g.slug]?.title ?? g.title,

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 // The doors at the top: what a person wants, and where it leads on this page or the site.
 const doors = [
-  { title: "I'm not sure yet", go: "Take the 2-minute quiz", href: "/tech#quiz" },
+  { title: "I'm not sure yet", go: "Take the 2-minute quiz", href: "/tech/career-quiz" },
   ...careerGoals.map((g) => ({ title: g.title, go: "See the free path and programs", href: `#${g.id}` })),
   { title: "I'm applying and need interviews", go: "Tailor your resume", href: "#get-interviews" },
   { title: "I want someone in my corner", go: "1:1 coaching", href: "#coaching" },
@@ -111,7 +111,7 @@ function PathCard({ pathId }: { pathId: PathId }) {
             })}
             {!steps.guide && !reality && steps.free.length === 0 ? (
               <li>
-                <Link href="/tech#quiz" className={linkRow}>
+                <Link href="/tech/career-quiz" className={linkRow}>
                   <span>
                     <span className="block font-medium">Check the fit with the career quiz</span>
                     <span className="block text-xs text-foreground-muted">Free, from us</span>

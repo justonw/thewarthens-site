@@ -407,7 +407,7 @@ export default async function GuidePage({
             Ready to see where you fit, with real numbers either way?
           </p>
           <Link
-            href="/tech#quiz"
+            href="/tech/career-quiz"
             className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
           >
             Take the free career-path quiz

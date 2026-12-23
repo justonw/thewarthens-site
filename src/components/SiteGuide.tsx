@@ -21,7 +21,7 @@ const TRY_ASKING = [
   "Is there something for my kids?",
 ];
 
-const POPULAR = ["/resume", "/tech#quiz", "/faith#writings", "/careers", "/tech/coaching"].flatMap(
+const POPULAR = ["/resume", "/tech/career-quiz", "/faith#writings", "/careers", "/tech/coaching"].flatMap(
   (href) => searchIndex.find((e) => e.href === href) ?? []
 );
 

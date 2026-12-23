@@ -350,7 +350,7 @@ export default async function StartHerePage({
             Not sure this is even the right path for you?
           </p>
           <Link
-            href="/tech#quiz"
+            href="/tech/career-quiz"
             className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
           >
             Take the free career-path quiz

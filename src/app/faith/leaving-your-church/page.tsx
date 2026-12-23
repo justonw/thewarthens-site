@@ -133,6 +133,8 @@ const relatedIcons: Record<string, IconName> = {
   "/faith/topical-study/answering-common-tithing-arguments": "scale",
   "/faith/topical-study/the-widows-mite-in-context": "heart",
   "/faith/15-years-in-ministry": "users",
+  "/faith/after-leaving-ministry": "heart",
+  "/faith/women-who-seek": "users",
   "/source-of-life": "book",
   "/jesus": "sun",
 };

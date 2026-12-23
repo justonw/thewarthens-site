@@ -105,7 +105,7 @@ export default function NextSteps({ title, extra }: { title: string; extra: stri
               Explore all career fields and programs
             </a>
             <Link
-              href="/tech#quiz"
+              href="/tech/career-quiz"
               className="mt-4 inline-flex items-center justify-center gap-2 self-start rounded-full border border-border-subtle bg-background px-5 py-2.5 text-sm font-semibold transition-colors hover:border-blue-500/40"
             >
               Take the quiz

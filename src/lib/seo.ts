@@ -47,20 +47,20 @@ export const startHereSeo: Record<string, SeoText> = {
 
 export const faithWritingSeo: Record<string, SeoText> = {
   "is-tithing-biblical": {
-    title: "Is Tithing Biblical? A Verse-by-Verse Study",
-    description: "What happened when I finally studied tithing for myself, verse by verse, instead of just accepting what I was taught. A personal, scriptural look.",
+    title: "Is Tithing Biblical? What the Old and New Testament Say",
+    description: "Is tithing in the New Testament? A personal, verse-by-verse study of Abraham, Jacob, the Pharisees, the New Testament writers and what giving looks like.",
   },
   "this-thing-is-spiritual": {
     title: "This Thing Is Spiritual: Trusting the Spirit in Change",
     description: "Everything we experience is spiritual first. A reflection on trusting the Spirit over intellect and emotion to find true focus in the middle of change.",
   },
   "the-widows-mite-in-context": {
-    title: "The Widow's Mite in Context: What It Teaches About Giving",
-    description: "The rich young ruler, the widow's mite, Malachi 3, and Acts 4 in full context: what Scripture says about giving, a follow-up to our first tithing study.",
+    title: "Widow's Mite Meaning: What It Teaches About Giving",
+    description: "What does the widow's mite mean? Mark 12, the rich young ruler, Malachi 3 and Acts 4 read in context, and what they teach about giving.",
   },
   "answering-common-tithing-arguments": {
-    title: "Is Tithing Required? Common Arguments Answered",
-    description: "Real pushback we received on tithing, answered one claim at a time: the storehouse, the whole Law, seed-faith giving, and how widespread these teachings are.",
+    title: "Is Tithing Required? 8 Common Arguments Answered",
+    description: "Is tithing a commandment for Christians? Eight arguments answered one at a time: Malachi 3:10 and the storehouse, James 2:10, seed giving, Abraham and more.",
   },
   "did-paul-wait-14-years-to-preach": {
     title: "Did Paul Wait 14 Years Before Preaching? What Acts Says",

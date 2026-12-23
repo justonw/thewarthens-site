@@ -18,6 +18,7 @@ export default function ContentHub({
   items,
   crumbs,
   cta,
+  also,
   updated,
 }: {
   path: string;
@@ -30,6 +31,7 @@ export default function ContentHub({
   crumbs: Crumb[];
   cta?: { heading: string; text: string; label: string; href: string };
   updated: string;
+  also?: { label: string; href: string };
 }) {
   const all = [{ name: "The Warthens", href: "/" }, ...crumbs, { name: h1, href: path }];
   const graph = {
@@ -97,6 +99,13 @@ export default function ContentHub({
             {cta.label}
           </Link>
         </div>
+      ) : null}
+      {also ? (
+        <p className="mt-6">
+          <Link href={also.href} className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline underline-offset-4">
+            {also.label}
+          </Link>
+        </p>
       ) : null}
     </main>
   );

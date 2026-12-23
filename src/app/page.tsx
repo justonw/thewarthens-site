@@ -31,7 +31,7 @@ const doors = [
     icon: "compass" as const,
     title: "Find my next career move",
     body: "A 2-minute quiz on how you like to work and what is pulling you toward a change.",
-    href: "/tech#quiz",
+    href: "/tech/career-quiz",
     track: "door-career",
     cta: "Take the quiz",
     chip: "bg-blue-100 text-blue-700",

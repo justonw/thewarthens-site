@@ -46,3 +46,18 @@ Gaps that were fixed:
 - No keyword stuffing, hidden text, or fake FAQs.
 - No `AggregateRating` or review markup (there are no real reviews to mark up).
 - No pages for the sake of pages: each new page answers a real question people search for.
+
+## December 23, 2026 sweep
+
+What the sources say (read on this date):
+
+- Titles: unique, descriptive, no stuffing. Google also draws title links from the H1, headings and link text. [Google: title links](https://developers.google.com/search/docs/appearance/title-link)
+- Snippets come mostly from page text, sometimes the meta description. [Google: snippets](https://developers.google.com/search/docs/appearance/snippet)
+- AI Overviews and AI Mode use normal SEO. Original first-hand content matters most. Google Search ignores llms.txt. Do not make a page for every query wording. [Google: AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- FAQ rich results were removed in June 2026. [Google: updates](https://developers.google.com/search/updates)
+- 2022 study: titles of 51 to 60 characters were rewritten least. [Zyppy](https://zyppy.com/seo/google-title-rewrite-study/)
+- Internal links with varied wording correlate with more search clicks. [Zyppy](https://zyppy.com/seo/internal-links-study/)
+
+What changed: titles and descriptions use the wording people type (from Google and YouTube autocomplete), the career quiz has its own page at /tech/career-quiz, and related pages link to each other.
+
+Still open: check Search Console numbers in 3 to 4 weeks, run PageSpeed Insights (not measured in this sweep), and confirm the site is included in Search generative AI features.

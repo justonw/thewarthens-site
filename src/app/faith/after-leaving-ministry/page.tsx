@@ -195,6 +195,9 @@ export default function AfterMinistryPage() {
       </section>
 
       <section aria-label="Keep going" className="mx-auto max-w-3xl px-6 pb-12">
+        <p className="mb-5 text-lg text-sol-ink/80">
+          Still weighing it? Read <Link href="/faith/leaving-your-church" className={linkCls}>should you leave your church: 3 signs and questions to ask</Link>.
+        </p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Link href={MINISTRY_PATH} className="rounded-3xl border border-sol-line bg-sol-card p-6 transition-colors hover:border-sol-gold/60">
             <p className={eyebrow}>Start of the story</p>

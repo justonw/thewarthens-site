@@ -140,13 +140,13 @@ export default function CareerQuiz() {
 
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border-subtle pt-6 text-sm">
           <a
-            href="#learn"
+            href="/tech#learn"
             className="font-semibold text-blue-600 hover:text-blue-700"
           >
             Browse the full course list ↓
           </a>
           <a
-            href="#toolkit"
+            href="/tech#toolkit"
             className="font-semibold text-blue-600 hover:text-blue-700"
           >
             Get the job search toolkit ↓

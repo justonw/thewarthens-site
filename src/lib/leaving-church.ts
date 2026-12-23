@@ -13,9 +13,9 @@ export const LC_PUBLISHED = "2026-12-16";
 export const LC_MODIFIED = "2026-12-16";
 
 // Search-result text (title 40 to 60 characters, description 110 to 160).
-export const lcSeoTitle = "When to Leave Your Church: 3 Signs and Key Questions";
+export const lcSeoTitle = "Should You Leave Your Church? 3 Signs and Questions to Ask";
 export const lcSeoDescription =
-  "Should you leave your church? Three signs from a former pastor, questions to ask, how to spot a controlling church, and plain answers on NAR and Word of Faith.";
+  "Signs you should leave your church, from a former pastor: questions to ask first, how to spot spiritual abuse and a controlling church, and how to leave well.";
 
 export const lcDek =
   "Three signs we saw after 15 years in ministry, the questions to ask before you decide, and what Scripture says. Plus plain answers on controlling churches, the New Apostolic Reformation (NAR) and the Word of Faith movement.";
@@ -460,6 +460,8 @@ export const related = [
   { href: "/faith/topical-study/answering-common-tithing-arguments", title: "Is Tithing Required? Answering Common Arguments", blurb: "Real pushback we have heard, answered one claim at a time." },
   { href: "/faith/topical-study/the-widows-mite-in-context", title: "The Widow's Mite in Context", blurb: "What Jesus, Malachi and Acts 4 teach about giving." },
   { href: "/faith/15-years-in-ministry", title: "What I Learned in 15 Years of Ministry", blurb: "Atiya's three lessons for anyone who serves in a local church." },
+  { href: "/faith/after-leaving-ministry", title: "3 Lessons I Learned About God After Leaving Ministry", blurb: "Obedience, doubt and mental health in the season after stepping down." },
+  { href: "/faith/women-who-seek", title: "Women's Bible study community", blurb: "A monthly online gathering for women seeking Jesus in the Scriptures." },
   { href: "/source-of-life", title: "Source of Life", blurb: "A Scripture study you can work through on your own." },
   { href: "/jesus", title: "Why we believe in Jesus", blurb: "Atiya's story and Juston's story." },
 ];

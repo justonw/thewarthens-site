@@ -7,8 +7,8 @@ import { resumeGuides } from "@/lib/resume-guides";
 const SITE = "https://thewarthens.com";
 const path = "/resume/keyword-matcher";
 const UPDATED = "2026-11-16";
-const title = "Free Resume Keyword Scanner | The Warthens";
-const description = "Paste your resume and a job posting to see which key phrases you already have and which are missing. Free, instant, no sign-up.";
+const title = "Free Resume Keyword Scanner: Match a Job Description";
+const description = "Free resume to job description match. See which key phrases you have, almost have and are missing before you apply. Instant, no sign-up.";
 
 export const metadata: Metadata = {
   title,

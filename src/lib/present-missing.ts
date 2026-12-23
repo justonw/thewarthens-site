@@ -17,9 +17,9 @@ export const VIDEO_ID = "lWuO8-l3d9c";
 export const VIDEO_TITLE = "How to Be the Man Your Family Is Missing";
 export const VIDEO_UPLOADED = "2026-11-18T05:00:02-08:00";
 export const VIDEO_DURATION = "PT45M8S";
-export const seoTitle = "Present but Missing: A Bible Lesson for Men | Faith Journey";
+export const seoTitle = "Present but Missing: A Free Men's Bible Study Lesson";
 export const seoDescription =
-  "A free Bible lesson for men on being fully present, not just providing. Isaiah 58, Matthew 23, reflection questions, and a PDF of your notes.";
+  "A free men's Bible study lesson on being present, not just providing. Isaiah 58, Matthew 23, reflection questions, and a PDF of your notes.";
 export const LESSON_LEAD =
   "A Bible lesson for men on being fully present, not only providing. This walks through four places a man can be there but missing: under pressure, at home, at church, and in the community.";
 

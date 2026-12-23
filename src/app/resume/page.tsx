@@ -9,9 +9,9 @@ import { resumeGuides } from "@/lib/resume-guides";
 
 // The title and description are written for the search results page: under about 60 and 160 characters, with the
 // words people type ("tailor resume to job description") near the front.
-const title = "Tailor Your Resume to a Job Description | The Warthens";
+const title = "Tailor Your Resume to a Job Description, Free to Try";
 const description =
-  "Add your resume and a job posting. Get your real experience in the job's own words, plus a matching cover letter, as PDF and Word.";
+  "AI resume tailor: add your resume and a job posting. Get your real experience in the job's words plus a cover letter, as PDF and Word. 2 free builds.";
 
 export const metadata: Metadata = {
   title,

@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/quiz",
-        destination: "/tech#quiz",
+        destination: "/tech/career-quiz",
         permanent: false,
       },
       {

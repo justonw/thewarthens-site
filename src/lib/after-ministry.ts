@@ -6,7 +6,7 @@ export const AM_PATH = "/faith/after-leaving-ministry";
 export const AM_TITLE = "3 Lessons I Learned About God After Leaving Ministry";
 export const AM_SEO_TITLE = AM_TITLE;
 export const AM_DESCRIPTION =
-  "Left your church or stepped back from ministry? Atiya shares three lessons on obedience, doubt and mental health, with Scripture and questions to reflect on.";
+  "Stepping down from ministry or leaving your church? Atiya shares three lessons on obedience, doubt and mental health, with Scripture and reflection questions.";
 export const AM_PUBLISHED = "2026-12-23";
 export const AM_COVER = "/faith/after-ministry-cover-2.jpg";
 export const AM_COVER_ALT =

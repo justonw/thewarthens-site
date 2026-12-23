@@ -8,7 +8,7 @@ export const PAGE_MODIFIED = "2026-12-02";
 
 export const seoTitle = "Is What Feels Good Always God? A Bible Study | The Warthens";
 export const seoDescription =
-  "Is everything that feels good from God and everything that feels bad from the devil? A Scripture study on who is in control, and why you can praise God anyway.";
+  "Does God cause or allow suffering? A Scripture study on who is in control, why not everything bad is the devil, and why you can still praise God.";
 
 // A plain, quotable answer near the top of the page. Written to be read on its own.
 export const shortAnswer =

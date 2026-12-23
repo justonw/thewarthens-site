@@ -82,7 +82,7 @@ export default function FieldExplorer() {
       </div>
       <p className="mt-4 text-sm text-foreground-muted">
         Not sure where you fit?{" "}
-        <Link href="/tech#quiz" className="font-semibold text-blue-600 underline underline-offset-2">
+        <Link href="/tech/career-quiz" className="font-semibold text-blue-600 underline underline-offset-2">
           Take the free 2-minute career quiz
         </Link>
         .

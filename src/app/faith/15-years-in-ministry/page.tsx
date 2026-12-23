@@ -231,6 +231,14 @@ export default function MinistryPage() {
         </Reveal>
       </section>
 
+      <section aria-label="What came next" className="mx-auto max-w-3xl px-6 pt-10">
+        <Link href="/faith/after-leaving-ministry" className="block rounded-3xl border border-sol-line bg-sol-card p-6 transition-colors hover:border-sol-gold/60">
+          <p className={eyebrow}>What came next</p>
+          <p className="mt-2 font-sol text-2xl font-semibold text-sol-ink">3 Lessons I Learned About God After Leaving Ministry</p>
+          <p className="mt-2 text-sm text-sol-muted">Obedience, doubt and mental health, with Scripture and the video.</p>
+        </Link>
+      </section>
+
       <footer className="mx-auto max-w-3xl px-6 py-10 text-xs leading-relaxed text-sol-muted">
         <p>
           By Atiya Warthen. More from <Link href="/faith" className="font-semibold underline underline-offset-4">Faith Journey</Link>.

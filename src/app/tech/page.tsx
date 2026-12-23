@@ -183,6 +183,11 @@ export default function TechJourneyPage() {
           <div className="mt-8">
             <CareerQuiz />
           </div>
+          <p className="mt-4 text-center text-sm text-foreground-muted">
+            Want to share it? Here is the{" "}
+            <Link href="/tech/career-quiz" className="font-semibold text-blue-700 underline underline-offset-4">free tech career quiz</Link>{" "}
+            on its own page.
+          </p>
         </Reveal>
       </section>
 

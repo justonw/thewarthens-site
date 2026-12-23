@@ -48,7 +48,7 @@ export default function StayInTouch({ from }: { from: "tech" | "faith" }) {
             steps={
               from === "faith"
                 ? [{ label: "I want to know Jesus for myself", note: "A guided walk through Scripture.", href: "/source-of-life" }]
-                : [{ label: "Help me pick a tech path", note: "A short career quiz.", href: "/tech#quiz" }]
+                : [{ label: "Help me pick a tech path", note: "A short career quiz.", href: "/tech/career-quiz" }]
             }
           />
         </>

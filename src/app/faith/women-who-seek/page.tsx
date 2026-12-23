@@ -15,9 +15,9 @@ const playfair = Playfair_Display({
 
 const serif = "font-[family-name:var(--font-playfair)]";
 
-const title = "Women Who Seek: Join a Women's Community";
+const title = "Women Who Seek: Online Women's Bible Study Community";
 const description =
-  "Join Women Who Seek, a women's community finding Jesus in the Scriptures, hosted by Atiya Warthen. Open to any woman, wherever she is in her walk.";
+  "A women's Bible study community hosted by Atiya Warthen, with a monthly online gathering you can join from anywhere. Open to any woman, wherever she is.";
 
 export const metadata: Metadata = {
   title,

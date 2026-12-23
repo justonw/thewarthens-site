@@ -14,7 +14,7 @@ export type SearchEntry = {
 export const searchIndex: SearchEntry[] = [
   {
     title: "Career quiz",
-    href: "/tech#quiz",
+    href: "/tech/career-quiz",
     blurb: "Find which tech path fits you.",
     keywords: "quiz test path fit which role career choose pick start unsure not sure what should i do",
   },

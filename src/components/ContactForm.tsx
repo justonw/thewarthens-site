@@ -13,7 +13,7 @@ type Status = "idle" | "sending" | "sent";
 
 const STUDY = { label: "Read a study", note: "Scripture-based writing from our faith journey.", href: "/faith#writings" };
 const JESUS = { label: "I want to know Jesus for myself", note: "A guided walk through Scripture.", href: "/source-of-life" };
-const QUIZ = { label: "Help me pick a tech path", note: "A short career quiz.", href: "/tech#quiz" };
+const QUIZ = { label: "Help me pick a tech path", note: "A short career quiz.", href: "/tech/career-quiz" };
 const RESUME = { label: "Tailor my resume to a job", note: "Add your resume and a job posting.", href: "/resume" };
 
 // What to offer after a message, based on what it was about.

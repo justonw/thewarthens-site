@@ -58,7 +58,7 @@ export default function Footer() {
                 Careers: Find Your Goal
               </Link>
               <Link
-                href="/tech#quiz"
+                href="/tech/career-quiz"
                 className="py-1 text-sm text-foreground-muted transition-colors hover:text-foreground max-sm:py-2"
               >
                 Take the Career Quiz

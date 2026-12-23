@@ -7,7 +7,7 @@ export const TECHJR_PATH = "/techjr";
 export const TECHJR_PLAY_PATH = "/techjr/play";
 export const TECHJR_UPDATED = "2026-10-29";
 
-export const techJrTitle = "Free Educational Games for Kids Ages 5-10 | Tech Journey Jr.";
+export const techJrTitle = "Free Online Educational Games for Kids 5 to 10, No Ads";
 export const techJrDescription =
   "Free games for kids ages 5 to 10 that teach online safety, tech careers, and cool facts. No sign-in. Plus parent guides and a kit for a career day table.";
 
@@ -249,7 +249,7 @@ export const techJrFaq: TechJrFaq[] = [
 // What search engines and link previews show for the game pages. Titles stay near 60 characters.
 export const playSeo = {
   picker: {
-    title: "Free Games for Kids Ages 5 to 10: Play Tech Journey Jr.",
+    title: "Career Games for Kids: Play Tech Journey Jr. Free",
     description:
       "Free online games for kids ages 5 to 10 that teach online safety, tech careers, and cool facts. No sign-in. Works on phones and tablets.",
   },
