@@ -23,6 +23,8 @@ export type Guide = {
   pathId: PathId;
   title: string;
   dek: string;
+  // A direct answer to the searched question, shown first on the page.
+  shortAnswer?: { heading: string; text: string };
   updated: string;
   // The line above the Hype cards. Defaults to what marketing says.
   hypeIntro?: string;
@@ -232,112 +234,165 @@ export const guides: Guide[] = [
     slug: "software-engineering-hype-vs-reality",
     pathId: "swe",
     title: "Software Engineering: Hype vs. Reality",
-    dek: "Is software engineering still a good career in 2026? What bootcamp marketing claims, checked against real placement data, BLS numbers, and new research on how AI is reshaping entry-level hiring.",
-    updated: "August 2026",
+    dek: "Is software engineering still a good career? What two programs advertise, next to current pay and hiring numbers and research on AI and early career jobs.",
+    shortAnswer: {
+      heading: "Is software engineering still a good career?",
+      text: "Yes for the long run, but getting in is harder than it was. The Bureau of Labor Statistics projects 10% job growth from 2025 to 2035 and puts the median software developer wage at $135,980 (May 2025). New grad hiring at major tech companies is down roughly 65% from 2019, according to SignalFire. Plan for a longer search and build work you can show.",
+    },
+    updated: "December 2026",
+    hypeIntro: "What two programs advertise, taken from their own pages. Read the full terms yourself before you pay anyone.",
     hype: [
       {
-        text: "Bootcamps commonly advertise 85-96% job placement rates and salaries in the $70K-$109K range within months of graduating.",
-        source: "Aggregated bootcamp marketing pages",
+        text: "One coding bootcamp advertises a 100% tuition refund if you meet its requirements and still get no job offers paying $50,000 a year within 10 months after graduation. The requirements include applying to at least 10 jobs a week after week 12 and posting 5 or more GitHub contributions a week.",
+        source: "Metana job guarantee page, read December 2026",
+        url: "https://metana.io/job-guarantee/",
       },
       {
-        text: "A common claim across bootcamp marketing: \"become a software engineer in as little as 15 weeks,\" often paired with a tuition-back job guarantee if you're not employed within 6 months, typically with eligibility conditions attached, like logging 10-30 applications a week.",
+        text: "Another lists a self-paced software engineer program for career changers with no coding background who want their first developer job: 88 hours, at 7 to 9 hours a week.",
+        source: "Coding Temple homepage, read December 2026",
+        url: "https://www.codingtemple.com",
       },
     ],
     realityData: [
       {
-        text: "The industry's own third-party outcomes auditor, CIRR, requires \"employed\" to mean full-time, professional, in-field work (not internships, not freelance, not underemployment). Under that stricter standard, in-field placement within 180 days runs closer to 64-78% industry-wide, noticeably below the 85-96% many bootcamps advertise on their own numbers.",
-        source: "Council on Integrity in Results Reporting, cirr.org",
+        text: "Pay and long-run demand are strong. The median wage for software developers was $135,980 in May 2025. Jobs for developers, quality assurance analysts and testers are projected to grow 10% from 2025 to 2035, with about 106,100 openings a year. These numbers cover the whole workforce, not a first job.",
+        source: "U.S. Bureau of Labor Statistics, software developers",
+        url: "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
       },
       {
-        text: "A broader 2025 industry survey found 79% of bootcamp alumni employed full-time, with an average starting salary near $70,700, closely matching our own $60K-$75K entry figure for this path.",
-        source: "Course Report, 2025 Year in Review",
+        text: "The job title matters. Jobs for computer programmers are projected to fall 7% from 2025 to 2035.",
+        source: "U.S. Bureau of Labor Statistics, computer programmers",
+        url: "https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm",
       },
       {
-        text: "The Bureau of Labor Statistics puts the median software developer salary at $133,080, with 15% projected job growth through 2034 (well above average for all occupations). That's a genuinely strong long-run outlook, but it describes the whole employed workforce, mostly mid-career and senior developers, not what a new entrant should expect to earn on day one.",
-        source: "BLS Occupational Outlook Handbook, bls.gov",
+        text: "US software development job postings rose almost 15% after late February 2025, but were still 27.5% below their pre-pandemic level (data through June 2026). Senior roles made up 71% of the increase between May 2025 and May 2026.",
+        source: "Indeed Hiring Lab, July 2026",
+        url: "https://hiringlab.indeed.com/2026/07/08/ai-and-job-postings-from-destruction-to-creation/",
       },
       {
-        text: "New-grad hiring at the 15 largest tech companies fell 25% from 2023 to 2024, and now makes up only about 7% of hires there, down more than half from 2019 levels.",
-        source: "SignalFire, State of Tech Talent Report",
+        text: "Compared with 2019, new grad and entry-level hiring is down roughly 65% at major tech companies and about 76% at early stage startups.",
+        source: "SignalFire State of Talent Report 2026",
+        url: "https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026",
       },
       {
-        text: "Software job postings remain roughly 27.5% below pre-pandemic levels even after a 2025-2026 recovery, and 71% of that recovery has been in senior roles. Entry-level and mid-level postings were still declining year over year.",
-        source: "Indeed Hiring Lab",
+        text: "Among professional developers who answered Stack Overflow's survey, the share aged 18 to 24 fell from 20.13% in 2022 to 14.2% in 2025. This is a survey, not a count of every developer.",
+        source: "Stack Overflow Developer Survey, 2025",
+        url: "https://survey.stackoverflow.co/2025/developers",
       },
       {
-        text: "The bootcamp industry itself is contracting, with several well-known programs closing (including SNHU's bootcamp and Portland's Epicodus) amid falling enrollment and a tighter junior hiring market.",
+        text: "Some training programs have closed. Southern New Hampshire University announced in 2023 that it would close Kenzie Academy to new students. Epicodus, a Portland coding school, said in early 2024 it did not have the money to stay open.",
+        source: "Inside Higher Ed, January 2025",
+        url: "https://www.insidehighered.com/news/tech-innovation/teaching-learning/2025/01/09/changes-boot-camp-marks-signal-shifts-workforce",
+      },
+      {
+        text: "We did not find a current, neutral, industry-wide bootcamp job placement rate that we could confirm. Ask any program for its audited numbers, what it counts as employed, and how many students it left out.",
       },
     ],
     aiAngle: {
-      intro:
-        "This is the single most important, best-evidenced finding in this research, and it deserves to be front and center rather than a footnote. Multiple independent, rigorous sources converge on the same conclusion.",
+      intro: "The clearest research we found is about workers early in their careers. It describes a pattern, and its authors say it does not prove that AI caused it.",
       points: [
         {
-          text: "Using millions of real payroll records, researchers found that employment for 22-25 year olds in AI-exposed occupations is now about 19% below where it would be expected to be, with no comparable gap for workers over 30. The effect comes from reduced hiring of young workers, not increased firing.",
-          source: "Stanford Digital Economy Lab, \"Canaries in the Coal Mine\" (Brynjolfsson, Chandar, Chen)",
+          text: "In jobs most exposed to AI, employment for 22 to 25 year olds was about 19% below where it would be if it had kept pace with workers the same age in less exposed jobs. The study used payroll data through June 2026. Experienced workers showed no comparable gap.",
+          source: "Stanford Digital Economy Lab, \"Canaries in the Coal Mine,\" revised August 2026",
+          url: "https://digitaleconomy.stanford.edu/news/canariesaug26/",
         },
         {
-          text: "At firms that have adopted generative AI, entry-level hiring has reportedly fallen around 80% per quarter since 2023, concentrated specifically in software development and customer service. Rather than eliminating junior titles outright, many employers are \"seniorizing\" them, keeping the job title but requiring the judgment and experience of a senior hire.",
-          source: "Harvard working paper, via Forbes reporting, May 2026",
+          text: "The gap appears to come mainly from companies hiring fewer young workers, not from more of them losing jobs.",
+          source: "Stanford Digital Economy Lab",
+          url: "https://digitaleconomy.stanford.edu/news/canariesaug26/",
         },
         {
-          text: "This lines up with Indeed's posting data above (entry-level postings still shrinking while senior postings recover) and with Stack Overflow's own 2025 developer survey, which found a declining share of developers aged 18-24 in the field since 2022.",
+          text: "The authors call these early, descriptive signals rather than proof of cause, so treat them as a warning to plan around, not a verdict on your future.",
+          source: "The study's publication page",
+          url: "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
         },
       ],
     },
-    voices: [
-      {
-        quote:
-          "Laid off last July, applied over 300 jobs since Jan 2024, however not receiving any interviews yet... i graduated from bootcamp end of 2021... it's really difficult to be selected for interviews.",
-        source: "Bootcamp grad, posted on Blind (teamblind.com)",
-      },
-      {
-        quote:
-          "176 applications since December 2023, only 3 online assessments.",
-        source: "Bootcamp grad, describing their job search on Blind",
-      },
-    ],
+    voices: [],
     synthesis: [
-      "The long-run outlook for software development, per BLS, is genuinely strong. This isn't a dying field. But the fast, easy on-ramp that bootcamp marketing sold in 2018-2021 (12-15 weeks, 85%+ placement, quick six-figure trajectory) has broken down, and we now have unusually convergent, rigorous data (Stanford's payroll research, a Harvard working paper, and Indeed's live hiring data) all pointing at the same cause: AI tools have specifically eaten the boilerplate, testing, and routine debugging work that used to justify hiring and mentoring a junior developer in the first place.",
-      "We're keeping our current training partnership for this path because the field itself remains real and the training is legitimate. But if you're going in expecting a 3-month sprint to a six-figure job, the current data doesn't support that timeline, and we'd rather tell you that upfront.",
+      "This is not a dying field. The long-run numbers from the Bureau of Labor Statistics are strong. Getting the first job is the hard part right now: entry-level hiring is well below where it was in 2019, and recent growth in job postings has leaned toward senior roles.",
+      "We're keeping our current training partnership for this path because the field itself remains real and the training is legitimate. But if you're going in expecting a quick jump to a six-figure job, the numbers above don't support that, and we'd rather tell you upfront.",
     ],
     forWhom: [
-      "People who can commit 6-12+ months of active searching after training, not weeks.",
-      "People who build a real portfolio (shipped projects, open-source contributions, ideally a referral or two) instead of relying on a bootcamp's job-guarantee logistics or cold-applying alone.",
-      "Career changers with transferable professional experience or an existing network. The data shows the youngest entrants with no other signal are being hit hardest right now, more than a 30-something switching fields with real work history behind them.",
+      "People who can plan for a long job search after training, not a few weeks.",
+      "People who will build work they can show, such as finished projects, and will ask for referrals instead of only applying cold.",
+      "People who enjoy solving problems with code enough to keep learning after the course ends.",
     ],
     notForWhom: [
-      "Anyone expecting a fast, guaranteed timeline based on a bootcamp's advertised placement rate rather than CIRR's audited numbers.",
-      "Anyone who can't sustain a long, often discouraging job search in a market where entry-level postings are still shrinking even as senior postings recover.",
+      "Anyone counting on a fast, guaranteed result because of a program's advertising.",
+      "Anyone who cannot keep going through a long and sometimes discouraging search for a first job.",
     ],
     faq: [
       {
         question: "Is software engineering still a good career in 2026?",
-        answer: "Long-run, yes: BLS projects 15% job growth through 2034 with a strong median salary. Short-term for a new entrant, it's harder than the 2018-2021 bootcamp era suggested. New-grad hiring at the largest tech companies fell 25% from 2023 to 2024, and entry-level job postings are still down even as senior postings recover. Expect 6-12+ months of active searching, not weeks.",
+        answer: "For the long run, yes. The Bureau of Labor Statistics projects 10% job growth from 2025 to 2035 and puts the median software developer wage at $135,980 (May 2025). Getting a first job is harder: SignalFire reports new grad hiring at major tech companies is down roughly 65% from 2019.",
+      },
+      {
+        question: "Is software engineering still in demand?",
+        answer: "Yes, but more for experienced people. US software job postings on Indeed rose almost 15% after late February 2025, yet stayed 27.5% below their pre-pandemic level as of June 2026, and senior roles made up 71% of the increase from May 2025 to May 2026.",
       },
       {
         question: "Is a coding bootcamp worth it in 2026?",
-        answer: "It depends which number you trust. Bootcamps commonly advertise 85-96% placement rates, but CIRR, the industry's own third-party outcomes auditor, which counts only full-time, in-field, professional work, puts real placement closer to 64-78%. A broader 2025 survey found 79% employed full-time at an average starting salary near $70,700, close to what we show on our own Income Snapshot.",
+        answer: "It depends on the program and on you. We could not confirm a current industry-wide placement rate, so ask each program for audited numbers, its definition of employed, and the exact refund terms. Some job guarantees require a set number of applications every week.",
       },
       {
         question: "Will AI replace software engineers?",
-        answer: "Not outright, but it's already reshaping who gets hired. Using millions of real payroll records, researchers found employment for 22-25 year olds in AI-exposed jobs is about 19% below where it would otherwise be, with no comparable gap for workers over 30. The effect comes from reduced hiring of juniors, not increased firing: AI has eaten much of the boilerplate and routine debugging work that used to justify hiring and mentoring someone new.",
+        answer: "The research we found points to fewer young workers being hired in AI-exposed jobs, not to experienced workers being replaced. A Stanford study found employment for 22 to 25 year olds in those jobs about 19% behind, as of June 2026, and its authors say this does not prove cause.",
       },
       {
         question: "Is it too late to become a software engineer?",
-        answer: "No, but the on-ramp looks different now. The field's long-run outlook remains genuinely strong per BLS. What's changed is that success now depends more on a real portfolio (shipped projects, open-source contributions, a referral or two) and transferable professional experience than on a bootcamp certificate alone. The data shows younger entrants with no other signal are being hit hardest, more than an experienced career-changer with real work history.",
+        answer: "No. The long-run outlook is still strong. Expect the first job to take real effort: build projects you can show, ask for referrals, and give yourself more time than an advertisement suggests.",
       },
     ],
     sources: [
-      "BLS Occupational Outlook Handbook, bls.gov/ooh/computer-and-information-technology/software-developers.htm",
-      "Council on Integrity in Results Reporting, cirr.org",
-      "Stanford Digital Economy Lab, \"Canaries in the Coal Mine\", digitaleconomy.stanford.edu",
-      "SignalFire, State of Tech Talent Report, signalfire.com",
-      "Indeed Hiring Lab, hiringlab.org",
-      "Stack Overflow 2025 Developer Survey, survey.stackoverflow.co",
-      "Course Report, 2025 Year in Review, coursereport.com",
-      "Bootcamp marketing pages and job guarantee terms, reviewed directly",
-      "Blind (teamblind.com)",
+      {
+        label: "U.S. Bureau of Labor Statistics, Software Developers (Occupational Outlook Handbook)",
+        url: "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      },
+      {
+        label: "U.S. Bureau of Labor Statistics, Computer Programmers",
+        url: "https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm",
+      },
+      {
+        label: "Indeed Hiring Lab, AI and Job Postings, July 8, 2026",
+        url: "https://hiringlab.indeed.com/2026/07/08/ai-and-job-postings-from-destruction-to-creation/",
+      },
+      {
+        label: "SignalFire, State of Talent Report 2026",
+        url: "https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026",
+      },
+      {
+        label: "Stack Overflow Developer Survey 2025",
+        url: "https://survey.stackoverflow.co/2025/developers",
+      },
+      {
+        label: "Stack Overflow Developer Survey 2022",
+        url: "https://survey.stackoverflow.co/2022/",
+      },
+      {
+        label: "Stanford Digital Economy Lab, Canaries in the Coal Mine, August 2026",
+        url: "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+      },
+      {
+        label: "Stanford Digital Economy Lab, publication page",
+        url: "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
+      },
+      {
+        label: "Inside Higher Ed, Have Coding Boot Camps Lost Their Appeal?, January 2025",
+        url: "https://www.insidehighered.com/news/tech-innovation/teaching-learning/2025/01/09/changes-boot-camp-marks-signal-shifts-workforce",
+      },
+      {
+        label: "Inside Higher Ed, Southern New Hampshire Shuttering Kenzie Academy, August 2023",
+        url: "https://www.insidehighered.com/news/tech-innovation/teaching-learning/2023/08/24/southern-new-hampshire-closing-coding-boot-camp",
+      },
+      {
+        label: "Metana job guarantee page",
+        url: "https://metana.io/job-guarantee/",
+      },
+      {
+        label: "Coding Temple homepage",
+        url: "https://www.codingtemple.com",
+      },
     ],
   },
   {

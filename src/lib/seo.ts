@@ -18,7 +18,7 @@ export const techGuideSeo: Record<string, SeoText> = {
   },
   "software-engineering-hype-vs-reality": {
     title: "Is Software Engineering Still a Good Career in 2026?",
-    description: "Is software engineering still a good career? What bootcamps claim, checked against placement data, BLS numbers, and research on AI and entry-level jobs.",
+    description: "Is software engineering still a good career? Current pay and job outlook from BLS, new grad hiring numbers, and research on AI and early career jobs.",
   },
   "cybersecurity-hype-vs-reality": {
     title: "Is There a Cybersecurity Talent Shortage? A Reality Check",

@@ -447,7 +447,7 @@ export const startHereGuides: StartHereGuide[] = [
     },
     pros: [
       {
-        text: "Real, strong long-run demand and pay: the Bureau of Labor Statistics projects 15% job growth through 2034, well above average, with a median software developer salary of $133,080 (though that reflects the whole employed workforce, not a first-day number).",
+        text: "Real, strong long-run demand and pay: the Bureau of Labor Statistics projects 10% job growth from 2025 to 2035 for developers, testers and quality analysts, much faster than average, with a median software developer salary of $135,980 (though that reflects the whole employed workforce, not a first-day number).",
         source: "BLS Occupational Outlook Handbook",
       },
       {
@@ -462,8 +462,8 @@ export const startHereGuides: StartHereGuide[] = [
     ],
     cons: [
       {
-        text: "New-grad and junior hiring is genuinely harder right now: hiring at the largest tech companies fell 25% from 2023 to 2024, and entry-level postings were still declining year over year even as the broader market recovered in 2025-2026.",
-        source: "SignalFire, State of Tech Talent Report",
+        text: "New-grad and junior hiring is genuinely harder right now: compared with 2019, new grad and entry-level hiring is down roughly 65% at major tech companies.",
+        source: "SignalFire State of Talent Report 2026",
       },
       {
         text: "AI hasn't reduced the workload the way many assume, for a lot of engineers it's increased it: 65% report burnout despite AI handling more of the routine coding, because reviewing AI-generated code is often more mentally tiring than writing it yourself was.",

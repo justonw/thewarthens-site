@@ -160,6 +160,15 @@ export default async function GuidePage({
         </Reveal>
       </section>
 
+      {guide.shortAnswer && (
+        <section className="mx-auto max-w-3xl px-6 pb-4">
+          <div className="rounded-3xl border border-blue-500/30 bg-blue-500/5 p-6 sm:p-8">
+            <h2 className="text-xl font-semibold sm:text-2xl">{guide.shortAnswer.heading}</h2>
+            <p className="mt-3 text-base">{guide.shortAnswer.text}</p>
+          </div>
+        </section>
+      )}
+
       {guide.pairs && (
         <section className="mx-auto max-w-3xl px-6 py-10">
           <Reveal>
@@ -292,6 +301,7 @@ export default async function GuidePage({
 
       {!guide.pairs && (
         <>
+      {guide.voices.length > 0 && (
       <Section title="Real Voices">
         <div className="space-y-4">
           {guide.voices.map((v, i) => (
@@ -307,6 +317,7 @@ export default async function GuidePage({
           ))}
         </div>
       </Section>
+      )}
         </>
       )}
 
@@ -388,6 +399,20 @@ export default async function GuidePage({
             </details>
           ))}
         </div>
+      </Section>
+
+      <Section title="Compare another tech path">
+        <ul className="space-y-2">
+          {guides
+            .filter((g) => g.slug !== guide.slug)
+            .map((g) => (
+              <li key={g.slug}>
+                <Link href={`/tech/guides/${g.slug}`} className="underline underline-offset-4">
+                  {techGuideSeo[g.slug]?.title ?? g.title}
+                </Link>
+              </li>
+            ))}
+        </ul>
       </Section>
 
       <section className="mx-auto max-w-3xl px-6 pb-10">
