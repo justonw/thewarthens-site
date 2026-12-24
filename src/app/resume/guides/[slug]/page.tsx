@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ConnectCard from "@/components/ConnectCard";
 import Reveal from "@/components/Reveal";
 import { guideBySlug, resumeGuides, type Block } from "@/lib/resume-guides";
 
@@ -275,6 +276,10 @@ export default async function ResumeGuidePage({ params }: { params: Promise<{ sl
             ))}
           </div>
         </Reveal>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 pb-12">
+        <ConnectCard body="Ask us about your resume or job search, or set up a time to talk. We read every message." />
       </section>
 
       {related.length > 0 && (

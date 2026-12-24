@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ConnectCard from "@/components/ConnectCard";
 import KeywordMatcher from "@/components/resume/KeywordMatcher";
 import Reveal from "@/components/Reveal";
 import { resumeGuides } from "@/lib/resume-guides";
@@ -172,6 +173,8 @@ export default function KeywordMatcherPage() {
           ))}
         </div>
       </section>
+
+      <ConnectCard className="mt-16 max-w-3xl" body="Ask us about your resume or job search, or set up a time to talk. We read every message." />
 
       <section className="mt-16 max-w-3xl">
         <h2 className="text-xl font-semibold sm:text-2xl">Keep reading</h2>

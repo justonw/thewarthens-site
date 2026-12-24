@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SiteChrome from "@/components/SiteChrome";
+import ConnectPill from "@/components/ConnectPill";
 import SiteGuide from "@/components/SiteGuide";
 import SiteTracker from "@/components/SiteTracker";
 import { siteGraph } from "@/lib/site-schema";
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteChrome>
           <Footer />
+          <ConnectPill />
           <SiteGuide />
           <SiteTracker />
         </SiteChrome>

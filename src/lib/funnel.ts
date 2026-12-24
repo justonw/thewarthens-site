@@ -54,6 +54,9 @@ export const FUNNEL_EVENTS = [
   "next-ask", // opened the question box at the end of an article
   "next-situation", // chose the option about their own situation
   "next-notes", // opened the email box at the end of an article
+  "connect-open", // opened the "Questions? Talk with us" button
+  "connect-email", // pressed our email address in that button or in an end-of-page contact card
+  "connect-message", // went to the message form from either one
   "next-after-thanks", // chose something on a thank-you screen
 ] as const;
 

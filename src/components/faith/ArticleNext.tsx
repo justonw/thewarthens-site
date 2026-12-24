@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { CONTACT_EMAIL } from "@/components/ContactBand";
 import StayInTouch from "@/components/StayInTouch";
 import ArticleQuestion from "@/components/faith/ArticleQuestion";
 import { StepArrow, StepText, stepClass, type NextStep } from "@/components/NextSteps";
@@ -33,7 +34,7 @@ export default function ArticleNext({ title, next, situation }: { title: string;
   );
 
   return (
-    <div>
+    <div data-connect>
       <h2 className="text-2xl font-semibold text-foreground">What would help you next?</h2>
       <ul className="mt-5 space-y-2.5">
         <li>{link(next)}</li>
@@ -51,6 +52,17 @@ export default function ArticleNext({ title, next, situation }: { title: string;
           </div>
         </li>
       </ul>
+      <p className="mt-5 leading-relaxed text-foreground-muted">
+        Want to connect, or set up a time to talk? Email us at{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} data-track="connect-email" className="font-semibold text-indigo-800 underline underline-offset-4">
+          {CONTACT_EMAIL}
+        </a>{" "}
+        or{" "}
+        <Link href="/contact#message" data-track="connect-message" className="font-semibold text-indigo-800 underline underline-offset-4">
+          send us a message
+        </Link>
+        .
+      </p>
     </div>
   );
 }

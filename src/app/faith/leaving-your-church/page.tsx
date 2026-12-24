@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ConnectCard from "@/components/ConnectCard";
 import Reveal from "@/components/Reveal";
 import SectionNav from "@/components/source/SectionNav";
 import StayInTouch from "@/components/StayInTouch";
@@ -977,6 +978,10 @@ export default function LeavingYourChurchPage() {
             <StayInTouch from="faith" />
           </div>
         </Reveal>
+      </section>
+
+      <section className="theme-light bg-transparent px-6 pb-12">
+        <ConnectCard body="Ask us about this page, share your story, or set up a time to talk. We read every message." className="mx-auto max-w-3xl" />
       </section>
 
       {/* ------------------------------------------------ sources */}

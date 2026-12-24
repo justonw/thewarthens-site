@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ConnectCard from "@/components/ConnectCard";
 import Reveal from "@/components/Reveal";
 import SectionNav from "@/components/source/SectionNav";
 import {
@@ -237,6 +238,10 @@ export default function MinistryPage() {
           <p className="mt-2 font-sol text-2xl font-semibold text-sol-ink">3 Lessons I Learned About God After Leaving Ministry</p>
           <p className="mt-2 text-sm text-sol-muted">Obedience, doubt and mental health, with Scripture and the video.</p>
         </Link>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 pt-10">
+        <ConnectCard body="Ask us about this page, share your story, or set up a time to talk. We read every message." />
       </section>
 
       <footer className="mx-auto max-w-3xl px-6 py-10 text-xs leading-relaxed text-sol-muted">

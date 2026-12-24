@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ConnectCard from "@/components/ConnectCard";
 import Reveal from "@/components/Reveal";
 import { careerGoals, formatEntryPay, programNotes } from "@/lib/careers";
 import { guides } from "@/lib/guides";
@@ -301,6 +302,10 @@ export default function CareersPage() {
             See 1:1 coaching
           </Link>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-6 pb-12">
+        <ConnectCard body="Ask us about any of these paths, or set up a time to talk. We read every message." />
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-20">

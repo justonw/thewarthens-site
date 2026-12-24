@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/components/ContactBand";
 import Reveal from "@/components/Reveal";
 import SectionNav from "@/components/source/SectionNav";
 import ScheduledVideo from "@/components/faith/ScheduledVideo";
@@ -183,11 +184,11 @@ export default function AfterMinistryPage() {
         </div>
       </section>
 
-      <section id="ask" className="mx-auto max-w-2xl scroll-mt-32 px-6 py-16">
+      <section id="ask" data-connect className="mx-auto max-w-2xl scroll-mt-32 px-6 py-16">
         <p className={eyebrow}>Your turn</p>
         <h2 className="mt-2 font-sol text-3xl font-semibold text-sol-ink">Have a hard question? Ask us.</h2>
         <p className="mt-3 text-lg leading-relaxed text-sol-ink/80">
-          We will do our best to answer. You can also <Link href="/contact" className={linkCls}>contact us</Link> to share your story.
+          We will do our best to answer. You can also email us at <a href={`mailto:${CONTACT_EMAIL}`} data-track="connect-email" className={linkCls}>{CONTACT_EMAIL}</a> or <Link href="/contact" className={linkCls}>contact us</Link> to share your story or set up a time to talk.
         </p>
         <div className="mt-6 rounded-3xl border border-sol-line bg-sol-card p-5 sm:p-7">
           <ArticleQuestion title={AM_TITLE} />

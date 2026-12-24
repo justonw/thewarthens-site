@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ConnectCard from "@/components/ConnectCard";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   LESSON_LABEL,
@@ -594,6 +595,8 @@ export default function PresentMissingLesson() {
           ))}
         </div>
       </section>
+
+      <ConnectCard body="Ask us about this page, share your story, or set up a time to talk. We read every message." className="mt-14" />
 
       <section aria-labelledby="more-faith" className="mt-14">
         <h2 id="more-faith" className="text-xl font-semibold text-blue-950">

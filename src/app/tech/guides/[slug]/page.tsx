@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { guides, getGuide } from "@/lib/guides";
 import { getStartHereForPath } from "@/lib/start-here";
 import { searchTitle, techGuideSeo } from "@/lib/seo";
+import ConnectCard from "@/components/ConnectCard";
 import Reveal from "@/components/Reveal";
 import CoachingCallout from "@/components/coaching/CoachingCallout";
 import SourcesToggle from "@/components/SourcesToggle";
@@ -399,6 +400,10 @@ export default async function GuidePage({
         <Reveal>
           <CoachingCallout from={`guide-${guide.slug}`} />
         </Reveal>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 pb-10">
+        <ConnectCard body="Ask us about this path, or set up a time to talk it through. We read every message." />
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-20">

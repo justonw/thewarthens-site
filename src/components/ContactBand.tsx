@@ -7,6 +7,7 @@ export const CONTACT_EMAIL = "info@thewarthens.com";
 export default function ContactBand() {
   return (
     <section
+      data-connect="end"
       aria-labelledby="contact-band-heading"
       className="relative overflow-hidden rounded-3xl text-white shadow-xl shadow-purple-950/15"
       style={{

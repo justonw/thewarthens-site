@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { startHereGuides, getStartHere } from "@/lib/start-here";
 import { getGuideForPath } from "@/lib/guides";
 import { searchTitle, startHereSeo } from "@/lib/seo";
+import ConnectCard from "@/components/ConnectCard";
 import Reveal from "@/components/Reveal";
 import CoachingCallout from "@/components/coaching/CoachingCallout";
 import StartHereChecklist from "@/components/StartHereChecklist";
@@ -342,6 +343,10 @@ export default async function StartHerePage({
         <Reveal>
           <CoachingCallout from={`start-${guide.slug}`} />
         </Reveal>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 pb-10">
+        <ConnectCard body="Ask us about this path, or set up a time to talk it through. We read every message." />
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-20">

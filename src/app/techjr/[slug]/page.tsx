@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ConnectCard from "@/components/ConnectCard";
 import Reveal from "@/components/Reveal";
 import { factsContent } from "@/lib/play-content";
 import { articleBySlug, articles, type Block } from "@/lib/techjr-articles";
@@ -342,6 +343,10 @@ export default async function TechJrArticlePage({ params }: PageProps<"/techjr/[
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 pb-12">
+        <ConnectCard heading="Parents: have a question, or want to connect?" body="Ask us about Tech Journey Jr. or keeping kids safe online. We read every message." />
       </section>
 
       {related.length > 0 && (

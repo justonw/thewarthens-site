@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ConnectCard from "@/components/ConnectCard";
 import Reveal from "@/components/Reveal";
 
 const VIDEO_ID = "mKewhwS4Ys4";
@@ -269,6 +270,8 @@ export default function MagnetsPage() {
             </p>
           </div>
         </Reveal>
+
+        <ConnectCard className="mt-12" body="Ask us about our experience, or tell us yours. We read every message." />
 
         <p className="mt-12 text-sm text-foreground-muted">
           More from our family:{" "}
