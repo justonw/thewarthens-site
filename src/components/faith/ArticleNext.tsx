@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CONTACT_EMAIL } from "@/components/ContactBand";
 import StayInTouch from "@/components/StayInTouch";
 import ArticleQuestion from "@/components/faith/ArticleQuestion";
@@ -11,6 +11,15 @@ import { StepArrow, StepText, stepClass, type NextStep } from "@/components/Next
 export default function ArticleNext({ title, next, situation }: { title: string; next: NextStep; situation: NextStep }) {
   const [panel, setPanel] = useState<"ask" | "notes" | null>(null);
   const toggle = (which: "ask" | "notes") => setPanel((p) => (p === which ? null : which));
+  // The "Ask us" link under the article title lands here with the question box already open.
+  useEffect(() => {
+    const openFromLink = () => {
+      if (window.location.hash === "#ask") setPanel("ask");
+    };
+    openFromLink();
+    window.addEventListener("hashchange", openFromLink);
+    return () => window.removeEventListener("hashchange", openFromLink);
+  }, []);
 
   const link = (step: NextStep) => (
     <Link href={step.href} data-track={step.track} className={stepClass}>
@@ -38,7 +47,7 @@ export default function ArticleNext({ title, next, situation }: { title: string;
       <h2 className="text-2xl font-semibold text-foreground">What would help you next?</h2>
       <ul className="mt-5 space-y-2.5">
         <li>{link(next)}</li>
-        <li>
+        <li id="ask" className="scroll-mt-28">
           {opener("ask", "I have a question about this", "Ask us here. We read every one.")}
           <div id="article-ask" hidden={panel !== "ask"} className="mt-2.5 rounded-2xl border border-border-subtle bg-background-elevated p-5">
             <ArticleQuestion title={title} />

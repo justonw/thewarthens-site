@@ -1,18 +1,23 @@
 import Link from "next/link";
+import AskBox from "./AskBox";
 import CopyEmailButton from "./CopyEmailButton";
 import { CONTACT_EMAIL } from "./ContactBand";
 
-// An open invitation to write to us, placed at the end of articles and resources.
+// An open invitation to write to us, placed at the end of articles and resources. It holds the question form itself,
+// so nobody has to leave the page. Pages that children use pass `form={false}` and only show the email address.
 // `data-connect` tells the floating ConnectPill to step aside while this card is on screen.
 export default function ConnectCard({
   heading = "Have a question, or want to connect?",
-  body = "Ask us anything about this page, or set up a time to talk. We read every message.",
+  body = "Ask us anything about this page, or set up a time to talk.",
   className = "",
+  form = true,
 }: {
   heading?: string;
   body?: string;
   className?: string;
+  form?: boolean;
 }) {
+  if (form) return <AskBox id="ask" heading={heading} intro={body} className={className} />;
   return (
     <aside
       data-connect

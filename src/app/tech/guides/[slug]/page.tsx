@@ -148,6 +148,11 @@ export default async function GuidePage({
           <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-foreground-muted">
             {guide.dek}
           </p>
+          <div>
+          <a href="#ask" data-track="hero-ask" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-purple-800 underline decoration-purple-300 underline-offset-4">
+            Have a question about this? Ask us
+          </a>
+          </div>
           {startHere && (
             <Link
               href={`/tech/start-here/${startHere.slug}`}
@@ -428,7 +433,7 @@ export default async function GuidePage({
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-10">
-        <ConnectCard body="Ask us about this path, or set up a time to talk it through. We read every message." />
+        <ConnectCard body="Ask us about this path, or talk your situation through." />
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-20">

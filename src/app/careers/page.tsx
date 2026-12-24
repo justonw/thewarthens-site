@@ -305,7 +305,7 @@ export default function CareersPage() {
       </section>
 
       <section className="mx-auto max-w-5xl px-6 pb-12">
-        <ConnectCard body="Ask us about any of these paths, or set up a time to talk. We read every message." />
+        <ConnectCard body="Ask us about any of these paths, or set up a time to talk." />
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-20">

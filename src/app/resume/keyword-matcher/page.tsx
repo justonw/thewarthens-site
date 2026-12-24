@@ -174,7 +174,7 @@ export default function KeywordMatcherPage() {
         </div>
       </section>
 
-      <ConnectCard className="mt-16 max-w-3xl" body="Ask us about your resume or job search, or set up a time to talk. We read every message." />
+      <ConnectCard className="mt-16 max-w-3xl" body="Ask us about your resume or job search, or set up a time to talk." />
 
       <section className="mt-16 max-w-3xl">
         <h2 className="text-xl font-semibold sm:text-2xl">Keep reading</h2>

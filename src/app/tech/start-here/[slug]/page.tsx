@@ -346,7 +346,7 @@ export default async function StartHerePage({
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-10">
-        <ConnectCard body="Ask us about this path, or set up a time to talk it through. We read every message." />
+        <ConnectCard body="Ask us about this path, or talk your situation through." />
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-20">

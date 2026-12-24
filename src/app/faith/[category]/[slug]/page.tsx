@@ -180,6 +180,15 @@ export default async function FaithWritingPage({
           <p className="mt-4 text-sm font-semibold text-foreground-muted">
             {writing.author} &middot; {writing.date}
           </p>
+          <a href="#ask" data-track="next-ask" className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-purple-800 underline decoration-purple-300 underline-offset-4">
+            Have a question about this? Ask us
+          </a>
+          {writing.shortAnswer && (
+            <div className="mt-4 rounded-3xl border border-purple-600/25 bg-background-elevated p-5 sm:p-6">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-purple-700">Short answer</h2>
+              <p className="mt-2 text-lg leading-relaxed text-foreground">{writing.shortAnswer}</p>
+            </div>
+          )}
         </Reveal>
       </section>
 

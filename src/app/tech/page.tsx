@@ -5,6 +5,7 @@ import { guides } from "@/lib/guides";
 import { startHereGuides } from "@/lib/start-here";
 import FoldOnPhone from "@/components/FoldOnPhone";
 import Reveal from "@/components/Reveal";
+import AskBox from "@/components/AskBox";
 import TechHero from "@/components/TechHero";
 import TechRail from "@/components/TechRail";
 import CareerQuiz from "@/components/CareerQuiz";
@@ -189,6 +190,10 @@ export default function TechJourneyPage() {
             on its own page.
           </p>
         </Reveal>
+      </section>
+
+      <section id="ask" className="mx-auto max-w-3xl scroll-mt-32 px-6 pb-16">
+        <AskBox heading="Not sure which path fits you? Ask us." intro="Ask a question, talk through your situation, or tell us what you want us to cover." />
       </section>
 
       <section id="pay" className="mx-auto max-w-3xl scroll-mt-32 px-6 pb-16 pt-6">

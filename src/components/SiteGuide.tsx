@@ -324,6 +324,12 @@ export default function SiteGuide() {
             </div>
           </div>
 
+          <p className="border-t border-border-subtle px-4 text-sm sm:px-5">
+            <Link href="/contact?topic=request#message" data-track="request-topic" onClick={close} className="inline-flex min-h-11 items-center font-semibold text-indigo-700 underline underline-offset-4">
+              Not seeing what you need? Ask us for it
+            </Link>
+          </p>
+
           <p className="border-t border-border-subtle bg-background-elevated/60 px-4 py-2.5 text-xs leading-snug text-foreground-muted sm:px-5">
             AI answers point you to pages on this site. Please don&apos;t include personal details.
           </p>

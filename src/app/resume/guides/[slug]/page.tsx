@@ -198,6 +198,9 @@ export default async function ResumeGuidePage({ params }: { params: Promise<{ sl
           <p className="mt-4 text-sm text-foreground-muted">
             By Juston &amp; Atiya Warthen · Updated <time dateTime={guide.updated}>{formatDate(guide.updated)}</time>
           </p>
+          <a href="#ask" data-track="hero-ask" className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-purple-800 underline decoration-purple-300 underline-offset-4">
+            Have a question about this? Ask us
+          </a>
           <div className="mt-6 space-y-4 text-lg text-foreground-muted">
             {guide.intro.map((p) => (
               <p key={p}>{p}</p>
@@ -279,7 +282,7 @@ export default async function ResumeGuidePage({ params }: { params: Promise<{ sl
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-12">
-        <ConnectCard body="Ask us about your resume or job search, or set up a time to talk. We read every message." />
+        <ConnectCard body="Ask us about your resume or job search, or set up a time to talk." />
       </section>
 
       {related.length > 0 && (

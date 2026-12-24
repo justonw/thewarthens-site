@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import ConnectCard from "@/components/ConnectCard";
 import { SITE, socialLinks } from "@/lib/site-schema";
 
 const title = "About Juston & Atiya Warthen | The Warthens";
@@ -127,24 +128,14 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="mt-12 rounded-3xl border border-blue-500/30 bg-blue-500/5 p-6 sm:p-8">
-        <h2 className="text-xl font-semibold">Say hello</h2>
-        <p className="mt-2 text-foreground-muted">
-          Questions, a story to share, or an idea for a video? Email{" "}
-          <a href="mailto:info@thewarthens.com" className="font-semibold text-blue-700 underline underline-offset-2">
-            info@thewarthens.com
-          </a>{" "}
-          or use the{" "}
-          <Link href="/contact" className="font-semibold text-blue-700 underline underline-offset-2">
-            contact page
-          </Link>
-          . You can also find us on{" "}
-          <a href={socialLinks.youtubeTech} className="font-semibold text-blue-700 underline underline-offset-2" rel="noopener noreferrer" target="_blank">
-            YouTube
-          </a>
-          .
-        </p>
-      </section>
+      <ConnectCard className="mt-12" heading="Say hello" body="Questions, a story to share, or an idea for a video? Write to us here." />
+      <p className="mt-4 text-foreground-muted">
+        You can also find us on{" "}
+        <a href={socialLinks.youtubeTech} className="font-semibold text-blue-700 underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+          YouTube
+        </a>
+        .
+      </p>
     </div>
   );
 }

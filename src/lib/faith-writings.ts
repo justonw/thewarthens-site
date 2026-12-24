@@ -27,6 +27,8 @@ export type FaithWriting = {
   category: FaithWritingCategory;
   title: string;
   dek: string;
+  /** The direct answer to the question in the title, shown before the article. */
+  shortAnswer?: string;
   author: string;
   date: string;
   heroImage?: { src: string; alt: string };
@@ -254,6 +256,7 @@ export const faithWritings: FaithWriting[] = [
     slug: "did-paul-wait-14-years-to-preach",
     category: "topical-study",
     title: "Did Paul Really Wait 14 Years Before He Started Preaching?",
+    shortAnswer: "No. Acts 9:20 says Paul began proclaiming Jesus in the synagogues right after his conversion. The 14 years in Galatians 2:1 comes before a later trip to Jerusalem, when he was already preaching to the Gentiles.",
     dek: "A popular teaching used to justify submitting your calling to someone else's approval before you're allowed to minister, checked against what Acts and Galatians actually say about Paul's timeline.",
     author: "Juston Warthen",
     date: "August 2026",

@@ -88,69 +88,24 @@ export default function ContactPage() {
             "radial-gradient(55% 40% at 50% 0%, rgba(147,51,234,0.12), transparent), radial-gradient(40% 30% at 90% 10%, rgba(59,130,246,0.08), transparent)",
         }}
       />
-      <div className="mx-auto max-w-4xl px-6 pt-16 pb-10 text-center sm:pt-24">
-        <p className="inline-flex items-center rounded-full border border-purple-600/25 bg-purple-600/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-purple-700">
-          Contact
+      <div className="mx-auto max-w-2xl px-6 pb-6 pt-10 text-center sm:pt-16">
+        <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">Ask us anything</h1>
+        <p className="mx-auto mt-4 max-w-xl text-balance text-lg text-foreground-muted">
+          Ask a question, talk something through, or tell us what to cover next. We read every message and write back by email.
         </p>
-        <h1 className="text-balance mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">
-          We&apos;d love to hear from you
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-balance text-lg text-foreground-muted">
-          Send us a message below, or email us directly. Write to us about anything, and we&apos;ll
-          do our best to get back to you.
-        </p>
-
-        <div className="mx-auto mt-10 max-w-xl rounded-3xl border border-purple-600/20 bg-background-elevated p-8 shadow-lg shadow-purple-900/5">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-700">
-            Our email
-          </p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-3 block break-all text-2xl font-semibold tracking-tight text-foreground hover:text-purple-700 sm:text-3xl"
-          >
+        <p className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+          <a href={`mailto:${CONTACT_EMAIL}`} data-track="connect-email" className="inline-flex min-h-11 items-center font-semibold text-purple-800 underline decoration-purple-300 underline-offset-4">
             {CONTACT_EMAIL}
           </a>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={`mailto:${CONTACT_EMAIL}?subject=Hello%20from%20the%20website`}
-              className="inline-flex items-center gap-2 rounded-full bg-purple-700 px-7 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-purple-800"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-5 w-5"
-                aria-hidden
-              >
-                <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                <path d="m4 7 8 6 8-6" />
-              </svg>
-              Email us
-            </a>
-            <CopyEmailButton
-              email={CONTACT_EMAIL}
-              className="inline-flex items-center rounded-full border border-purple-600/40 px-7 py-3 text-sm font-semibold text-purple-800 transition-colors hover:bg-purple-600/10"
-            />
-          </div>
-        </div>
+          <CopyEmailButton
+            email={CONTACT_EMAIL}
+            className="inline-flex min-h-11 items-center rounded-full border border-purple-600/40 px-5 text-sm font-semibold text-purple-800 transition-colors hover:bg-purple-600/10"
+          />
+        </p>
       </div>
 
       <div id="message" className="mx-auto max-w-2xl scroll-mt-24 px-6 pb-16">
-        <Reveal>
-          <h2 className="text-center text-2xl font-semibold tracking-tight sm:text-3xl">
-            Send us a message
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-balance text-center text-foreground-muted">
-            Tell us what it is about, and if you would like, tell us a little about yourself or share
-            your testimony.
-          </p>
-        </Reveal>
-        <div className="mt-8">
-          <ContactForm email={CONTACT_EMAIL} />
-        </div>
+        <ContactForm email={CONTACT_EMAIL} />
       </div>
 
       <div className="mx-auto max-w-5xl px-6 pb-16">

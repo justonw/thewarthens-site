@@ -42,8 +42,12 @@ export const FUNNEL_EVENTS = [
   "door-resume", // "Get a better resume"
   "door-faith", // "Grow in my faith"
   "door-kids", // "Games for my kids"
+  "door-ask", // "Ask us or request a topic"
   "door-coaching", // "Talk it through with a coach"
   // Things people finished.
+  "hero-ask", // pressed "Ask us a question" at the top of a page
+  "ask-started", // started writing in an ask box
+  "request-topic", // chose to ask for something they did not find in search
   "contact-sent", // sent a message from Contact
   "coaching-requested", // sent the coaching questionnaire
   "notes-signup", // joined the occasional notes list

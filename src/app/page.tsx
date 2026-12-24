@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import AskBox from "@/components/AskBox";
 import CrewStrip from "@/components/career-day/CrewStrip";
 import Reveal from "@/components/Reveal";
 
@@ -72,9 +73,25 @@ const doors = [
     cta: "Learn about coaching",
     chip: "bg-emerald-100 text-emerald-700",
   },
+  {
+    icon: "mail" as const,
+    title: "Ask us or request a topic",
+    body: "Have a question, or do not see what you need? Tell us.",
+    href: "#ask",
+    track: "door-ask",
+    cta: "Write to us",
+    chip: "bg-purple-100 text-purple-700",
+  },
 ];
 
-function PathIcon({ name }: { name: "compass" | "file" | "book" | "game" | "chat" }) {
+// The pages most people arrive for, so a visitor sees real examples and not only categories.
+const popular = [
+  { title: "Did Paul wait 14 years before preaching?", note: "Bible study", href: "/faith/topical-study/did-paul-wait-14-years-to-preach" },
+  { title: "Is software engineering still a good career?", note: "Career guide", href: "/tech/guides/software-engineering-hype-vs-reality" },
+  { title: "Should you leave your church?", note: "Guide", href: "/faith/leaving-your-church" },
+];
+
+function PathIcon({ name }: { name: "compass" | "file" | "book" | "game" | "chat" | "mail" }) {
   const common = {
     viewBox: "0 0 24 24",
     className: "h-6 w-6",
@@ -117,6 +134,14 @@ function PathIcon({ name }: { name: "compass" | "file" | "book" | "game" | "chat
       </svg>
     );
   }
+  if (name === "mail") {
+    return (
+      <svg {...common}>
+        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+        <path d="m4 7 8 6 8-6" />
+      </svg>
+    );
+  }
   return (
     <svg {...common}>
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -143,47 +168,27 @@ export default function Home() {
               Tech Journey and Faith Journey
             </p>
             <h1 className="text-balance mt-6 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              We&apos;re Juston &amp; Atiya Warthen
+              Get help with your career and your faith
             </h1>
             <p className="text-balance mt-6 max-w-xl text-lg text-slate-300">
-              One life, two journeys we&apos;re walking out loud: a career
-              transition into tech that changed our income and our peace of
-              mind, and a faith journey of relying on God to discover,
-              understand, and live out truth.
+              Free guides, tools and Bible studies from The Warthens, a married
+              couple sharing what we are learning. Stuck on something? Ask us.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link
-                href="/tech"
-                data-track="hero-tech"
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#ask"
+                data-track="hero-ask"
                 className="inline-flex min-h-12 items-center rounded-full bg-white px-7 py-3 text-base font-semibold text-slate-900 shadow-lg shadow-black/30 transition-transform hover:scale-[1.03]"
               >
-                Start the Tech Journey
-              </Link>
+                Ask us a question
+              </a>
               <a
-                href="https://youtube.com/@thewarthens?si=hMA8NuKtm0vox8X4"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center rounded-full px-4 py-3 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+                href="#front-door"
+                className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10"
               >
-                Watch on YouTube
+                Find what you need
               </a>
             </div>
-            <nav aria-label="Other places to start" className="mt-4">
-              <p className="text-sm text-slate-300">Looking for something else?</p>
-              <ul className="mt-1 flex flex-wrap gap-x-5">
-                {[
-                  ["Resume help", "/resume"],
-                  ["Faith Journey", "/faith"],
-                  ["Games for kids", "/techjr"],
-                ].map(([label, href]) => (
-                  <li key={href}>
-                    <Link href={href} className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
 
           {/* The two of us */}
@@ -246,23 +251,23 @@ export default function Home() {
       <section aria-labelledby="front-door" className="mx-auto max-w-6xl px-6 pb-14 pt-14 sm:pb-20 sm:pt-20">
         <Reveal>
           <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">Start here</p>
-          <h2 id="front-door" className="mt-2 text-2xl font-semibold sm:text-3xl">
+          <h2 id="front-door" className="scroll-mt-28 mt-2 text-2xl font-semibold sm:text-3xl">
             What brings you here today?
           </h2>
         </Reveal>
-        <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+        <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
           {doors.map((door, i) => (
             <li key={door.title}>
               <Reveal delay={i * 60}>
                 <Link
                   href={door.href}
                   data-track={door.track}
-                  className="group flex h-full items-start gap-4 rounded-3xl border border-border-subtle bg-background-elevated p-5 transition-all hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg lg:flex-col lg:gap-0"
+                  className="group flex h-full items-start gap-4 rounded-3xl border border-border-subtle bg-background-elevated p-5 transition-all hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg lg:gap-5"
                 >
                   <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${door.chip}`}>
                     <PathIcon name={door.icon} />
                   </span>
-                  <span className="flex min-w-0 flex-1 flex-col lg:mt-5">
+                  <span className="flex min-w-0 flex-1 flex-col">
                     <span className="text-lg font-semibold leading-snug">{door.title}</span>
                     <span className="mt-1.5 flex-1 text-sm text-foreground-muted">{door.body}</span>
                     <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-blue-600">
@@ -279,84 +284,24 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* Two journeys */}
-      <section className="mx-auto max-w-6xl px-6 pb-20 sm:pb-24">
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Reveal>
-            <Link
-              href="/tech"
-              className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] p-8 text-white shadow-xl shadow-blue-950/15 transition-transform hover:-translate-y-1 sm:p-10"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 12% 0%, rgba(56,189,248,0.4), transparent 45%), linear-gradient(135deg, #1d4ed8, #4338ca 55%, #6d28d9)",
-              }}
-            >
-              <p className="text-sm font-semibold uppercase tracking-wider text-sky-200">
-                Tech Journey
-              </p>
-              <h2 className="text-balance mt-3 text-3xl font-semibold leading-tight">
-                A career that fits, a life that feels lighter
-              </h2>
-              <p className="mt-4 text-blue-100">
-                Practical, real-world steps for anyone thinking bigger than
-                their current job, income, or field: coding, IT,
-                cybersecurity, sales, UX, the trades, and everything tech
-                touches.
-              </p>
-              <ul className="mt-6 flex flex-wrap gap-2 text-sm font-medium">
-                {["Career quiz", "Real pay data", "Hype vs. Reality", "Start Here guides"].map(
-                  (tag) => (
-                    <li key={tag} className="rounded-full bg-white/15 px-3 py-1">
-                      {tag}
-                    </li>
-                  )
-                )}
-              </ul>
-              <span className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-white px-6 py-3 text-sm font-semibold text-blue-700 transition-colors group-hover:bg-blue-50">
-                Explore Tech Resources
-                <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                  →
-                </span>
-              </span>
-            </Link>
-          </Reveal>
+      {/* Popular pages */}
+      <section aria-labelledby="popular" className="mx-auto max-w-6xl px-6 pb-14">
+        <h2 id="popular" className="text-xl font-semibold sm:text-2xl">Popular right now</h2>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+          {popular.map((p) => (
+            <li key={p.href}>
+              <Link href={p.href} className="group flex h-full min-h-11 flex-col rounded-2xl border border-border-subtle bg-background-elevated p-5 transition-colors hover:border-blue-500/50">
+                <span className="text-xs font-semibold uppercase tracking-wider text-foreground-muted">{p.note}</span>
+                <span className="mt-1.5 text-base font-semibold leading-snug group-hover:underline">{p.title}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          <Reveal delay={120}>
-            <Link
-              href="/faith"
-              className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] p-8 text-white shadow-xl shadow-rose-950/15 transition-transform hover:-translate-y-1 sm:p-10"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 88% 0%, rgba(244,184,160,0.35), transparent 45%), linear-gradient(135deg, #9c5268, #7d3f52 50%, #572838)",
-              }}
-            >
-              <p className="text-sm font-semibold uppercase tracking-wider text-rose-200">
-                Faith Journey
-              </p>
-              <h2 className="text-balance mt-3 text-3xl font-semibold leading-tight">
-                Reliance on God for discovering, understanding, and living out truth
-              </h2>
-              <p className="mt-4 text-rose-100">
-                Our story of deconstruction and restoration after serving in
-                local church leadership, plus Women Who Seek, a community
-                for women hosted by Atiya. More is on the way.
-              </p>
-              <ul className="mt-6 flex flex-wrap gap-2 text-sm font-medium">
-                {["Our story", "Writings", "Women Who Seek"].map((tag) => (
-                  <li key={tag} className="rounded-full bg-white/15 px-3 py-1">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#7d3f52] transition-colors group-hover:bg-rose-50">
-                Watch Our Story
-                <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                  →
-                </span>
-              </span>
-            </Link>
-          </Reveal>
-        </div>
+      {/* Ask us */}
+      <section id="ask" className="mx-auto max-w-3xl scroll-mt-24 px-6 pb-20 sm:pb-24">
+        <AskBox heading="Not sure where to start? Ask us." intro="Ask a question, talk something through, or tell us what you want us to cover." />
       </section>
 
       {/* Tech Journey Jr. */}

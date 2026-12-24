@@ -981,7 +981,7 @@ export default function LeavingYourChurchPage() {
       </section>
 
       <section className="theme-light bg-transparent px-6 pb-12">
-        <ConnectCard body="Ask us about this page, share your story, or set up a time to talk. We read every message." className="mx-auto max-w-3xl" />
+        <ConnectCard body="Ask us about this page, share your story, or set up a time to talk." className="mx-auto max-w-3xl" />
       </section>
 
       {/* ------------------------------------------------ sources */}

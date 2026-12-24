@@ -346,7 +346,7 @@ export default async function TechJrArticlePage({ params }: PageProps<"/techjr/[
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-12">
-        <ConnectCard heading="Parents: have a question, or want to connect?" body="Ask us about Tech Journey Jr. or keeping kids safe online. We read every message." />
+        <ConnectCard form={false} heading="Parents: have a question, or want to connect?" body="Ask us about Tech Journey Jr. or keeping kids safe online. We read every message." />
       </section>
 
       {related.length > 0 && (

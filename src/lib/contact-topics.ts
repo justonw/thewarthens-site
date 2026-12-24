@@ -3,6 +3,7 @@ export const contactTopics = [
   "A question about a video or resource",
   "Career change and 1:1 coaching",
   "Suggest a video or topic",
+  "I would like to talk something through",
   "Share my testimony or my story",
   "Prayer or Faith Journey",
   "Something else",

@@ -5,11 +5,11 @@ import { Newsreader } from "next/font/google";
 import Reveal from "@/components/Reveal";
 import SectionNav from "@/components/source/SectionNav";
 import StayInTouch from "@/components/StayInTouch";
-import YouTubeFacade from "@/components/YouTubeFacade";
+import AskBox from "@/components/AskBox";
 import ReadingShelf, { shelfAccents } from "@/components/faith/ReadingShelf";
 import Icon, { type IconName } from "@/components/leaving/Icon";
 import { pinnedVideo, shelves } from "@/lib/faith-featured";
-import { LC_PATH, LC_THUMB, LC_THUMB_ALT, LC_VIDEO_ID, LC_VIDEO_TITLE } from "@/lib/leaving-church";
+import { LC_PATH } from "@/lib/leaving-church";
 
 // The same warm paper and reading serif as the ministry page, Source of Life and the leaving-church guide.
 const newsreader = Newsreader({
@@ -46,7 +46,8 @@ const eyebrow = "text-xs font-semibold uppercase tracking-[0.22em]";
 const h2 = "text-balance font-sol text-3xl font-semibold leading-tight tracking-tight text-sol-ink sm:text-5xl sm:leading-[1.08]";
 
 const navItems = [
-  { id: "start", label: "Start here" },
+  { id: "start", label: "Find it" },
+  { id: "ask", label: "Ask us" },
   { id: "story", label: "Our story" },
   { id: "writings", label: "The library" },
   { id: "about", label: "About us" },
@@ -174,67 +175,38 @@ export default function FaithJourneyPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       ))}
 
-      {/* ------------------------------------------------ hero: who this is, and the newest video */}
+      {/* ------------------------------------------------ hero: what is here, and the way to reach us */}
       <header className="sol-night relative isolate overflow-hidden bg-sol-paper text-sol-ink" style={heroBackground}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-14 pt-12 sm:pt-16 lg:grid-cols-[1.02fr_1fr] lg:gap-14 lg:pb-20 lg:pt-20">
-          <div className="text-center lg:text-left">
-            <p className={`inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 ${eyebrow} text-sol-spark`}>
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-sol-spark" />
-              Faith Journey with The Warthens
-            </p>
-            <h1 className="text-balance mt-6 font-sol text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
-              Learning, understanding, and living out{" "}
-              <span className="bg-gradient-to-r from-sol-spark via-[#ffe6a6] to-sol-spark bg-clip-text text-transparent">God&apos;s wisdom</span>
-              , through faith, by His grace
-            </h1>
-            <p className="text-balance mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl lg:mx-0">
-              Free Bible studies, honest questions about church, and our story of why we believe in Jesus. We ask you to test everything, including what we say, against Scripture.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a
-                href="#start"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-sol-spark px-6 py-3 text-base font-semibold text-[#0b0d22] shadow-lg shadow-black/30 transition-transform hover:-translate-y-0.5"
-              >
-                Start here <Icon name="arrow" className="h-4 w-4" />
-              </a>
-              <a
-                href={FAITH_SUBSCRIBE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10"
-              >
-                <Icon name="play" className="h-4 w-4" /> Subscribe on YouTube
-              </a>
-            </div>
-            <ul className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-white/65 lg:justify-start">
-              {["Free to read", "Scripture first", `${readingCount} articles, studies and lessons`].map((t) => (
-                <li key={t} className="inline-flex items-center gap-1.5">
-                  <Icon name="check" className="h-4 w-4 text-sol-spark" /> {t}
-                </li>
-              ))}
-            </ul>
+        <div className="mx-auto max-w-3xl px-6 pb-14 pt-12 text-center sm:pt-16 lg:pb-20 lg:pt-20">
+          <p className={`inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 ${eyebrow} text-sol-spark`}>
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-sol-spark" />
+            Faith Journey with The Warthens
+          </p>
+          <h1 className="text-balance mt-6 font-sol text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">
+            Bible studies and honest talk about <span className="text-sol-spark">church and faith</span>
+          </h1>
+          <p className="text-balance mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+            Free studies and our story of why we believe in Jesus. Test everything we say against Scripture. If you have a question, ask us.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <a
+              href="#ask"
+              data-track="hero-ask"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-sol-spark px-6 py-3 text-base font-semibold text-[#0b0d22] shadow-lg shadow-black/30 transition-transform hover:-translate-y-0.5"
+            >
+              Ask us a question
+            </a>
+            <a href="#start" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10">
+              Find what you need <Icon name="arrow" className="h-4 w-4" />
+            </a>
           </div>
-
-          <div className="relative">
-            <div aria-hidden className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-sol-violet/45 via-transparent to-sol-spark/30 blur-2xl" />
-            <div className="relative">
-              <p className={`mb-3 flex items-center gap-2 ${eyebrow} text-sol-spark`}>
-                <span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
-                Our newest video
-              </p>
-              <div className="overflow-hidden rounded-3xl border border-white/20 bg-black shadow-2xl shadow-black/50 ring-1 ring-white/10">
-                <div className="aspect-video w-full">
-                  <YouTubeFacade videoId={LC_VIDEO_ID} title={LC_VIDEO_TITLE} poster={LC_THUMB} alt={LC_THUMB_ALT} />
-                </div>
-              </div>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                <p className="font-sol text-lg font-semibold leading-snug text-white">{LC_VIDEO_TITLE}</p>
-                <Link href={LC_PATH} className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-sol-spark hover:underline">
-                  Read the full guide <Icon name="arrow" className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
+          <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-white/65">
+            {["Free to read", "Scripture first", `${readingCount} articles, studies and lessons`].map((t) => (
+              <li key={t} className="inline-flex items-center gap-1.5">
+                <Icon name="check" className="h-4 w-4 text-sol-spark" /> {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </header>
 
@@ -276,6 +248,11 @@ export default function FaithJourneyPage() {
             })}
           </ul>
         </div>
+      </section>
+
+      {/* ------------------------------------------------ ask us */}
+      <section id="ask" className="scroll-mt-32 px-6 pb-16 sm:pb-24">
+        <AskBox className="mx-auto max-w-3xl" heading="Do you have a question?" intro="Ask about Scripture or church, talk something through, or tell us what you want us to study next." />
       </section>
 
       {/* ------------------------------------------------ our story */}
@@ -368,7 +345,7 @@ export default function FaithJourneyPage() {
                 Hi, we are Juston and Atiya
               </h2>
               <p className="text-balance mt-5 text-lg leading-relaxed text-white/80 sm:text-xl">
-                We don&apos;t believe in adopting whatever culture hands us unless it&apos;s actually rooted in biblical, theological truth. Read it for yourself, and test it.
+                We don&apos;t believe in adopting whatever culture hands us unless it&apos;s actually rooted in biblical, theological truth. Read it for yourself, and test it. Our aim is learning, understanding, and living out God&apos;s wisdom, through faith, by His grace.
               </p>
               <Link href="/about" className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sol-spark hover:underline">
                 More about us <Icon name="arrow" className="h-3.5 w-3.5" />

@@ -27,7 +27,7 @@ function afterSend(topic: string) {
 export default function ContactForm({ email }: { email: string }) {
   const [name, setName] = useState("");
   const [from, setFrom] = useState("");
-  const [topic, setTopic] = useState("");
+  const [topic, setTopic] = useState<string>(contactTopics[0]);
   const [message, setMessage] = useState("");
   const [story, setStory] = useState("");
   const [company, setCompany] = useState(""); // honeypot
@@ -35,6 +35,12 @@ export default function ContactForm({ email }: { email: string }) {
   const openedAt = useRef(0);
   useEffect(() => {
     openedAt.current = performance.timeOrigin + performance.now();
+    // A link can arrive with the subject already chosen, such as /contact?topic=request from the site search.
+    const asked = { request: "Suggest a video or topic", talk: "I would like to talk something through", story: "Share my testimony or my story" }[
+      new URLSearchParams(window.location.search).get("topic") ?? ""
+    ];
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (asked) setTopic(asked);
   }, []);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -112,7 +118,22 @@ export default function ContactForm({ email }: { email: string }) {
         </label>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label htmlFor="cf-message" className={labelClass}>
+          Your message
+        </label>
+        <textarea
+          id="cf-message"
+          rows={5}
+          required={!story.trim()}
+          maxLength={MESSAGE_MAX}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          className={`${fieldClass} mt-2 resize-y leading-relaxed`}
+        />
+      </div>
+
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={labelClass}>
             Your name
@@ -147,7 +168,7 @@ export default function ContactForm({ email }: { email: string }) {
 
       <div className="mt-5">
         <label htmlFor="cf-topic" className={labelClass}>
-          What is your message about?
+          What is it about?
         </label>
         <select
           id="cf-topic"
@@ -156,9 +177,6 @@ export default function ContactForm({ email }: { email: string }) {
           onChange={(e) => setTopic(e.target.value)}
           className={`${fieldClass} mt-2`}
         >
-          <option value="" disabled>
-            Choose one
-          </option>
           {contactTopics.map((t) => (
             <option key={t} value={t}>
               {t}
@@ -167,25 +185,12 @@ export default function ContactForm({ email }: { email: string }) {
         </select>
       </div>
 
-      <div className="mt-5">
-        <label htmlFor="cf-message" className={labelClass}>
-          Your message
-        </label>
-        <textarea
-          id="cf-message"
-          rows={5}
-          maxLength={MESSAGE_MAX}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder="How can we help?"
-          className={`${fieldClass} mt-2 resize-y leading-relaxed`}
-        />
-      </div>
-
-      <div className="mt-5">
-        <label htmlFor="cf-story" className={labelClass}>
-          {isTestimony ? "Your testimony" : "Tell us about yourself"}{" "}
-          <span className="font-normal text-foreground-muted">(optional)</span>
+      <details className="mt-5" open={isTestimony || undefined}>
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-purple-800">
+          Add your story or testimony (optional)
+        </summary>
+        <label htmlFor="cf-story" className={`${labelClass} mt-2`}>
+          {isTestimony ? "Your testimony" : "About you"}
         </label>
         <p className="mt-1 text-sm text-foreground-muted">
           {isTestimony
@@ -200,7 +205,7 @@ export default function ContactForm({ email }: { email: string }) {
           onChange={(e) => setStory(e.target.value)}
           className={`${fieldClass} mt-2 resize-y leading-relaxed`}
         />
-      </div>
+      </details>
 
       {error && (
         <p role="alert" className="mt-5 rounded-2xl bg-red-500/10 px-4 py-3 text-sm font-medium text-red-700">

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Reveal from "@/components/Reveal";
 
 // The top of the Tech Journey page: a deep-blue band that says what this is, gives the two things most people come
@@ -45,12 +44,13 @@ export default function TechHero() {
               Take the 2-minute quiz
               <span aria-hidden>→</span>
             </a>
-            <Link
-              href="/resume"
+            <a
+              href="#ask"
+              data-track="hero-ask"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10"
             >
-              Tailor your resume
-            </Link>
+              Ask us a question
+            </a>
           </div>
           <p className="mt-3 text-sm text-blue-100/70">No degree needed for most of these paths.</p>
           <ul aria-label="Paths covered" className="mt-6 flex flex-wrap gap-2">

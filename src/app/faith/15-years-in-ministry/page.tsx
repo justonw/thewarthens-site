@@ -241,7 +241,7 @@ export default function MinistryPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pt-10">
-        <ConnectCard body="Ask us about this page, share your story, or set up a time to talk. We read every message." />
+        <ConnectCard body="Ask us about this page, share your story, or set up a time to talk." />
       </section>
 
       <footer className="mx-auto max-w-3xl px-6 py-10 text-xs leading-relaxed text-sol-muted">

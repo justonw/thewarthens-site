@@ -78,6 +78,9 @@ export async function POST(req: NextRequest) {
   const topic = clean(body.topic, 100);
   const message = clean(body.message, MESSAGE_MAX);
   const story = clean(body.story, STORY_MAX);
+  // Which page the message was written on, when the form says. Only a plain site path is accepted.
+  const rawPage = clean(body.page, 200);
+  const page = /^\/[\w\-/]*$/.test(rawPage) ? rawPage : "";
 
   if (!name) return NextResponse.json({ error: "Please add your name." }, { status: 400 });
   if (!isValidEmail(email)) {
@@ -127,7 +130,7 @@ export async function POST(req: NextRequest) {
 ${banner}<h2 style="margin:0 0 4px">New message from the website</h2>
 <p style="margin:0;color:#5a5f70">Reply to this email to reach ${escapeHtml(name)} directly.</p>
 <p style="margin:18px 0 0"><strong>${escapeHtml(name)}</strong><br>${escapeHtml(email)}</p>
-<p style="margin:12px 0 0"><strong>About:</strong> ${escapeHtml(topic)}</p>
+<p style="margin:12px 0 0"><strong>About:</strong> ${escapeHtml(topic)}</p>${page ? `<p style="margin:4px 0 0"><strong>Written on:</strong> thewarthens.com${escapeHtml(page)}</p>` : ""}
 ${messageBlock}${storyBlock}
 </div>`,
     });
