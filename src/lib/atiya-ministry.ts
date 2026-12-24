@@ -37,7 +37,8 @@ export type Lesson = {
 // The video that goes with this page (Faith Journey with The Warthens on YouTube).
 export const MINISTRY_VIDEO_ID = "McXD35540wU";
 export const MINISTRY_VIDEO_TITLE = "The Real Reason I Left Ministry After 15 Years";
-export const MINISTRY_VIDEO_UPLOADED = "2026-11-25";
+// Full date and time with the Eastern offset, which Google asks for in video data.
+export const MINISTRY_VIDEO_UPLOADED = "2026-11-25T00:00:00-05:00";
 
 // Shown right under the video.
 export const videoIntro =

@@ -23,8 +23,11 @@ export const lcDek =
 // The video this page is built on (Faith Journey with The Warthens on YouTube).
 export const LC_VIDEO_ID = "sUHYPpCSnSE";
 export const LC_VIDEO_TITLE = "We Left our Church after these 3 SIGNS";
-export const LC_VIDEO_UPLOADED = "2026-12-16";
+// Full date and time with the Eastern offset, which Google asks for in video data.
+export const LC_VIDEO_UPLOADED = "2026-12-16T00:00:00-05:00";
 export const LC_VIDEO_DURATION = "PT19M15S";
+// The same length in seconds (19:15), used as the last chapter's end time in the video schema.
+export const LC_VIDEO_SECONDS = 1155;
 // A new file name each time the YouTube thumbnail changes, so browsers and social previews pick up the new picture.
 // Current: the thumbnail YouTube was serving on Dec 17, 2026.
 export const LC_THUMB = "/faith/leaving-church-thumbnail-v2.jpg";

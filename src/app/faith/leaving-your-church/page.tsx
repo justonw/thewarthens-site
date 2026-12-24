@@ -16,6 +16,7 @@ import {
   LC_TITLE,
   LC_VIDEO_DURATION,
   LC_VIDEO_ID,
+  LC_VIDEO_SECONDS,
   LC_VIDEO_TITLE,
   LC_VIDEO_UPLOADED,
   NKJV_NOTICE,
@@ -323,10 +324,12 @@ export default function LeavingYourChurchPage() {
         inLanguage: "en",
         author: { "@id": `${site}/about#juston` },
         publisher: { "@id": `${site}/#organization` },
-        hasPart: chapters.map((c) => ({
+        hasPart: chapters.map((c, i) => ({
           "@type": "Clip",
           name: c.label,
           startOffset: c.t,
+          // Google wants an end for each chapter: the next chapter's start, or the end of the video for the last one.
+          endOffset: chapters[i + 1]?.t ?? LC_VIDEO_SECONDS,
           url: `https://www.youtube.com/watch?v=${LC_VIDEO_ID}&t=${c.t}s`,
         })),
       },
